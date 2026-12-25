@@ -1,473 +1,1333 @@
+
+
 <!DOCTYPE html>
+
 <html lang="ar" dir="rtl">
+
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
-    <title>REX | نظام إدارة المستندات الرسمي</title>
-    <link href="https://fonts.googleapis.com/css2?display=swap&family=Cairo:wght@400;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Cairo', 'Inter', sans-serif;
-        }
 
-        body {
-            background: radial-gradient(circle at 10% 20%, #0a0a0a, #000000);
-            min-height: 100vh;
-            color: #e0e0e0;
-            padding: 20px;
-        }
+<meta charset="UTF-8">
 
-        /* الزجاجي والذهبي */
-        .glass-card {
-            background: rgba(10, 10, 10, 0.55);
-            backdrop-filter: blur(14px);
-            border: 1px solid rgba(212, 175, 55, 0.35);
-            border-radius: 28px;
-            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5), 0 0 0 0.5px rgba(212, 175, 55, 0.1) inset;
-            transition: all 0.25s ease;
-        }
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-        .glass-card:hover {
-            border-color: rgba(212, 175, 55, 0.6);
-            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.7), 0 0 15px rgba(212, 175, 55, 0.2);
-        }
+<title>TOOR SERVER | سيرفر تور</title>
 
-        .gold-text {
-            color: #D4AF37;
-            text-shadow: 0 0 5px rgba(212, 175, 55, 0.3);
-        }
+<style>
 
-        .gold-border {
-            border-color: #D4AF37;
-        }
+:root {
 
-        .btn-gold {
-            background: linear-gradient(135deg, #D4AF37 0%, #B38F2E 100%);
-            color: #0B0B0B;
-            font-weight: 800;
-            border: none;
-            transition: all 0.2s;
-        }
+  --bg: #041426;
 
-        .btn-gold:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 8px 20px rgba(212, 175, 55, 0.4);
-            filter: brightness(1.05);
-        }
+  --panel: rgba(12, 37, 65, .82);
 
-        .btn-outline-gold {
-            background: transparent;
-            border: 1.5px solid #D4AF37;
-            color: #D4AF37;
-            font-weight: 600;
-        }
+  --blue: #38bdf8;
 
-        .btn-outline-gold:hover {
-            background: rgba(212, 175, 55, 0.15);
-            transform: translateY(-2px);
-        }
+  --ice: #e8f8ff;
 
-        input, select, textarea {
-            background: rgba(0, 0, 0, 0.6);
-            border: 1px solid #333;
-            border-radius: 16px;
-            padding: 12px 16px;
-            color: white;
-            transition: all 0.2s;
-        }
+  --muted: #a9cce3;
 
-        input:focus, select:focus, textarea:focus {
-            outline: none;
-            border-color: #D4AF37;
-            box-shadow: 0 0 0 2px rgba(212, 175, 55, 0.2);
-        }
+  --line: rgba(150,220,255,.25);
 
-        /* تبويبات */
-        .tab-btn {
-            padding: 10px 22px;
-            border-radius: 40px;
-            background: rgba(0,0,0,0.5);
-            color: #ccc;
-            font-weight: 600;
-            cursor: pointer;
-            transition: 0.2s;
-            border: 1px solid transparent;
-        }
+  --green: #34d399;
 
-        .tab-btn.active {
-            background: rgba(212, 175, 55, 0.2);
-            color: #D4AF37;
-            border-color: #D4AF37;
-            box-shadow: 0 0 8px rgba(212,175,55,0.3);
-        }
+}
 
-        .badge {
-            background: #D4AF37;
-            color: #000;
-            font-weight: bold;
-            border-radius: 40px;
-            padding: 4px 12px;
-            font-size: 0.75rem;
-        }
+* {
 
-        /* تأثيرات حركة بسيطة */
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(8px);}
-            to { opacity: 1; transform: translateY(0);}
-        }
-        .page {
-            animation: fadeIn 0.3s ease;
-        }
+  margin: 0;
 
-        /* شريط تمرير جميل */
-        ::-webkit-scrollbar { width: 6px; }
-        ::-webkit-scrollbar-track { background: #1a1a1a; border-radius: 10px; }
-        ::-webkit-scrollbar-thumb { background: #D4AF37; border-radius: 10px; }
+  padding: 0;
 
-        .signature-preview {
-            font-family: 'Brush Script MT', cursive;
-            font-size: 1.8rem;
-            border-bottom: 2px dashed #D4AF37;
-            display: inline-block;
-            min-width: 150px;
-        }
+  box-sizing: border-box;
 
-        @media (max-width: 768px) {
-            body { padding: 12px; }
-            .flex-wrap-mobile { flex-wrap: wrap; }
-        }
-    </style>
+}
+
+html {
+
+  scroll-behavior: smooth;
+
+}
+
+body {
+
+  font-family: Tahoma, Arial, sans-serif;
+
+  background: radial-gradient(circle at top,#123b63,#061426 60%,#020914);
+
+  color: var(--ice);
+
+  min-height: 100vh;
+
+  overflow-x: hidden;
+
+  line-height: 1.7;
+
+}
+
+#snow {
+
+  position: fixed;
+
+  inset: 0;
+
+  width: 100%;
+
+  height: 100%;
+
+  pointer-events: none;
+
+  z-index: 0;
+
+}
+
+.container {
+
+  position: relative;
+
+  z-index: 1;
+
+  width: min(1150px,94%);
+
+  margin: auto;
+
+}
+
+/* INTRO */
+
+#intro {
+
+  position: fixed;
+
+  inset: 0;
+
+  z-index: 999;
+
+  display: flex;
+
+  flex-direction: column;
+
+  align-items: center;
+
+  justify-content: center;
+
+  background: radial-gradient(circle,#164d7c,#041426 75%);
+
+  transition: .8s;
+
+  text-align: center;
+
+}
+
+#intro.hide {
+
+  opacity: 0;
+
+  visibility: hidden;
+
+}
+
+.snowman {
+
+  font-size: 100px;
+
+  animation: float 3s infinite ease-in-out;
+
+  filter: drop-shadow(0 0 20px #38bdf8);
+
+}
+
+.intro-title {
+
+  font-size: clamp(45px,9vw,85px);
+
+  font-weight: 900;
+
+  letter-spacing: 10px;
+
+  text-shadow: 0 0 30px #38bdf8;
+
+  animation: glow 2s infinite alternate;
+
+}
+
+@keyframes float {
+
+  50% { transform: translateY(-15px) rotate(4deg); }
+
+}
+
+@keyframes glow {
+
+  to { text-shadow: 0 0 50px #38bdf8; }
+
+}
+
+/* HEADER */
+
+header {
+
+  position: sticky;
+
+  top: 10px;
+
+  z-index: 50;
+
+  margin: 15px 0 25px;
+
+  padding: 15px;
+
+  background: rgba(3,18,35,.88);
+
+  backdrop-filter: blur(15px);
+
+  border: 1px solid var(--line);
+
+  border-radius: 18px;
+
+  display: flex;
+
+  justify-content: space-between;
+
+  align-items: center;
+
+  gap: 15px;
+
+  flex-wrap: wrap;
+
+  box-shadow: 0 12px 35px #0006;
+
+}
+
+.logo {
+
+  font-size: 21px;
+
+  font-weight: 900;
+
+  color: white;
+
+}
+
+nav {
+
+  display: flex;
+
+  flex-wrap: wrap;
+
+  gap: 8px;
+
+}
+
+nav a {
+
+  color: var(--muted);
+
+  text-decoration: none;
+
+  padding: 8px 13px;
+
+  border-radius: 10px;
+
+  transition: .3s;
+
+}
+
+nav a:hover {
+
+  background: #38bdf830;
+
+  color: white;
+
+}
+
+/* SECTIONS */
+
+section {
+
+  margin-bottom: 30px;
+
+  padding: 28px;
+
+  background: var(--panel);
+
+  border: 1px solid var(--line);
+
+  border-radius: 22px;
+
+  backdrop-filter: blur(12px);
+
+  box-shadow: 0 15px 40px #0005;
+
+  scroll-margin-top: 110px;
+
+  opacity: 0;
+
+  transform: translateY(35px);
+
+  transition: .8s ease;
+
+}
+
+section.show {
+
+  opacity: 1;
+
+  transform: translateY(0);
+
+}
+
+.section-title {
+
+  font-size: 25px;
+
+  margin-bottom: 10px;
+
+  color: white;
+
+}
+
+.section-desc {
+
+  color: var(--muted);
+
+  margin-bottom: 20px;
+
+}
+
+/* HERO */
+
+.hero {
+
+  text-align: center;
+
+  padding: 65px 25px;
+
+  background: linear-gradient(145deg,#164d7bba,#061a30ed);
+
+}
+
+.hero h1 {
+
+  font-size: clamp(32px,6vw,55px);
+
+  margin-bottom: 12px;
+
+  text-shadow: 0 0 25px #38bdf8;
+
+}
+
+.hero p {
+
+  color: #c6eaff;
+
+  max-width: 700px;
+
+  margin: auto auto 25px;
+
+}
+
+.buttons {
+
+  display: flex;
+
+  justify-content: center;
+
+  gap: 12px;
+
+  flex-wrap: wrap;
+
+}
+
+.btn {
+
+  display: inline-block;
+
+  padding: 11px 20px;
+
+  border-radius: 12px;
+
+  border: 1px solid var(--line);
+
+  background: #38bdf825;
+
+  color: white;
+
+  font-weight: bold;
+
+  text-decoration: none;
+
+  cursor: pointer;
+
+  transition: .3s;
+
+}
+
+.btn:hover {
+
+  transform: translateY(-5px);
+
+  box-shadow: 0 10px 25px #38bdf844;
+
+}
+
+.primary {
+
+  background: linear-gradient(135deg,#0ea5e9,#a5e6ff);
+
+  color: #041426;
+
+}
+
+/* ELEVATION CARDS */
+
+.grid {
+
+  display: grid;
+
+  grid-template-columns: repeat(auto-fit,minmax(260px,1fr));
+
+  gap: 18px;
+
+}
+
+.card {
+
+  background: rgba(3,18,35,.8);
+
+  border: 1px solid var(--line);
+
+  border-radius: 17px;
+
+  padding: 20px;
+
+  box-shadow: 0 8px 20px #0004;
+
+  transition: transform .35s,box-shadow .35s;
+
+}
+
+.card:hover {
+
+  transform: translateY(-9px);
+
+  box-shadow: 0 20px 40px #0008,0 0 20px #38bdf825;
+
+}
+
+.card h3 {
+
+  margin-bottom: 12px;
+
+  color: white;
+
+}
+
+/* FORMS */
+
+label {
+
+  display: block;
+
+  margin: 12px 0 5px;
+
+  color: #ccecff;
+
+}
+
+input,select,textarea {
+
+  width: 100%;
+
+  padding: 12px;
+
+  border-radius: 10px;
+
+  border: 1px solid var(--line);
+
+  background: #031020;
+
+  color: white;
+
+  font: inherit;
+
+}
+
+textarea {
+
+  min-height: 100px;
+
+}
+
+.ticket-list {
+
+  display: grid;
+
+  gap: 10px;
+
+  margin-top: 18px;
+
+}
+
+.ticket {
+
+  padding: 15px;
+
+  background: #0b2a49;
+
+  border: 1px solid var(--line);
+
+  border-radius: 12px;
+
+  overflow-wrap: anywhere;
+
+}
+
+/* VOICE */
+
+.rooms {
+
+  display: grid;
+
+  grid-template-columns: repeat(auto-fit,minmax(180px,1fr));
+
+  gap: 14px;
+
+}
+
+.room {
+
+  padding: 17px;
+
+  background: #061a30;
+
+  border: 1px solid var(--line);
+
+  border-radius: 15px;
+
+  transition: .3s;
+
+}
+
+.room:hover {
+
+  transform: translateY(-6px);
+
+}
+
+.room.active {
+
+  border-color: var(--green);
+
+  box-shadow: 0 0 20px #34d39944;
+
+}
+
+/* RANKS */
+
+.tabs {
+
+  display: flex;
+
+  gap: 8px;
+
+  flex-wrap: wrap;
+
+  margin-bottom: 18px;
+
+}
+
+.tab {
+
+  padding: 10px 15px;
+
+  background: #ffffff0b;
+
+  border: 1px solid var(--line);
+
+  color: white;
+
+  border-radius: 10px;
+
+  cursor: pointer;
+
+}
+
+.tab.active {
+
+  background: var(--blue);
+
+  color: #041426;
+
+  font-weight: bold;
+
+}
+
+.tasks {
+
+  display: grid;
+
+  grid-template-columns: repeat(auto-fit,minmax(230px,1fr));
+
+  gap: 10px;
+
+}
+
+.task {
+
+  padding: 13px;
+
+  background: #061a30;
+
+  border: 1px solid var(--line);
+
+  border-radius: 12px;
+
+}
+
+/* FOOTER */
+
+footer {
+
+  text-align: center;
+
+  color: var(--muted);
+
+  padding: 25px 0;
+
+}
+
+@media(max-width:600px) {
+
+  header { justify-content: center; }
+
+  nav { justify-content: center; }
+
+  section { padding: 19px; }
+
+}
+
+@media(prefers-reduced-motion:reduce) {
+
+  *,*::before,*::after {
+
+    animation: none !important;
+
+    transition: none !important;
+
+    scroll-behavior: auto !important;
+
+  }
+
+}
+
+</style>
+
 </head>
+
 <body>
 
-<div class="max-w-7xl mx-auto" style="margin: 0 auto; max-width: 1400px;">
-    
-    <!-- الهيدر مع الشعار -->
-    <div class="flex justify-between items-center flex-wrap gap-4 mb-8 p-4 glass-card rounded-2xl">
-        <div class="flex items-center gap-3">
-            <div class="w-12 h-12 bg-gold rounded-full flex items-center justify-center shadow-lg" style="background:#D4AF37;">
-                <span class="text-black font-black text-2xl">R</span>
-            </div>
-            <div>
-                <h1 class="text-2xl font-black gold-text">REX Admin</h1>
-                <p class="text-xs text-gray-400">نظام إدارة المستندات الرسمي RDMS</p>
-            </div>
-        </div>
-        <div class="flex gap-3">
-            <button id="logoutBtn" class="px-4 py-2 bg-red-900/40 rounded-xl text-sm hover:bg-red-800/50 transition">🚪 خروج</button>
-            <div id="userRoleBadge" class="badge self-center">عضو</div>
-        </div>
+<canvas id="snow"></canvas>
+
+<div id="intro">
+
+  <div class="snowman">☃️</div>
+
+  <div class="intro-title">TOOR</div>
+
+  <p>أهلاً بك في سيرفر تور ❄️</p>
+
+  <button class="btn" onclick="closeIntro()">دخول السيرفر</button>
+
+</div>
+
+<div class="container">
+
+<header>
+
+  <div class="logo">❄️ TOOR SERVER</div>
+
+  <nav>
+
+    <a href="#home">الرئيسية</a>
+
+    <a href="#services">الخدمات</a>
+
+    <a href="#voices">القنوات الصوتية</a>
+
+    <a href="#ranks">الرتب والمهام</a>
+
+  </nav>
+
+</header>
+
+<main>
+
+<section id="home" class="hero show">
+
+  <h1>سيرفر تور | Toor Server</h1>
+
+  <p>
+
+    أهلاً بك في عالم تور، مجتمع يجمع الإبداع
+
+    والاحترام والفعاليات في أجواء شتوية مميزة.
+
+  </p>
+
+  <div class="buttons">
+
+    <a href="#services" class="btn primary">🎫 فتح تكت</a>
+
+    <a href="#voices" class="btn">🎙️ القنوات الصوتية</a>
+
+    <a href="https://discord.com" target="_blank" rel="noopener noreferrer" class="btn">Discord</a>
+
+    <a href="https://tiktok.com" target="_blank" rel="noopener noreferrer" class="btn">TikTok</a>
+
+    <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="btn">Instagram</a>
+
+  </div>
+
+</section>
+
+<section id="services">
+
+  <h2 class="section-title">🎫 الخدمات والتكت</h2>
+
+  <p class="section-desc">نظام استقبال الطلبات والاستفسارات.</p>
+
+  <div class="grid">
+
+    <div class="card">
+
+      <h3>خدمات السيرفر</h3>
+
+      <p>• الدعم الفني</p>
+
+      <p>• التقديم الإداري</p>
+
+      <p>• الشكاوى والبلاغات</p>
+
+      <p>• اقتراحات التطوير</p>
+
+      <p>• الشراكات</p>
+
     </div>
 
-    <!-- تبويبات التنقل الرئيسية -->
-    <div class="flex gap-3 mb-8 flex-wrap">
-        <button data-tab="dashboard" class="tab-btn active">📊 لوحة القيادة</button>
-        <button data-tab="sendLetter" class="tab-btn">✉️ إرسال خطاب</button>
-        <button data-tab="documents" class="tab-btn">📂 المستندات</button>
-        <button data-tab="rules" class="tab-btn">📜 القوانين</button>
-        <button data-tab="adminPanel" class="tab-btn" id="adminTabBtn">⚙️ الإدارة (المشرف)</button>
+    <div class="card">
+
+      <h3>إنشاء تكت</h3>
+
+      <form id="ticketForm">
+
+        <label>اسمك</label>
+
+        <input id="username" required maxlength="50">
+
+        <label>نوع التكت</label>
+
+        <select id="type">
+
+          <option>دعم فني</option>
+
+          <option>تقديم إدارة</option>
+
+          <option>شكوى / بلاغ</option>
+
+          <option>اقتراح</option>
+
+          <option>شراكة</option>
+
+        </select>
+
+        <label>التفاصيل</label>
+
+        <textarea id="message" required maxlength="1200"></textarea>
+
+        <button class="btn primary" style="width:100%;margin-top:12px">
+
+          إنشاء التكت
+
+        </button>
+
+      </form>
+
     </div>
 
-    <!-- محتوى الصفحات -->
-    <div id="dashboardPage" class="page">
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
-            <div class="glass-card p-5"><div class="text-3xl mb-2">📩</div><div class="text-2xl font-bold gold-text" id="statNew">0</div><div>خطابات جديدة</div></div>
-            <div class="glass-card p-5"><div class="text-3xl mb-2">⏳</div><div class="text-2xl font-bold gold-text" id="statReview">0</div><div>قيد المراجعة</div></div>
-            <div class="glass-card p-5"><div class="text-3xl mb-2">✔️</div><div class="text-2xl font-bold gold-text" id="statApproved">0</div><div>مقبولة</div></div>
-            <div class="glass-card p-5"><div class="text-3xl mb-2">❌</div><div class="text-2xl font-bold gold-text" id="statRejected">0</div><div>مرفوضة</div></div>
-        </div>
-        <div class="glass-card p-6">
-            <h2 class="text-xl gold-text mb-4">⚡ الإجراءات السريعة</h2>
-            <div class="flex gap-4 flex-wrap">
-                <button onclick="switchTab('sendLetter')" class="btn-gold px-6 py-3 rounded-2xl">➕ إرسال خطاب جديد</button>
-                <button onclick="switchTab('documents')" class="btn-outline-gold px-6 py-3 rounded-2xl">📂 عرض المستندات</button>
-                <button onclick="switchTab('rules')" class="btn-outline-gold px-6 py-3 rounded-2xl">📜 القوانين والأنظمة</button>
-            </div>
-        </div>
-    </div>
+  </div>
 
-    <div id="sendLetterPage" class="page" style="display: none;">
-        <div class="glass-card p-6 md:p-8">
-            <h2 class="text-2xl gold-text mb-6">📝 نموذج خطاب رسمي</h2>
-            <form id="letterForm">
-                <div class="grid md:grid-cols-2 gap-5 mb-4">
-                    <input type="text" id="fullName" placeholder="الاسم الكامل" required class="w-full">
-                    <select id="rank" class="w-full">
-                        <option value="">الرتبة (اختياري)</option>
-                        <option>عضو</option><option>ضابط</option><option>قائد</option>
-                    </select>
-                </div>
-                <input type="text" id="title" placeholder="عنوان الخطاب" required class="w-full mb-4">
-                <select id="letterType" required class="w-full mb-4">
-                    <option value="">نوع الخطاب</option>
-                    <option>طلب انضمام</option><option>شكوى</option><option>اقتراح</option><option>تقرير إداري</option><option>طلب ترقية</option>
-                </select>
-                <textarea id="content" rows="6" placeholder="نص الخطاب (محتوى رسمي)" required class="w-full mb-4"></textarea>
-                <div class="mb-4">
-                    <label class="block text-sm text-gray-300 mb-1">📎 مرفق (PDF/DOCX وهمي)</label>
-                    <input type="file" id="attachment" accept=".pdf,.docx">
-                </div>
-                <div class="mb-5">
-                    <label class="block text-sm text-gray-300 mb-2">🖊️ التوقيع الإلكتروني</label>
-                    <input type="text" id="signature" placeholder="اكتب توقيعك الاسمي" class="w-full" value="مُوقَّع: ">
-                    <div class="mt-2 text-gold text-sm">✍️ المعاينة: <span id="sigPreview" class="signature-preview"></span></div>
-                </div>
-                <button type="submit" class="btn-gold w-full py-3 rounded-2xl text-lg font-bold">🚀 إرسال إلى إدارة REX</button>
-            </form>
-        </div>
-    </div>
+  <div id="ticketList" class="ticket-list"></div>
 
-    <div id="documentsPage" class="page" style="display: none;">
-        <div class="glass-card p-6">
-            <div class="flex flex-wrap gap-3 justify-between items-center mb-6">
-                <h2 class="text-xl gold-text">📂 أرشيف الخطابات</h2>
-                <div class="flex gap-2">
-                    <input type="text" id="searchDoc" placeholder="بحث بالاسم أو العنوان" class="py-2 px-4 w-64">
-                    <select id="filterType" class="py-2"><option value="">كل الأنواع</option><option>طلب انضمام</option><option>شكوى</option><option>اقتراح</option><option>تقرير إداري</option><option>طلب ترقية</option></select>
-                </div>
-            </div>
-            <div id="documentsList" class="space-y-4 max-h-[600px] overflow-y-auto"></div>
-        </div>
-    </div>
+</section>
 
-    <div id="rulesPage" class="page" style="display: none;">
-        <div class="glass-card p-6 md:p-10" style="background: rgba(0,0,0,0.75);">
-            <div class="text-center border-b border-gold pb-4 mb-6">
-                <h1 class="text-3xl font-bold gold-text">دستور منظمة REX</h1>
-                <p class="text-gray-400">النسخة الرسمية - ختم رقمي معتمد</p>
-            </div>
-            <div class="space-y-6">
-                <div><h3 class="text-gold text-xl">📜 القوانين العامة</h3><p class="text-gray-300">1. الالتزام بلوائح REX. 2. احترام التسلسل الهرمي. 3. السرية التامة.</p></div>
-                <div><h3 class="text-gold text-xl">⚖️ قوانين السلوك</h3><p class="text-gray-300">النزاهة، المهنية، عدم استغلال المنصب.</p></div>
-                <div><h3 class="text-gold text-xl">🏛️ نظام العقوبات</h3><p class="text-gray-300">الإنذار، الخصم، التجريد من الرتبة، الفصل النهائي.</p></div>
-                <div><h3 class="text-gold text-xl">⭐ نظام الترقيات</h3><p class="text-gray-300">تقييم الأداء، عدد الخطابات المقبولة، التوصية الإدارية.</p></div>
-            </div>
-            <div class="mt-8 pt-4 text-center border-t border-gold/30">
-                <div class="w-16 h-16 bg-gold/20 rounded-full mx-auto flex items-center justify-center">🔏</div>
-                <p class="text-xs mt-2">موثق بالختم الرقمي لـ REX Administration • ساري من 2025</p>
-            </div>
-        </div>
-    </div>
+<section id="voices">
 
-    <div id="adminPanelPage" class="page" style="display: none;">
-        <div class="glass-card p-6">
-            <h2 class="text-2xl gold-text mb-4">🎛️ لوحة إدارة REX</h2>
-            <p class="mb-3 text-sm text-yellow-300" id="adminNotify">📢 إشعارات فورية: سيتم تحديث الخطابات لحظياً</p>
-            <div id="adminLettersContainer" class="space-y-5 max-h-[70vh] overflow-y-auto"></div>
-        </div>
-    </div>
+  <h2 class="section-title">🎙️ القنوات الصوتية</h2>
+
+  <p class="section-desc">قنوات Toor من 1 إلى 10.</p>
+
+  <div id="rooms" class="rooms"></div>
+
+</section>
+
+<section id="ranks">
+
+  <h2 class="section-title">🛡️ الرتب والمهام</h2>
+
+  <p class="section-desc">اختر الرتبة لعرض مهامها.</p>
+
+  <div id="tabs" class="tabs"></div>
+
+  <div id="rankContent" class="card"></div>
+
+</section>
+
+</main>
+
+<footer>
+
+  © 2026 TOOR SERVER — جميع الحقوق محفوظة ❄️
+
+</footer>
+
 </div>
 
 <script>
-    // ---------- البيانات الأساسية ----------
-    let currentUser = {
-        id: "u1",
-        fullName: "أحمد المنصور",
-        role: "admin",   // "user" أو "admin" — لتجربة لوحة الإدارة, خليها admin
-        rank: "قائد"
-    };
 
-    let letters = [
-        { id: "l1", senderId: "u2", senderName: "خالد الناصري", title: "طلب ترقية", type: "طلب ترقية", content: "أمتلك الخبرة...", status: "new", adminResponse: "", createdAt: new Date().toISOString(), rank: "ضابط" },
-        { id: "l2", senderId: "u3", senderName: "سارة الحسن", title: "شكوى إدارية", type: "شكوى", content: "تأخر الردود...", status: "review", adminResponse: "", createdAt: new Date(Date.now() - 86400000).toISOString() }
-    ];
+"use strict";
 
-    // تحميل محفوظات localStorage
-    function loadData() {
-        const stored = localStorage.getItem("rex_letters");
-        if(stored) letters = JSON.parse(stored);
-        else localStorage.setItem("rex_letters", JSON.stringify(letters));
-        renderAll();
-    }
-    function saveLetters() { localStorage.setItem("rex_letters", JSON.stringify(letters)); }
+/* شاشة الدخول */
 
-    // إحصائيات
-    function updateStats() {
-        const newCount = letters.filter(l=>l.status==="new").length;
-        const reviewCount = letters.filter(l=>l.status==="review").length;
-        const approvedCount = letters.filter(l=>l.status==="approved").length;
-        const rejectedCount = letters.filter(l=>l.status==="rejected").length;
-        document.getElementById("statNew").innerText = newCount;
-        document.getElementById("statReview").innerText = reviewCount;
-        document.getElementById("statApproved").innerText = approvedCount;
-        document.getElementById("statRejected").innerText = rejectedCount;
-    }
+function closeIntro() {
 
-    // عرض المستندات (للعضو العادي)
-    function renderDocuments() {
-        const search = document.getElementById("searchDoc")?.value.toLowerCase() || "";
-        const typeFilter = document.getElementById("filterType")?.value || "";
-        let filtered = letters.filter(l => l.senderName?.toLowerCase().includes(search) || l.title?.toLowerCase().includes(search));
-        if(typeFilter) filtered = filtered.filter(l=> l.type === typeFilter);
-        const container = document.getElementById("documentsList");
-        if(!container) return;
-        if(filtered.length===0) { container.innerHTML = "<div class='text-center p-6'>📭 لا توجد مستندات</div>"; return; }
-        container.innerHTML = filtered.map(letter => `
-            <div class="bg-black/30 p-4 rounded-xl border-r-4 border-${letter.status==='approved'?'green-500':letter.status==='rejected'?'red-500':'gold'}">
-                <div class="flex justify-between flex-wrap"><span class="font-bold gold-text">${letter.title}</span><span class="text-sm text-gray-400">${new Date(letter.createdAt).toLocaleDateString()}</span></div>
-                <div class="text-sm">من: ${letter.senderName} | النوع: ${letter.type} | الحالة: ${getStatusArabic(letter.status)}</div>
-                <div class="text-gray-300 text-sm mt-1">${letter.content.substring(0,100)}...</div>
-                ${letter.adminResponse ? `<div class="text-xs text-gold mt-2">📌 رد الإدارة: ${letter.adminResponse}</div>` : ''}
-            </div>
-        `).join('');
-    }
+  document.getElementById("intro").classList.add("hide");
 
-    function getStatusArabic(status) {
-        const map = { new:"جديد", review:"قيد المراجعة", approved:"مقبول", rejected:"مرفوض", modification:"طلب تعديل" };
-        return map[status] || status;
-    }
+}
 
-    // لوحة الإدارة
-    function renderAdminPanel() {
-        if(currentUser.role !== "admin") {
-            document.getElementById("adminLettersContainer").innerHTML = "<div class='p-6 text-center'>🔒 لا تملك صلاحيات إدارية. سجل كمشرف (يمكنك تعديل currentUser.role='admin' في الكود)</div>";
-            return;
-        }
-        const container = document.getElementById("adminLettersContainer");
-        if(!container) return;
-        if(letters.length===0) { container.innerHTML = "<div class='text-center p-6'>✉️ لا خطابات بعد</div>"; return; }
-        container.innerHTML = letters.map(letter => `
-            <div class="bg-black/40 p-4 rounded-2xl border border-white/10" data-id="${letter.id}">
-                <div class="flex justify-between flex-wrap"><span class="font-bold text-gold">${letter.title}</span><span class="text-xs">${new Date(letter.createdAt).toLocaleString()}</span></div>
-                <div><span class="text-sm">👤 ${letter.senderName} (${letter.rank||"عضو"}) | ${letter.type}</span></div>
-                <div class="bg-black/30 p-2 my-2 rounded">${letter.content.substring(0,120)}</div>
-                <div class="flex gap-3 mt-3 flex-wrap">
-                    <button onclick="updateLetterStatus('${letter.id}','approved','تم قبول الخطاب')" class="bg-green-700 hover:bg-green-600 px-4 py-1 rounded-full text-sm">✔️ قبول</button>
-                    <button onclick="updateLetterStatus('${letter.id}','rejected','مرفوض للأسباب التالية...')" class="bg-red-700 hover:bg-red-600 px-4 py-1 rounded-full text-sm">❌ رفض</button>
-                    <button onclick="updateLetterStatus('${letter.id}','review','قيد المراجعة')" class="bg-yellow-700 hover:bg-yellow-600 px-4 py-1 rounded-full text-sm">⏳ مراجعة</button>
-                    <button onclick="updateLetterStatus('${letter.id}','modification','نطلب تعديل المستند')" class="bg-blue-700 hover:bg-blue-600 px-4 py-1 rounded-full text-sm">✏️ طلب تعديل</button>
-                </div>
-                ${letter.adminResponse ? `<div class="text-xs text-gray-300 mt-2">🗣️ رد: ${letter.adminResponse}</div>` : ''}
-            </div>
-        `).join('');
-    }
+setTimeout(closeIntro,4000);
 
-    window.updateLetterStatus = function(id, newStatus, responseMsg) {
-        const letter = letters.find(l=>l.id===id);
-        if(letter) {
-            letter.status = newStatus;
-            letter.adminResponse = responseMsg;
-            letter.decisionDate = new Date().toISOString();
-            saveLetters();
-            renderAll();
-            showNotification(`تم تحديث الخطاب ${letter.title} إلى ${getStatusArabic(newStatus)}`);
-        }
-    };
+/* الثلج والنجوم */
 
-    function showNotification(msg) {
-        const notifyDiv = document.getElementById("adminNotify");
-        if(notifyDiv) { notifyDiv.innerHTML = `🔔 ${msg}`; setTimeout(()=>{ if(notifyDiv) notifyDiv.innerHTML = "📢 إشعارات فورية: تم التحديث"; },3000); }
-        else alert(msg);
+const canvas = document.getElementById("snow");
+
+const ctx = canvas.getContext("2d");
+
+let w,h,stars=[],flakes=[];
+
+function resize() {
+
+  w=canvas.width=innerWidth;
+
+  h=canvas.height=innerHeight;
+
+  stars=Array.from({length:100},()=>({
+
+    x:Math.random()*w,
+
+    y:Math.random()*h,
+
+    r:Math.random()*1.5+.3,
+
+    a:Math.random()
+
+  }));
+
+  flakes=Array.from({length:100},()=>({
+
+    x:Math.random()*w,
+
+    y:Math.random()*h,
+
+    r:Math.random()*3+1,
+
+    speed:Math.random()*1.2+.4
+
+  }));
+
+}
+
+function animate() {
+
+  ctx.clearRect(0,0,w,h);
+
+  stars.forEach(s=>{
+
+    s.a+=.008;
+
+    ctx.beginPath();
+
+    ctx.arc(s.x,s.y,s.r,0,Math.PI*2);
+
+    ctx.fillStyle=`rgba(220,245,255,${.3+.5*Math.abs(Math.sin(s.a))})`;
+
+    ctx.fill();
+
+  });
+
+  flakes.forEach(f=>{
+
+    ctx.beginPath();
+
+    ctx.arc(f.x,f.y,f.r,0,Math.PI*2);
+
+    ctx.fillStyle="rgba(240,250,255,.8)";
+
+    ctx.fill();
+
+    f.y+=f.speed;
+
+    f.x+=Math.sin(f.y/35)*.4;
+
+    if(f.y>h) {
+
+      f.y=-5;
+
+      f.x=Math.random()*w;
+
     }
 
-    // إرسال خطاب جديد
-    document.getElementById("letterForm")?.addEventListener("submit", function(e) {
-        e.preventDefault();
-        const fullName = document.getElementById("fullName").value;
-        const rank = document.getElementById("rank").value;
-        const title = document.getElementById("title").value;
-        const type = document.getElementById("letterType").value;
-        const content = document.getElementById("content").value;
-        let signature = document.getElementById("signature").value;
-        if(!signature.trim()) signature = "موقّع: "+fullName;
-        const newLetter = {
-            id: "l"+Date.now(),
-            senderId: currentUser.id,
-            senderName: fullName,
-            rank: rank || "عضو",
-            title,
-            type,
-            content,
-            status: "new",
-            adminResponse: "",
-            createdAt: new Date().toISOString(),
-            digitalSignature: signature
-        };
-        letters.unshift(newLetter);
-        saveLetters();
-        renderAll();
-        switchTab('dashboard');
-        alert("✅ تم إرسال الخطاب إلى إدارة REX بنجاح");
-        this.reset();
-        document.getElementById("signature").value = "";
+  });
+
+  requestAnimationFrame(animate);
+
+}
+
+window.addEventListener("resize",resize);
+
+resize();
+
+animate();
+
+/* ظهور الأقسام */
+
+const observer=new IntersectionObserver(entries=>{
+
+  entries.forEach(entry=>{
+
+    if(entry.isIntersecting) {
+
+      entry.target.classList.add("show");
+
+    }
+
+  });
+
+},{threshold:.12});
+
+document.querySelectorAll("main section:not(#home)")
+
+.forEach(section=>observer.observe(section));
+
+/* التكت */
+
+const tickets=[];
+
+const ticketForm=document.getElementById("ticketForm");
+
+const ticketList=document.getElementById("ticketList");
+
+ticketForm.addEventListener("submit",e=>{
+
+  e.preventDefault();
+
+  const user=document.getElementById("username").value.trim();
+
+  const type=document.getElementById("type").value;
+
+  const message=document.getElementById("message").value.trim();
+
+  if(!user||!message)return;
+
+  const ticket={
+
+    id:"TOOR-"+Date.now(),
+
+    user,type,message
+
+  };
+
+  tickets.unshift(ticket);
+
+  const item=document.createElement("div");
+
+  item.className="ticket";
+
+  const title=document.createElement("strong");
+
+  title.textContent=ticket.id+" — "+type+" | "+user;
+
+  const details=document.createElement("p");
+
+  details.textContent=message;
+
+  item.append(title,details);
+
+  ticketList.prepend(item);
+
+  ticketForm.reset();
+
+});
+
+/* القنوات الصوتية */
+
+const rooms=document.getElementById("rooms");
+
+let activeRoom=null;
+
+for(let i=1;i<=10;i++) {
+
+  const card=document.createElement("div");
+
+  card.className="room";
+
+  const title=document.createElement("h3");
+
+  title.textContent="🔊 Toor "+i;
+
+  const status=document.createElement("p");
+
+  status.textContent="قناة متاحة";
+
+  const button=document.createElement("button");
+
+  button.className="btn";
+
+  button.textContent="انضمام";
+
+  button.addEventListener("click",()=>{
+
+    activeRoom=activeRoom===i?null:i;
+
+    document.querySelectorAll(".room").forEach((room,index)=>{
+
+      const joined=activeRoom===index+1;
+
+      room.classList.toggle("active",joined);
+
+      room.querySelector("button").textContent=
+
+        joined?"مغادرة":"انضمام";
+
+      room.querySelector("p").textContent=
+
+        joined?"أنت في هذه القناة":"قناة متاحة";
+
     });
 
-    // معاينة التوقيع
-    const sigInput = document.getElementById("signature");
-    const sigPreview = document.getElementById("sigPreview");
-    if(sigInput && sigPreview) {
-        sigInput.addEventListener("input", ()=> sigPreview.innerText = sigInput.value || "التوقيع");
-        sigPreview.innerText = sigInput.value;
-    }
+  });
 
-    // البحث والتصفية في المستندات
-    function bindDocEvents() {
-        const searchInput = document.getElementById("searchDoc");
-        const filterSelect = document.getElementById("filterType");
-        if(searchInput) searchInput.addEventListener("input", ()=> renderDocuments());
-        if(filterSelect) filterSelect.addEventListener("change", ()=> renderDocuments());
-    }
+  card.append(title,status,button);
 
-    // التبديل بين التبويبات
-    function switchTab(tabId) {
-        document.querySelectorAll('.page').forEach(p => p.style.display = 'none');
-        document.getElementById(tabId+"Page").style.display = 'block';
-        document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
-        document.querySelector(`[data-tab="${tabId}"]`).classList.add('active');
-        if(tabId === 'documents') renderDocuments();
-        if(tabId === 'adminPanel') renderAdminPanel();
-        if(tabId === 'dashboard') updateStats();
-    }
+  rooms.append(card);
 
-    window.switchTab = switchTab;
+}
 
-    // ربط أزرار التبويب
-    document.querySelectorAll('.tab-btn').forEach(btn => {
-        btn.addEventListener('click', (e) => {
-            const tab = btn.getAttribute('data-tab');
-            if(tab) switchTab(tab);
-        });
+/* الرتب والمهام */
+
+const ranks=[
+
+{
+
+ name:"المالك (Owner)",
+
+ tasks:[
+
+ "رسم رؤية السيرفر واستراتيجيته.",
+
+ "اعتماد التعيينات والترقيات العليا.",
+
+ "مراجعة التقارير الإدارية.",
+
+ "حماية صلاحيات السيرفر.",
+
+ "إدارة الفعاليات الكبرى.",
+
+ "حل النزاعات الإدارية الكبرى.",
+
+ "اعتماد القوانين.",
+
+ "تطوير الشراكات.",
+
+ "الإشراف على الاجتماعات.",
+
+ "اتخاذ القرارات النهائية."
+
+ ]
+
+},
+
+{
+
+ name:"المدير العام (General Manager)",
+
+ tasks:[
+
+ "متابعة جميع الأقسام.",
+
+ "رفع التقارير للمالك.",
+
+ "توزيع المهام.",
+
+ "متابعة نشاط الإدارة.",
+
+ "مراجعة التكتات المصعّدة.",
+
+ "اعتماد الفعاليات.",
+
+ "تنظيم الترقيات.",
+
+ "متابعة الدعم الفني.",
+
+ "تحسين تجربة الأعضاء.",
+
+ "تنفيذ توجيهات المالك."
+
+ ]
+
+},
+
+{
+
+ name:"مشرف عام (Head Admin)",
+
+ tasks:[
+
+ "الإشراف على القنوات.",
+
+ "مراجعة قرارات الإداريين.",
+
+ "تدريب الإداريين الجدد.",
+
+ "متابعة التكتات.",
+
+ "تنظيم المناوبات.",
+
+ "رصد المخالفات.",
+
+ "اقتراح القوانين.",
+
+ "متابعة رضا الأعضاء.",
+
+ "توثيق الإنذارات.",
+
+ "دعم الفعاليات."
+
+ ]
+
+},
+
+{
+
+ name:"إداري (Admin)",
+
+ tasks:[
+
+ "الرد على التكتات.",
+
+ "مراقبة القنوات.",
+
+ "تطبيق القوانين.",
+
+ "مساعدة الأعضاء.",
+
+ "إصدار التنبيهات.",
+
+ "متابعة الشات.",
+
+ "تصعيد الحالات الكبيرة.",
+
+ "كتابة التقارير.",
+
+ "تنظيم الفعاليات.",
+
+ "الالتزام بالاحترام."
+
+ ]
+
+},
+
+{
+
+ name:"مراقب (Moderator)",
+
+ tasks:[
+
+ "متابعة Toor 1 إلى Toor 10.",
+
+ "منع الإزعاج.",
+
+ "تطبيق إجراءات الإشراف.",
+
+ "استقبال البلاغات.",
+
+ "متابعة أسماء الأعضاء.",
+
+ "مساعدة الأعضاء.",
+
+ "كتابة ملخص المناوبة.",
+
+ "التنسيق مع الإدارة.",
+
+ "تنظيم القنوات.",
+
+ "حضور الاجتماعات."
+
+ ]
+
+},
+
+{
+
+ name:"منظم فعاليات (Event Organizer)",
+
+ tasks:[
+
+ "إعداد المسابقات.",
+
+ "تجهيز قوانين الفعاليات.",
+
+ "إعلان المواعيد.",
+
+ "إدارة الفعاليات.",
+
+ "تسجيل النتائج.",
+
+ "إعلان الفائزين.",
+
+ "التنسيق مع المصممين.",
+
+ "جمع الآراء.",
+
+ "تطوير الجدول الأسبوعي.",
+
+ "تشجيع المشاركة."
+
+ ]
+
+},
+
+{
+
+ name:"دعم فني (Support)",
+
+ tasks:[
+
+ "الترحيب بالأعضاء.",
+
+ "الإجابة عن الأسئلة.",
+
+ "استقبال التكتات.",
+
+ "شرح الرتب.",
+
+ "توجيه الشكاوى.",
+
+ "حل المشاكل البسيطة.",
+
+ "تحديث دليل المساعدة.",
+
+ "متابعة رضا العضو.",
+
+ "رفع الاقتراحات.",
+
+ "الرد بأسلوب محترم."
+
+ ]
+
+},
+
+{
+
+ name:"الاجتماع الإداري الدائم",
+
+ tasks:[
+
+ "كل يوم جمعة الساعة 9 مساءً بتوقيت الرياض.",
+
+ "المكان: قناة الاجتماع الرسمية.",
+
+ "الحضور لجميع الإداريين.",
+
+ "مراجعة تقارير الأسبوع.",
+
+ "تقييم القنوات الصوتية.",
+
+ "مناقشة الترقيات.",
+
+ "اعتماد الفعاليات القادمة.",
+
+ "مناقشة الاقتراحات.",
+
+ "حل التحديات.",
+
+ "توثيق الاجتماع والمهام."
+
+ ]
+
+}
+
+];
+
+const tabs=document.getElementById("tabs");
+
+const content=document.getElementById("rankContent");
+
+let selected=0;
+
+function renderRanks() {
+
+  tabs.replaceChildren();
+
+  ranks.forEach((rank,index)=>{
+
+    const button=document.createElement("button");
+
+    button.className="tab"+(selected===index?" active":"");
+
+    button.textContent=rank.name;
+
+    button.addEventListener("click",()=>{
+
+      selected=index;
+
+      renderRanks();
+
     });
 
-    // التحقق من صلاحية admin لإظهار تبويب الإدارة
-    function adjustAdminTab() {
-        const adminBtn = document.getElementById("adminTabBtn");
-        if(currentUser.role !== "admin") adminBtn.style.display = "none";
-        else adminBtn.style.display = "inline-block";
-        const roleBadge = document.getElementById("userRoleBadge");
-        if(roleBadge) roleBadge.innerText = currentUser.role === "admin" ? "مدير 🔑" : "عضو";
-    }
+    tabs.append(button);
 
-    // تسجيل الخروج
-    document.getElementById("logoutBtn")?.addEventListener("click", ()=>{
-        currentUser.role = "user";
-        adjustAdminTab();
-        renderAll();
-        switchTab('dashboard');
-        alert("تم تسجيل الخروج، أصبحت صلاحياتك عضو عادي (يمكنك تعديل الكود لتصبح admin مجدداً)");
-    });
+  });
 
-    function renderAll() {
-        updateStats();
-        renderDocuments();
-        renderAdminPanel();
-        adjustAdminTab();
-        if(document.getElementById("adminPanelPage").style.display !== 'none') renderAdminPanel();
-        if(document.getElementById("documentsPage").style.display !== 'none') renderDocuments();
-    }
+  content.replaceChildren();
 
-    // بدء التشغيل
-    loadData();
-    bindDocEvents();
-    adjustAdminTab();
-    switchTab('dashboard');
-    // جعل المستخدم الحالي admin للتجربة الكاملة (يمكنك تغيير السطر بالأسفل)
-    currentUser.role = "admin";   // اجعلها admin لتجربة لوحة التحكم
-    adjustAdminTab();
-    renderAll();
+  const heading=document.createElement("h3");
+
+  heading.textContent=ranks[selected].name;
+
+  const list=document.createElement("div");
+
+  list.className="tasks";
+
+  ranks[selected].tasks.forEach((task,index)=>{
+
+    const item=document.createElement("div");
+
+    item.className="task";
+
+    item.textContent=(index+1)+". "+task;
+
+    list.append(item);
+
+  });
+
+  content.append(heading,list);
+
+}
+
+renderRanks();
+
 </script>
+
 </body>
+
 </html>
