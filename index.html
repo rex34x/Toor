@@ -15,7 +15,6 @@
   --muted:#9fb2c8;
   --green:#6ee0a8;
   --red:#ff9aa5;
-  --glass:rgba(255,255,255,.06);
   --radius:22px;
   --accent:#8bc8e9;
   --accent-2:#d9f4ff;
@@ -28,6 +27,8 @@
   --text-secondary:#9fb2c8;
   --card-bg:linear-gradient(150deg,rgba(255,255,255,.09),rgba(255,255,255,.03));
   --bg-grad:radial-gradient(1200px 800px at 10% 5%,#123a5e 0,transparent 45%),radial-gradient(1000px 700px at 90% 95%,#17305a 0,transparent 50%),linear-gradient(155deg,#03060e,#07101f 45%,#050912);
+  --glass-bg:rgba(255,255,255,.06);
+  --glass-border:rgba(255,255,255,.18);
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -37,6 +38,7 @@ body{
   background:var(--bg-grad);
   background-attachment:fixed;transition:background .5s ease,color .3s ease;
 }
+body.bg-image{background-size:cover;background-position:center;background-attachment:fixed}
 button,input,select,textarea{font:inherit;color:inherit}
 button,a{cursor:pointer}
 a{text-decoration:none;color:inherit}
@@ -52,10 +54,17 @@ a{text-decoration:none;color:inherit}
 .topbar{position:relative;z-index:5;margin-top:20px;padding:14px 5%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);background:rgba(6,12,22,.6);backdrop-filter:blur(18px)}
 .logo{font-weight:900;font-size:24px;letter-spacing:6px;color:var(--ice)}
 .auth-area{display:flex;align-items:center;gap:8px;position:relative}
-.auth-btn{padding:9px 14px;border-radius:12px;border:1px solid var(--line-strong);background:rgba(255,255,255,.05);color:#fff;font-size:13px}
+.auth-btn{padding:9px 14px;border-radius:12px;border:1px solid var(--line-strong);background:rgba(255,255,255,.05);color:#fff;font-size:13px;transition:.3s}
 .auth-btn:hover{border-color:var(--ice)}
-.user-chip{display:flex;align-items:center;gap:6px;padding:6px 10px;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid var(--line);font-size:13px}
-.user-chip img{width:26px;height:26px;border-radius:50%}
+.user-chip{display:flex;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#061320;border:0;font-size:13px;font-weight:bold;cursor:pointer;box-shadow:0 6px 20px rgba(139,200,233,.4);transition:.3s}
+.user-chip:hover{transform:scale(1.05)}
+.user-chip img{width:28px;height:28px;border-radius:50%;border:2px solid #061320}
+.user-menu{position:absolute;top:100%;right:0;margin-top:8px;background:var(--support-bg);border:1px solid var(--support-border);border-radius:16px;padding:14px;min-width:220px;box-shadow:0 20px 60px rgba(0,0,0,.6);display:none;z-index:100}
+.user-menu.open{display:block;animation:fadeUp .25s ease}
+.user-menu .u-name{font-weight:bold;color:var(--ice);margin-bottom:4px}
+.user-menu .u-role{font-size:12px;color:var(--gold);margin-bottom:10px}
+.user-menu button{width:100%;padding:8px;border-radius:10px;background:rgba(255,255,255,.05);border:1px solid var(--line);color:var(--text-primary);font-size:13px;margin-top:6px}
+.user-menu button:hover{border-color:var(--ice)}
 #notifBell{position:relative;padding:9px 14px;border-radius:12px;border:1px solid var(--line-strong);background:rgba(255,255,255,.05);color:#fff;font-size:16px;cursor:pointer}
 #notifBell .dot{position:absolute;top:-4px;right:-4px;background:var(--red);color:#fff;font-size:10px;padding:2px 6px;border-radius:999px;font-weight:bold}
 #toorDock{position:fixed;z-index:80;bottom:16px;left:50%;transform:translateX(-50%);display:flex;gap:6px;padding:8px 12px;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid var(--line-strong);backdrop-filter:blur(26px);box-shadow:0 0 40px rgba(120,210,255,.18),0 18px 50px rgba(0,0,0,.55)}
@@ -79,6 +88,8 @@ a{text-decoration:none;color:inherit}
 .support-msg.admin{background:rgba(110,224,168,.15);border:1px solid rgba(110,224,168,.4);margin-right:auto;text-align:left}
 .support-msg small{display:block;opacity:.6;font-size:10px;margin-top:3px}
 .support-thread{max-height:250px;overflow-y:auto;margin-bottom:10px}
+#sendSupport{padding:12px;border-radius:12px;background:linear-gradient(120deg,var(--accent-2),var(--accent));color:#061320;font-weight:700;border:0;width:100%;cursor:pointer;transition:.3s}
+#sendSupport:hover{transform:scale(1.02)}
 .container{position:relative;z-index:2;max-width:1200px;margin:34px auto;padding:0 18px 130px}
 .page{display:none}
 .page.active{display:block;animation:fade .45s ease}
@@ -88,6 +99,7 @@ h3{color:var(--gold);font-size:19px;margin-top:0}
 p{line-height:1.9}
 .small{font-size:13px;color:var(--muted)}
 .hero{min-height:480px;display:grid;place-items:center;text-align:center;padding:38px 22px;border-radius:34px;border:1px solid var(--line-strong);background:var(--hero-bg);box-shadow:0 30px 90px rgba(0,0,0,.65);overflow:hidden;position:relative}
+.hero.glass{background:var(--glass-bg);backdrop-filter:blur(30px);border:1px solid var(--glass-border)}
 .hero h1{font-size:clamp(56px,11vw,116px);letter-spacing:12px;margin:10px 0;color:#f0fbff;font-weight:900;text-shadow:0 0 22px rgba(169,234,255,.75),0 0 70px rgba(91,183,255,.55)}
 .hero h2{justify-content:center;color:#e9f8ff}
 .hero p{color:#c2d5e7}
@@ -158,7 +170,7 @@ select option{background:#0e1a2c}
 <main class="container" id="pagesContainer">
 
 <section id="home" class="page active">
-  <div class="hero" id="heroBox">
+  <div class="hero glass" id="heroBox">
     <div>
       <div id="siteLogo" style="font-size:44px;letter-spacing:10px">❄️ ✦ ☃️ ✦ ❄️</div>
       <h1 id="heroTitle">TOOR</h1>
@@ -266,7 +278,7 @@ select option{background:#0e1a2c}
     </div>
 
     <div class="admin-pane" data-pane="visitors">
-      <div class="card"><h3>👥 الزوار المسجلين</h3><p class="small">الأعضاء الذين دخلوا الموقع.</p><div id="visitorsList"></div></div>
+      <div class="card"><h3>👥 الزوار المسجلين</h3><input id="visitorSearch" placeholder="🔍 ابحث بالاسم أو الـ ID..." style="margin-bottom:10px"><div id="visitorsList"></div></div>
     </div>
 
     <div class="admin-pane" data-pane="admins">
@@ -342,7 +354,11 @@ select option{background:#0e1a2c}
       <div class="card"><h3>➕ إضافة اجتماع</h3>
         <form id="meetingForm">
           <div class="field"><label>العنوان</label><input id="meetingTitle" required></div>
-          <div class="field"><label>اليوم</label><select id="meetingDay"><option>الأحد</option><option>الثلاثاء</option><option>الخميس</option></select></div>
+          <div class="field"><label>اليوم</label>
+            <select id="meetingDay">
+              <option>السبت</option><option>الأحد</option><option>الاثنين</option><option>الثلاثاء</option><option>الأربعاء</option><option>الخميس</option><option>الجمعة</option>
+            </select>
+          </div>
           <div class="field"><label>التاريخ</label><input id="meetingDate" type="date" required></div>
           <div class="field"><label>الوقت</label><input id="meetingTime" type="time" required></div>
           <div class="field"><label>نوع الرابط</label><select id="meetingLinkType"><option value="channel">قناة</option><option value="voice">فويس</option><option value="invite">دعوة</option></select></div>
@@ -412,6 +428,13 @@ select option{background:#0e1a2c}
               <option value="cyan">سماوي</option>
             </select>
           </div>
+          <div class="field"><label>🖼️ الخلفية</label>
+            <select id="settingBgMode">
+              <option value="color">لون</option>
+              <option value="image">صورة</option>
+            </select>
+          </div>
+          <div class="field"><label>رابط صورة الخلفية</label><input id="settingBgImage" placeholder="https://..."></div>
           <button class="btn primary" type="submit">حفظ الإعدادات</button>
         </form>
         <div id="settingsMsg" class="status"></div>
@@ -436,7 +459,7 @@ select option{background:#0e1a2c}
   <div class="s-body" id="supportConversation"></div>
   <div style="padding:10px;border-top:1px solid rgba(255,255,255,.1)">
     <textarea id="supportMsg" placeholder="اكتب رسالتك..." style="min-height:60px"></textarea>
-    <button class="send" id="sendSupport" style="width:100%;margin-top:6px">إرسال</button>
+    <button id="sendSupport" style="margin-top:6px">إرسال</button>
   </div>
 </div>
 
@@ -525,7 +548,6 @@ function showMessage(id,msg,type=""){ const el=$(id); if(!el) return; el.textCon
 
 setTimeout(()=>{ if(window.skipSplash) skipSplash(); }, 1800);
 
-/* ====== الألوان ====== */
 function applyTheme(theme){
   const palettes = {
     "default": { accent:"#8bc8e9", accent2:"#d9f4ff", heroA:"rgba(24,52,80,.92)", heroB:"rgba(8,14,26,.96)", supBg:"rgba(8,16,30,.97)", supBorder:"rgba(190,225,255,.35)", supHead:"rgba(169,234,255,.12)", supIcon:"#061320", text1:"#f6fbff", text2:"#9fb2c8", card:"linear-gradient(150deg,rgba(255,255,255,.09),rgba(255,255,255,.03))", bg:"radial-gradient(1200px 800px at 10% 5%,#123a5e 0,transparent 45%),radial-gradient(1000px 700px at 90% 95%,#17305a 0,transparent 50%),linear-gradient(155deg,#03060e,#07101f 45%,#050912)" },
@@ -560,16 +582,27 @@ function applyTheme(theme){
 async function loadSettings(){
   const {data} = await db.from("site_settings").select("*");
   if(!data) return;
-  data.forEach(s=>{
-    if(s.key==="site_name"){ $("topLogo").textContent=s.value||"TOOR SERVER"; if($("settingSiteName")) $("settingSiteName").value=s.value||""; }
-    if(s.key==="discord_invite"){ $("serverInviteBtn").href=s.value||"https://discord.gg/6wTUZDdzu6"; if($("settingInvite")) $("settingInvite").value=s.value||""; }
-    if(s.key==="hero_title"){ $("heroTitle").textContent=s.value||"TOOR"; if($("settingHeroTitle")) $("settingHeroTitle").value=s.value||""; }
-    if(s.key==="hero_subtitle"){ $("heroSubtitle").textContent=s.value||""; if($("settingHeroSubtitle")) $("settingHeroSubtitle").value=s.value||""; }
-    if(s.key==="hero_desc"){ $("heroDesc").textContent=s.value||""; if($("settingHeroDesc")) $("settingHeroDesc").value=s.value||""; }
-    if(s.key==="site_logo"){ if(s.value && s.value.trim()) $("siteLogo").innerHTML=`<img src="${s.value}" style="max-height:90px;border-radius:14px">`; if($("settingLogo")) $("settingLogo").value=s.value||""; }
-    if(s.key==="site_theme"){ applyTheme(s.value||"default"); if($("settingTheme")) $("settingTheme").value=s.value||"default"; }
-    if(s.key==="menu_labels"){ try{ Object.assign(menuLabels, JSON.parse(s.value)); buildMenu(); }catch(e){} }
-  });
+  const m = {};
+  data.forEach(s=>m[s.key]=s.value);
+  if(m.site_name){ $("topLogo").textContent=m.site_name; if($("settingSiteName")) $("settingSiteName").value=m.site_name; }
+  if(m.discord_invite){ $("serverInviteBtn").href=m.discord_invite; if($("settingInvite")) $("settingInvite").value=m.discord_invite; }
+  if(m.hero_title){ $("heroTitle").textContent=m.hero_title; if($("settingHeroTitle")) $("settingHeroTitle").value=m.hero_title; }
+  if(m.hero_subtitle){ $("heroSubtitle").textContent=m.hero_subtitle; if($("settingHeroSubtitle")) $("settingHeroSubtitle").value=m.hero_subtitle; }
+  if(m.hero_desc){ $("heroDesc").textContent=m.hero_desc; if($("settingHeroDesc")) $("settingHeroDesc").value=m.hero_desc; }
+  if(m.site_logo && m.site_logo.trim()){ $("siteLogo").innerHTML=`<img src="${m.site_logo}" style="max-height:90px;border-radius:14px">`; if($("settingLogo")) $("settingLogo").value=m.site_logo; }
+  if(m.site_theme){ applyTheme(m.site_theme); if($("settingTheme")) $("settingTheme").value=m.site_theme; }
+  if(m.bg_mode && $("settingBgMode")) $("settingBgMode").value=m.bg_mode;
+  if(m.bg_image && $("settingBgImage")) $("settingBgImage").value=m.bg_image;
+  if(m.menu_labels){ try{ Object.assign(menuLabels, JSON.parse(m.menu_labels)); buildMenu(); }catch(e){} }
+
+  // الخلفية
+  if(m.bg_mode==="image" && m.bg_image){
+    document.body.style.background = `url(${m.bg_image}) center/cover no-repeat fixed`;
+    document.body.classList.add("bg-image");
+  } else {
+    document.body.classList.remove("bg-image");
+    document.body.style.background = "";
+  }
 }
 
 $("settingsForm").addEventListener("submit", async e=>{
@@ -581,15 +614,16 @@ $("settingsForm").addEventListener("submit", async e=>{
     hero_subtitle: $("settingHeroSubtitle").value.trim(),
     hero_desc: $("settingHeroDesc").value.trim(),
     site_logo: $("settingLogo").value.trim(),
-    site_theme: $("settingTheme").value
+    site_theme: $("settingTheme").value,
+    bg_mode: $("settingBgMode").value,
+    bg_image: $("settingBgImage").value.trim()
   };
-  for(const key in settings){ await db.from("site_settings").upsert({key, value: settings[key]}); }
+  for(const key in settings) await db.from("site_settings").upsert({key, value: settings[key]});
   applyTheme(settings.site_theme);
   showMessage("settingsMsg","تم الحفظ ✅","ok");
   loadSettings();
 });
 
-/* ====== الزوار ====== */
 async function trackVisit(){
   let vid = localStorage.getItem("visitor_id");
   const isNew = !vid;
@@ -610,9 +644,14 @@ async function trackVisit(){
 
 async function loadVisitors(){
   const list=$("visitorsList"); if(!list) return; list.replaceChildren();
-  const {data} = await db.from("site_visits").select("*").order("last_seen",{ascending:false});
+  const q = ($("visitorSearch")?.value || "").trim().toLowerCase();
+  const {data}=await db.from("site_visits").select("*").order("last_seen",{ascending:false});
   if(!data || !data.length){ list.innerHTML="<p class='small'>لا يوجد زوار مسجلين.</p>"; return; }
-  data.forEach(v=>{
+  const filtered = data.filter(v=>{
+    if(!q) return true;
+    return (v.discord_name||"").toLowerCase().includes(q) || (v.discord_id||"").includes(q);
+  });
+  filtered.forEach(v=>{
     const card=document.createElement("div"); card.className="visitor-card";
     card.innerHTML=`
       ${v.discord_avatar?`<img src="${v.discord_avatar}" alt="">`:`<div style="width:38px;height:38px;border-radius:50%;background:#333"></div>`}
@@ -651,7 +690,6 @@ async function loadStats(){
   $("statEvents").textContent = ev.count ?? 0;
 }
 
-/* ====== الإشعارات ====== */
 function showToast(text){
   const box=$("notifBox");
   const t=document.createElement("div"); t.className="notif-toast"; t.textContent=text;
@@ -674,7 +712,6 @@ async function markNotificationsRead(){
   const dot=$("notifDot"); if(dot) dot.hidden=true;
 }
 
-/* ====== الدعم ====== */
 let supportOpen=false;
 function getDiscordUser(){ const s=localStorage.getItem("discordUser"); return s?JSON.parse(s):null; }
 
@@ -736,9 +773,7 @@ async function loadSupport(){
     const btn=document.createElement("button"); btn.className="btn small primary"; btn.textContent="إرسال الرد";
     btn.onclick=async ()=>{
       const r=inp.value.trim(); if(!r) return;
-      await db.from("support_messages").insert({
-        discord_id:uid, guest_name:userName, message:r, is_admin_reply:true, status:"answered"
-      });
+      await db.from("support_messages").insert({discord_id:uid, guest_name:userName, message:r, is_admin_reply:true, status:"answered"});
       loadSupport();
     };
     const delAll=document.createElement("button"); delAll.className="btn small danger"; delAll.textContent="🗑️ حذف الشكوى كاملة";
@@ -751,7 +786,6 @@ async function loadSupport(){
   });
 }
 
-/* ====== التابات ====== */
 document.querySelectorAll(".tab-btn").forEach(btn=>{
   btn.addEventListener("click", ()=>{
     document.querySelectorAll(".tab-btn").forEach(b=>b.classList.remove("active"));
@@ -776,10 +810,7 @@ document.querySelectorAll(".tab-btn").forEach(btn=>{
     if(tab==="settings") loadSettings();
   });
 });
-</script>
 
-<script>
-/* ====== القوانين ====== */
 async function loadRules(){
   const list=$("rulesList"); if(!list) return; list.innerHTML="";
   const {data} = await db.from("site_rules").select("*").order("sort_order",{ascending:true});
@@ -808,7 +839,6 @@ async function loadRulesAdmin(){
   });
 }
 
-/* ====== الصوت ====== */
 async function loadVoices(){
   const list=$("voicesList"); if(!list) return; list.innerHTML="";
   const {data} = await db.from("site_voices").select("*").order("sort_order",{ascending:true});
@@ -836,7 +866,6 @@ async function loadVoicesAdmin(){
   });
 }
 
-/* ====== الرتب ====== */
 async function loadRanks(){
   const list=$("ranksList"); if(!list) return; list.innerHTML="";
   const {data} = await db.from("site_ranks").select("*").order("sort_order",{ascending:true});
@@ -864,7 +893,6 @@ async function loadRanksAdmin(){
   });
 }
 
-/* ====== الروابط ====== */
 async function loadLinks(){
   const list=$("linksList"); if(!list) return; list.innerHTML="";
   const {data} = await db.from("site_links").select("*").order("sort_order",{ascending:true});
@@ -892,7 +920,6 @@ async function loadLinksAdmin(){
   });
 }
 
-/* ====== الطاقات ====== */
 async function loadTaqat(){
   const list=$("taqatList"); if(!list) return; list.innerHTML="";
   const {data} = await db.from("site_taqat").select("*").order("sort_order",{ascending:true});
@@ -920,7 +947,6 @@ async function loadTaqatAdmin(){
   });
 }
 
-/* ====== التحديثات ====== */
 async function loadUpdates(){
   const list=$("updatesList"); if(!list) return; list.replaceChildren();
   const {data,error}=await db.from("updates").select("*").order("created_at",{ascending:false});
@@ -952,7 +978,6 @@ async function loadUpdatesAdmin(){
   });
 }
 
-/* ====== الاجتماعات ====== */
 async function loadMeetings(){
   const list=$("meetingsList"); if(!list) return; list.replaceChildren();
   const {data}=await db.from("meetings").select("*").order("meeting_date",{ascending:true});
@@ -991,7 +1016,6 @@ async function loadMeetingsAdmin(){
   });
 }
 
-/* ====== الفعاليات ====== */
 async function loadEvents(){
   const list=$("eventsList"); if(!list) return; list.replaceChildren();
   const {data}=await db.from("events").select("*").order("created_at",{ascending:false});
@@ -1034,7 +1058,6 @@ async function loadEventsAdmin(){
   });
 }
 
-/* ====== الإداريين ====== */
 $("addAdminForm").addEventListener("submit", async e=>{
   e.preventDefault();
   await db.from("admin_users").insert({
@@ -1061,7 +1084,6 @@ async function loadAdmins(){
   });
 }
 
-/* ====== المخالفات ====== */
 $("violationForm").addEventListener("submit", async e=>{
   e.preventDefault();
   await db.from("violations").insert({
@@ -1084,7 +1106,6 @@ async function loadViolations(){
   });
 }
 
-/* ====== الأقسام المخصصة ====== */
 $("sectionForm").addEventListener("submit", async e=>{
   e.preventDefault();
   await db.from("custom_sections").insert({
@@ -1120,12 +1141,10 @@ async function loadCustomSections(){
   });
 }
 
-/* ====== الواجهة الرئيسية ====== */
 async function loadHeroForm(){
   const {data} = await db.from("site_settings").select("*");
   if(!data) return;
-  const map = {};
-  data.forEach(s=>map[s.key]=s.value);
+  const map = {}; data.forEach(s=>map[s.key]=s.value);
   if($("hTitle")) $("hTitle").value = map.hero_title||"";
   if($("hSubtitle")) $("hSubtitle").value = map.hero_subtitle||"";
   if($("hDesc")) $("hDesc").value = map.hero_desc||"";
@@ -1164,29 +1183,22 @@ $("heroForm").addEventListener("submit", async e=>{
 async function applyHeroCustom(){
   const {data} = await db.from("site_settings").select("*");
   if(!data) return;
-  const m = {};
-  data.forEach(s=>m[s.key]=s.value);
+  const m = {}; data.forEach(s=>m[s.key]=s.value);
 
-  // الأزرار
   const b1=$("serverInviteBtn"), b2=$("heroBtn2");
   if(b1){ if(m.hero_btn1_text) b1.textContent=m.hero_btn1_text; if(m.hero_btn1_url) b1.href=m.hero_btn1_url; }
   if(b2){ if(m.hero_btn2_text) b2.textContent=m.hero_btn2_text; if(m.hero_btn2_url) b2.href=m.hero_btn2_url; }
 
-  // نمط الصندوق
   const hero=$("heroBox");
   if(hero){
-    if(m.hero_style==="glass") hero.style.background="rgba(255,255,255,.06)";
-    else hero.style.background="var(--hero-bg)";
+    if(m.hero_style==="glass") hero.classList.add("glass");
+    else hero.classList.remove("glass");
   }
 
-  // زر التخطي
   const sk=$("skipSplash");
-  if(sk){
-    sk.innerHTML=`<span class="icon">${m.skip_icon||"⏭"}</span> ${m.skip_text||"تخطي"}`;
-  }
+  if(sk) sk.innerHTML=`<span class="icon">${m.skip_icon||"⏭"}</span> ${m.skip_text||"تخطي"}`;
 }
 
-/* ====== تسجيل دخول ديسكورد ====== */
 const DISCORD_CLIENT_ID="1567172148303372408";
 const DISCORD_REDIRECT="https://rex34x.github.io/Toor/";
 const discordLoginURL=`https://discord.com/api/oauth2/authorize?client_id=${DISCORD_CLIENT_ID}&redirect_uri=${encodeURIComponent(DISCORD_REDIRECT)}&response_type=code&scope=identify`;
@@ -1213,7 +1225,7 @@ if(code){
 
 async function showDiscordUser(user){
   const area=document.getElementById("authArea");
-  area.innerHTML=`<div class="user-chip">${user.avatar?`<img src="${user.avatar}" alt="">`:""}<span>${user.global_name||user.username}</span></div><button class="auth-btn" onclick="localStorage.removeItem('discordUser'); location.reload();">خروج</button>`;
+  area.innerHTML=`<div class="user-chip" onclick="toggleUserMenu()">${user.avatar?`<img src="${user.avatar}" alt="">`:""}<span>${user.global_name||user.username}</span></div><div class="user-menu" id="userMenu"><div class="u-name">${user.global_name||user.username}</div><div class="u-role" id="userRoleTxt">عضو</div><button onclick="localStorage.removeItem('discordUser'); location.reload();">🚪 تسجيل الخروج</button></div>`;
   const ADMIN_ROLE_IDS={"1582762009005522996":"owner","1567712564589367346":"middle","1567714916796862686":"middle"};
   let adminRole=null;
   const adminRoles=(user.roles||[]).filter(r=>r in ADMIN_ROLE_IDS);
@@ -1225,6 +1237,8 @@ async function showDiscordUser(user){
   if(adminRole){
     state.admin={display_name:user.global_name||user.username,role:adminRole,active:true,user_id:null};
     state.user={id:null,email:"discord:"+user.id};
+    const roleTxt = document.getElementById("userRoleTxt");
+    if(roleTxt) roleTxt.textContent = "الصلاحية: "+adminRole;
     $("loginPanel").hidden=true;
     $("adminPanel").hidden=false;
     $("adminIdentity").textContent=state.admin.display_name+" — الصلاحية: "+state.admin.role;
@@ -1234,6 +1248,8 @@ async function showDiscordUser(user){
     navigate("admin");
   }
 }
+
+window.toggleUserMenu = ()=>{ const m=$("userMenu"); if(m) m.classList.toggle("open"); };
 
 async function loadAll(){
   await loadStats(); await loadVisitors(); await loadAdmins(); await loadRulesAdmin();
@@ -1249,7 +1265,8 @@ $("logoutBtn").addEventListener("click", ()=>{
 });
 $("notifBell").addEventListener("click", ()=>{ navigate("admin"); markNotificationsRead(); });
 
-/* ====== التهيئة ====== */
+$("visitorSearch")?.addEventListener("input", loadVisitors);
+
 buildMenu();
 loadSettings();
 loadRules(); loadVoices(); loadRanks(); loadLinks(); loadTaqat();
