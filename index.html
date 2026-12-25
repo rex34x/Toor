@@ -1,995 +1,707 @@
+
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#061325">
 <title>TOOR SERVER | سيرفر تور</title>
+
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <style>
-:root {
-  --bg: #061325;
-  --bg-deep: #030a14;
-  --panel: rgba(14, 38, 68, 0.85);
-  --card: rgba(7, 22, 42, 0.88);
-  --card-hover: rgba(12, 34, 62, 0.95);
-  --border: rgba(147, 213, 255, 0.22);
-  --border-strong: rgba(56, 189, 248, 0.5);
-  --ice: #bfe9ff;
-  --blue: #38bdf8;
-  --blue-dark: #0284c7;
-  --text: #f0f9ff;
-  --muted: #94b8d3;
-  --green: #34d399;
-  --green-bg: rgba(52, 211, 153, 0.12);
-  --amber: #fbbf24;
-  --amber-bg: rgba(251, 191, 36, 0.12);
-  --red: #fb7185;
-  --red-bg: rgba(251, 113, 133, 0.12);
-  --purple: #a78bfa;
-  --radius: 14px;
-  --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
-}
-
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
-
-html {
-  scroll-behavior: smooth;
-}
-
-body {
-  font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
-  background: radial-gradient(circle at top center, #10325a 0%, #07192e 52%, #030a14 100%);
-  color: var(--text);
-  min-height: 100vh;
-  line-height: 1.7;
-  overflow-x: hidden;
-}
-
-/* خلفية الثلج */
-#canvas-bg {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-  z-index: 0;
-}
-
-/* شاشة الترحيب */
-#splash {
-  position: fixed;
-  inset: 0;
-  background: radial-gradient(circle at center, #0e2a4d, #040d1a);
-  z-index: 9999;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  transition: opacity 0.6s ease, visibility 0.6s ease;
-}
-
-#splash.hide {
-  opacity: 0;
-  visibility: hidden;
-}
-
-.splash-logo {
-  font-size: 2.5rem;
-  font-weight: 900;
-  letter-spacing: 3px;
-  color: var(--ice);
-  text-shadow: 0 0 25px rgba(56, 189, 248, 0.65);
-  margin-bottom: 1.2rem;
-}
-
-.spinner {
-  width: 48px;
-  height: 48px;
-  border: 3px solid rgba(56, 189, 248, 0.2);
-  border-top-color: var(--blue);
-  border-radius: 50%;
-  animation: spin 0.9s linear infinite;
-}
-
-@keyframes spin {
-  to { transform: rotate(360deg); }
-}
-
-.splash-text {
-  margin-top: 1rem;
-  color: var(--muted);
-  font-size: 0.95rem;
-}
-
-/* الهيدر */
-header {
-  position: sticky;
-  top: 0;
-  z-index: 100;
-  background: rgba(6, 19, 37, 0.85);
-  border-bottom: 1px solid var(--border);
-  backdrop-filter: blur(14px);
-  padding: 0.9rem 2rem;
-}
-
-.header-inner {
-  max-width: 1180px;
-  margin: 0 auto;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 1rem;
-  flex-wrap: wrap;
-}
-
-.brand {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  text-decoration: none;
-  color: var(--text);
-}
-
-.brand-badge {
-  width: 42px;
-  height: 42px;
-  border-radius: 10px;
-  background: linear-gradient(135deg, var(--blue), #0369a1);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-weight: 900;
-  font-size: 1.15rem;
-  color: #fff;
-  box-shadow: 0 0 15px rgba(56, 189, 248, 0.4);
-}
-
-.brand-title {
-  font-size: 1.25rem;
-  font-weight: 800;
-  color: var(--ice);
-  line-height: 1.2;
-}
-
-.brand-sub {
-  font-size: 0.75rem;
-  color: var(--muted);
-}
-
-nav {
-  display: flex;
-  align-items: center;
-  gap: 0.4rem;
-  flex-wrap: wrap;
-}
-
-.nav-link {
-  color: var(--muted);
-  text-decoration: none;
-  padding: 0.45rem 0.85rem;
-  border-radius: 8px;
-  font-size: 0.92rem;
-  transition: 0.2s;
-  cursor: pointer;
-}
-
-.nav-link:hover {
-  color: var(--text);
-  background: rgba(56, 189, 248, 0.12);
-}
-
-.header-actions {
-  display: flex;
-  align-items: center;
-  gap: 0.6rem;
-}
-
-/* الأزرار */
-.btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.4rem;
-  background: var(--blue);
-  color: #030a14;
-  border: none;
-  padding: 0.6rem 1.25rem;
-  border-radius: 9px;
-  font-size: 0.92rem;
-  font-weight: 700;
-  cursor: pointer;
-  transition: transform 0.15s ease, opacity 0.2s ease, box-shadow 0.2s ease;
-  text-decoration: none;
-}
-
-.btn:hover {
-  opacity: 0.92;
-  transform: translateY(-1px);
-  box-shadow: 0 6px 18px rgba(56, 189, 248, 0.28);
-}
-
-.btn:active {
-  transform: translateY(0);
-}
-
-.btn-outline {
-  background: transparent;
-  border: 1px solid var(--border-strong);
-  color: var(--ice);
-}
-
-.btn-outline:hover {
-  background: rgba(56, 189, 248, 0.14);
-}
-
-.btn-danger {
-  background: var(--red);
-  color: #fff;
-}
-
-.btn-success {
-  background: var(--green);
-  color: #030a14;
-}
-
-.btn-sm {
-  padding: 0.35rem 0.75rem;
-  font-size: 0.82rem;
-  border-radius: 7px;
-}
-
-/* الحاوية */
-.container {
-  position: relative;
-  z-index: 10;
-  max-width: 1180px;
-  margin: 0 auto;
-  padding: 2rem 1.25rem 4rem;
-}
-
-/* البطاقات */
-.card {
-  background: var(--card);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 1.75rem;
-  margin-bottom: 1.75rem;
-  backdrop-filter: blur(12px);
-  box-shadow: var(--shadow);
-  transition: border-color 0.25s ease;
-}
-
-.card:hover {
-  border-color: rgba(147, 213, 255, 0.38);
-}
-
-/* الهيرو */
-.hero {
-  text-align: center;
-  padding: 3.5rem 1.5rem;
-  background: linear-gradient(160deg, rgba(16, 50, 90, 0.55), rgba(4, 13, 26, 0.85));
-  border: 1px solid var(--border-strong);
-  position: relative;
-  overflow: hidden;
-}
-
-.hero-tag {
-  display: inline-block;
-  padding: 0.35rem 1rem;
-  border-radius: 999px;
-  background: rgba(56, 189, 248, 0.14);
-  border: 1px solid var(--border-strong);
-  color: var(--ice);
-  font-size: 0.85rem;
-  font-weight: 600;
-  margin-bottom: 1.25rem;
-}
-
-.hero h1 {
-  font-size: clamp(2rem, 4.5vw, 3.2rem);
-  font-weight: 900;
-  color: #fff;
-  margin-bottom: 0.85rem;
-  text-shadow: 0 4px 20px rgba(56, 189, 248, 0.3);
-}
-
-.hero p {
-  max-width: 680px;
-  margin: 0 auto 2rem;
-  color: var(--muted);
-  font-size: 1.05rem;
-}
-
-.hero-buttons {
-  display: flex;
-  justify-content: center;
-  gap: 0.85rem;
-  flex-wrap: wrap;
-}
-
-/* الإحصائيات */
-.stats-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-  gap: 1.15rem;
-  margin-bottom: 2rem;
-}
-
-.stat-box {
-  background: var(--card);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 1.35rem;
-  text-align: center;
-}
-
-.stat-num {
-  font-size: 1.9rem;
-  font-weight: 900;
-  color: var(--blue);
-}
-
-.stat-label {
-  color: var(--muted);
-  font-size: 0.9rem;
-  margin-top: 0.25rem;
-}
-
-/* العناوين */
-.section-head {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 1rem;
-  margin-bottom: 1.25rem;
-  flex-wrap: wrap;
-}
-
-.section-title {
-  font-size: 1.45rem;
-  color: var(--ice);
-  font-weight: 800;
-}
-
-.section-sub {
-  color: var(--muted);
-  font-size: 0.92rem;
-}
-
-/* الشبكة */
-.grid-2 {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
-  gap: 1.25rem;
-}
-
-.grid-3 {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-  gap: 1.25rem;
-}
-
-.feature-item {
-  background: rgba(4, 14, 28, 0.7);
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: 1.25rem;
-  transition: transform 0.2s ease, border-color 0.2s ease;
-}
-
-.feature-item:hover {
-  transform: translateY(-3px);
-  border-color: var(--blue);
-}
-
-.feature-item h3 {
-  color: var(--ice);
-  font-size: 1.08rem;
-  margin-bottom: 0.45rem;
-}
-
-.feature-item p {
-  color: var(--muted);
-  font-size: 0.9rem;
-}
-
-/* القوانين */
-.rules-list {
-  list-style: none;
-  display: grid;
-  gap: 0.75rem;
-}
-
-.rules-list li {
-  background: rgba(4, 14, 28, 0.65);
-  border: 1px solid var(--border);
-  border-right: 4px solid var(--blue);
-  border-radius: 9px;
-  padding: 0.85rem 1.1rem;
-  display: flex;
-  align-items: flex-start;
-  gap: 0.75rem;
-}
-
-.rule-num {
-  background: rgba(56, 189, 248, 0.16);
-  color: var(--blue);
-  font-weight: 800;
-  min-width: 28px;
-  height: 28px;
-  border-radius: 7px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 0.85rem;
-}
-
-/* الشارات */
-.badge {
-  display: inline-block;
-  padding: 0.22rem 0.65rem;
-  border-radius: 999px;
-  font-size: 0.78rem;
-  font-weight: 700;
-}
-
-.badge-high {
-  background: var(--red-bg);
-  color: var(--red);
-  border: 1px solid rgba(251, 113, 133, 0.35);
-}
-
-.badge-mid {
-  background: var(--amber-bg);
-  color: var(--amber);
-  border: 1px solid rgba(251, 191, 36, 0.35);
-}
-
-.badge-support {
-  background: var(--green-bg);
-  color: var(--green);
-  border: 1px solid rgba(52, 211, 153, 0.35);
-}
-
-.badge-info {
-  background: rgba(56, 189, 248, 0.14);
-  color: var(--blue);
-  border: 1px solid var(--border-strong);
-}
-
-/* النماذج */
-.form-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-  gap: 1rem;
-}
-
-.form-group {
-  margin-bottom: 1rem;
-}
-
-label {
-  display: block;
-  margin-bottom: 0.38rem;
-  color: var(--ice);
-  font-size: 0.9rem;
-  font-weight: 600;
-}
-
-input, select, textarea {
-  width: 100%;
-  padding: 0.72rem 0.9rem;
-  border-radius: 9px;
-  border: 1px solid var(--border);
-  background: rgba(3, 10, 20, 0.9);
-  color: var(--text);
-  font-family: inherit;
-  font-size: 0.94rem;
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
-}
-
-input:focus, select:focus, textarea:focus {
-  outline: none;
-  border-color: var(--blue);
-  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.18);
-}
-
-/* الرسائل */
-.msg {
-  margin-top: 0.85rem;
-  padding: 0.75rem 1rem;
-  border-radius: 9px;
-  font-size: 0.92rem;
-  display: none;
-}
-
-.msg.show {
-  display: block;
-}
-
-.msg.ok {
-  background: var(--green-bg);
-  color: var(--green);
-  border: 1px solid rgba(52, 211, 153, 0.35);
-}
-
-.msg.err {
-  background: var(--red-bg);
-  color: var(--red);
-  border: 1px solid rgba(251, 113, 133, 0.35);
-}
-
-.msg.info {
-  background: rgba(56, 189, 248, 0.12);
-  color: var(--ice);
-  border: 1px solid var(--border-strong);
-}
-
-/* الجداول */
-.table-wrap {
-  overflow-x: auto;
-  border: 1px solid var(--border);
-  border-radius: 10px;
-}
-
-table {
-  width: 100%;
-  border-collapse: collapse;
-  min-width: 560px;
-}
-
-th, td {
-  padding: 0.85rem 1rem;
-  border-bottom: 1px solid var(--border);
-  text-align: right;
-  font-size: 0.9rem;
-}
-
-th {
-  background: rgba(14, 38, 68, 0.75);
-  color: var(--ice);
-  font-weight: 700;
-}
-
-tr:last-child td {
-  border-bottom: none;
-}
-
-tbody tr:hover {
-  background: rgba(56, 189, 248, 0.06);
-}
-
-/* التبويبات داخل لوحة الإدارة */
-.tabs {
-  display: flex;
-  gap: 0.5rem;
-  margin-bottom: 1.5rem;
-  flex-wrap: wrap;
-  border-bottom: 1px solid var(--border);
-  padding-bottom: 0.85rem;
-}
-
-.tab-btn {
-  background: rgba(4, 14, 28, 0.7);
-  color: var(--muted);
-  border: 1px solid var(--border);
-  padding: 0.55rem 1.1rem;
-  border-radius: 9px;
-  cursor: pointer;
-  font-weight: 600;
-  transition: 0.2s;
-}
-
-.tab-btn.active {
-  background: var(--blue);
-  color: #030a14;
-  border-color: var(--blue);
-}
-
-/* الفوتر */
-footer {
-  position: relative;
-  z-index: 10;
-  border-top: 1px solid var(--border);
-  background: rgba(3, 10, 20, 0.9);
-  padding: 2rem 1.25rem;
-  text-align: center;
-  color: var(--muted);
-  font-size: 0.9rem;
-}
-
-.hidden {
-  display: none !important;
-}
-
-@media (max-width: 768px) {
-  header { padding: 0.85rem 1rem; }
-  .hero { padding: 2.25rem 1rem; }
-  .card { padding: 1.25rem; }
+:root{
+  --bg:#061325;
+  --panel:rgba(14,38,68,.82);
+  --card:rgba(5,19,36,.85);
+  --border:rgba(147,213,255,.25);
+  --ice:#bfe9ff;
+  --blue:#38bdf8;
+  --text:#f0f9ff;
+  --muted:#a5c9e3;
+  --green:#34d399;
+  --amber:#fbbf24;
+  --red:#fb7185;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+ font-family:system-ui,Tahoma,Arial,sans-serif;
+ background:radial-gradient(circle at top,#10325a,#07192e 55%,#040d1a);
+ color:var(--text);min-height:100vh;line-height:1.7;
+ overflow-x:hidden;
+}
+#bgCanvas{position:fixed;inset:0;width:100%;height:100%;
+ pointer-events:none;z-index:0}
+.app{position:relative;z-index:1;max-width:1150px;
+ margin:auto;padding:14px 18px 55px}
+header{
+ position:sticky;top:10px;z-index:20;
+ display:flex;justify-content:space-between;align-items:center;
+ flex-wrap:wrap;gap:12px;padding:13px 18px;
+ background:rgba(4,16,32,.92);
+ border:1px solid var(--border);border-radius:18px;
+ backdrop-filter:blur(12px);margin-bottom:24px;
+}
+.brand{font-size:19px;font-weight:900;color:var(--ice)}
+nav{display:flex;flex-wrap:wrap;gap:5px}
+nav button,.btn{
+ border:1px solid var(--border);background:rgba(56,189,248,.12);
+ color:var(--text);padding:10px 14px;border-radius:11px;
+ cursor:pointer;font:inherit;font-weight:700;
+ transition:.25s;text-decoration:none;display:inline-flex;
+ align-items:center;justify-content:center;gap:7px;
+}
+nav button:hover,.btn:hover{
+ background:rgba(56,189,248,.3);transform:translateY(-2px)
+}
+.btn.primary{background:linear-gradient(120deg,#0ea5e9,#7dd3fc);
+ color:#041324;border:0}
+.btn.danger{background:rgba(251,113,133,.15);color:#fecdd3}
+.btn.warning{background:rgba(251,191,36,.14);color:#fde68a}
+.btn:focus-visible, input:focus-visible,textarea:focus-visible,
+select:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+.page{display:none;animation:pageIn .45s ease}
+.page.active{display:block}
+@keyframes pageIn{
+ from{opacity:0;transform:translateY(16px)}
+ to{opacity:1;transform:translateY(0)}
+}
+.panel{
+ background:var(--panel);border:1px solid var(--border);
+ border-radius:22px;padding:25px;margin-bottom:20px;
+ box-shadow:0 16px 40px rgba(0,0,0,.25)
+}
+.hero{text-align:center;padding:65px 20px}
+.hero h1{font-size:clamp(34px,7vw,65px);color:white;
+ text-shadow:0 0 25px #38bdf888}
+.hero p{color:var(--ice);max-width:650px;margin:10px auto 25px}
+h2{font-size:25px;color:var(--ice-bright,var(--ice));margin-bottom:8px}
+h3{color:var(--ice);margin-bottom:10px}
+.desc{color:var(--muted);margin-bottom:20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.card{
+ background:var(--card);border:1px solid var(--border);
+ border-radius:16px;padding:18px;min-width:0
+}
+.card p,.muted{color:var(--muted)}
+.card-link{cursor:pointer;text-align:right;width:100%;font:inherit;color:inherit}
+.card-link:hover{border-color:var(--blue);transform:translateY(-3px)}
+.icon{font-size:27px;margin-bottom:7px}
+.form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+label{display:block;color:var(--ice);margin:10px 0 5px}
+input,select,textarea{
+ width:100%;padding:12px;border-radius:11px;
+ background:#03101f;color:white;border:1px solid var(--border);
+ font:inherit;min-width:0
+}
+textarea{min-height:95px;resize:vertical}
+button:disabled{opacity:.5;cursor:not-allowed}
+.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.between{justify-content:space-between}
+.tag{padding:4px 10px;border-radius:20px;font-size:12px;
+ background:#34d39922;color:var(--green);border:1px solid #34d39955}
+.tag.amber{background:#fbbf2422;color:var(--amber)}
+.tag.red{background:#fb718522;color:#fda4af}
+.list{display:grid;gap:10px;margin-top:15px}
+.item{background:var(--card);border:1px solid var(--border);
+ border-radius:13px;padding:14px}
+.item p{color:var(--muted);font-size:14px;white-space:pre-wrap}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0}
+.tabs button{min-height:44px}
+.hidden{display:none!important}
+#splash{
+ position:fixed;inset:0;z-index:1000;background:#041326;
+ display:flex;flex-direction:column;justify-content:center;
+ align-items:center;text-align:center;gap:14px;
+ transition:opacity .8s,visibility .8s
+}
+#splash.hide{opacity:0;visibility:hidden;pointer-events:none}
+.snowman{font-size:95px;animation:float 3s ease-in-out infinite;
+ filter:drop-shadow(0 0 20px #7dd3fc)}
+@keyframes float{50%{transform:translateY(-13px) rotate(3deg)}}
+.splash-title{font-size:clamp(35px,8vw,65px);font-weight:1000;
+ letter-spacing:5px;color:#e8f8ff;text-shadow:0 0 25px #38bdf8}
+.progress{height:7px;width:min(330px,80vw);background:#ffffff20;
+ border-radius:20px;overflow:hidden}
+.progress span{display:block;height:100%;width:0;
+ background:linear-gradient(90deg,#38bdf8,#e8f8ff);
+ animation:load 3s linear forwards}
+@keyframes load{to{width:100%}}
+footer{text-align:center;color:var(--muted);padding:20px}
+.notice{padding:12px;border:1px solid var(--border);
+ border-radius:12px;color:var(--muted);margin:12px 0}
+.task{padding:12px;background:#38bdf810;border-radius:10px;
+ border-right:3px solid var(--blue);margin:8px 0}
+@media(max-width:650px){
+ .app{padding:8px 12px 35px}
+ header{position:relative;top:0}
+ nav{width:100%}
+ nav button{flex:1 1 42%;font-size:13px}
+ .panel{padding:17px}
+ .hero{padding:40px 12px}
+ .hero .btn{width:100%}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation-duration:.01ms!important;
+ transition-duration:.01ms!important;scroll-behavior:auto!important}
 }
 </style>
 </head>
-<body>
 
-<canvas id="canvas-bg"></canvas>
+<body>
+<canvas id="bgCanvas"></canvas>
 
 <div id="splash">
-  <div class="splash-logo">TOOR SERVER</div>
-  <div class="spinner"></div>
-  <p class="splash-text">جاري تحميل البوابة الرسمية...</p>
+ <div class="snowman">⛄</div>
+ <div class="splash-title">TOOR SERVER</div>
+ <p>أهلاً بك في عالم تور ❄️</p>
+ <div class="progress"><span></span></div>
+ <small>جاري تجهيز عالم تور...</small>
 </div>
 
+<div class="app">
 <header>
-  <div class="header-inner">
-    <a class="brand" href="#top" onclick="showMainSite()">
-      <div class="brand-badge">TR</div>
-      <div>
-        <div class="brand-title">TOOR SERVER</div>
-        <div class="brand-sub">سيرفر تور الرسمي</div>
-      </div>
-    </a>
-
-    <nav id="mainNav">
-      <a class="nav-link" href="#features" onclick="showMainSite()">المميزات</a>
-      <a class="nav-link" href="#rules" onclick="showMainSite()">القوانين</a>
-      <a class="nav-link" href="#ranks" onclick="showMainSite()">الرتب</a>
-      <a class="nav-link" href="#ticketSection" onclick="showMainSite()">الدعم الفني</a>
-    </nav>
-
-    <div class="header-actions">
-      <button id="openLoginBtn" class="btn btn-outline">دخول الإدارة</button>
-      <button id="openAdminBtn" class="btn hidden">لوحة التحكم</button>
-      <button id="logoutBtn" class="btn btn-danger btn-sm hidden">خروج</button>
-    </div>
-  </div>
+ <div class="brand">❄️ TOOR SERVER</div>
+ <nav id="mainNav">
+  <button onclick="go('home')">الرئيسية</button>
+  <button onclick="go('join')">الانتماء</button>
+  <button onclick="go('voice')">VOICE</button>
+  <button onclick="go('rules')">القوانين</button>
+  <button onclick="go('adminLogin')">الإدارة</button>
+ </nav>
 </header>
 
-<main class="container" id="top">
-
-  <!-- تنبيه الإعداد إذا لم يتم استبدال مفاتيح Supabase -->
-  <div id="configWarning" class="msg err">
-    تنبيه: لم يتم وضع بيانات Supabase الحقيقية بعد. افتح ملف index.html واستبدل YOUR_SUPABASE_PROJECT_URL و YOUR_SUPABASE_ANON_OR_PUBLISHABLE_KEY ببيانات مشروعك.
+<!-- HOME -->
+<section id="home" class="page active">
+ <div class="panel hero">
+  <div class="snowman">⛄</div>
+  <h1>سيرفر تور</h1>
+  <p>مجتمع يجمع الاحترام والإبداع والفعاليات والتفاعل في أجواء شتوية مميزة.</p>
+  <div class="row" style="justify-content:center">
+   <button class="btn primary" onclick="go('join')">الانتماء للسيرفر</button>
+   <button class="btn" onclick="go('voice')">قنوات VOICE</button>
+   <a class="btn" href="https://www.tiktok.com/@toor_b" target="_blank" rel="noopener">حساب TikTok</a>
   </div>
+ </div>
+ <div class="grid">
+  <div class="card"><div class="icon">❄️</div><h3>مجتمع تور</h3><p>مكان للتواصل والاحترام والمشاركة.</p></div>
+  <div class="card"><div class="icon">🎙️</div><h3>القنوات الصوتية</h3><p>عشر قنوات صوتية مستقلة.</p><button class="btn" onclick="go('voice')">عرض القنوات</button></div>
+  <div class="card"><div class="icon">🛡️</div><h3>النظام الإداري</h3><p>لوائح ومهام وصلاحيات إدارية.</p><button class="btn" onclick="go('rules')">القوانين</button></div>
+ </div>
+</section>
 
-  <!-- ========== الواجهة الرئيسية للموقع ========== -->
-  <div id="mainSiteView">
+<!-- JOIN -->
+<section id="join" class="page">
+ <div class="panel">
+  <h2>🤝 الانتماء إلى سيرفر تور</h2>
+  <p class="desc">انضم إلى مجتمع Toor Server وشاركنا الأجواء.</p>
+  <a class="btn primary" href="https://discord.gg/6wTUZDdzu6" target="_blank" rel="noopener">الانضمام إلى Discord</a>
+  <a class="btn" href="https://www.tiktok.com/@toor_b" target="_blank" rel="noopener">حسابنا على TikTok</a>
+ </div>
+</section>
 
-    <section class="card hero">
-      <span class="hero-tag">المجتمع الرسمي • نظام إدارة متكامل</span>
-      <h1>مرحباً بك في TOOR SERVER</h1>
-      <p>
-        بيئة متكاملة للتواصل والألعاب والفعاليات، مع نظام دعم فني سريع ولوحة إدارة
-        متصلة بقاعدة البيانات مباشرة لإدارة الصلاحيات والطلبات بكفاءة عالية.
-      </p>
-      <div class="hero-buttons">
-        <a href="#ticketSection" class="btn">فتح تكت دعم</a>
-        <a href="#rules" class="btn btn-outline">استعراض القوانين</a>
-      </div>
-    </section>
+<!-- VOICE -->
+<section id="voice" class="page">
+ <div class="panel">
+  <h2>🎙️ قنوات VOICE</h2>
+  <p class="desc">كل قناة مستقلة وتفتح رابطها الخاص في Discord.</p>
+  <div id="voiceGrid" class="grid"></div>
+ </div>
+</section>
 
-    <section class="stats-grid">
-      <div class="stat-box">
-        <div class="stat-num">24/7</div>
-        <div class="stat-label">تواجد الدعم الفني</div>
-      </div>
-      <div class="stat-box">
-        <div class="stat-num">3</div>
-        <div class="stat-label">مستويات صلاحيات إدارية</div>
-      </div>
-      <div class="stat-box">
-        <div class="stat-num">100%</div>
-        <div class="stat-label">حماية وتشفير البيانات</div>
-      </div>
-      <div class="stat-box">
-        <div class="stat-num" id="publicAdminsCount">-</div>
-        <div class="stat-label">أعضاء طاقم الإدارة</div>
-      </div>
-    </section>
+<!-- RULES -->
+<section id="rules" class="page">
+ <div class="panel">
+  <h2>📜 القوانين الإدارية</h2>
+  <p class="desc">اللوائح العامة المنظمة للعمل الإداري في سيرفر تور.</p>
+  <div id="rulesContent"></div>
+ </div>
+</section>
 
-    <section id="features" class="card">
-      <div class="section-head">
-        <div>
-          <h2 class="section-title">مميزات السيرفر</h2>
-          <p class="section-sub">أهم ما يميز مجتمع سيرفر تور</p>
-        </div>
-      </div>
-      <div class="grid-3">
-        <div class="feature-item">
-          <h3>نظام إدارة احترافي</h3>
-          <p>لوحة تحكم مربوطة بقاعدة بيانات Supabase لتوزيع الصلاحيات بين الإدارة العليا والوسطى والدعم.</p>
-        </div>
-        <div class="feature-item">
-          <h3>تذاكر دعم منظمة</h3>
-          <p>أرسل استفسارك أو بلاغك مباشرة عبر النموذج ليظهر في لوحة الإدارة ويتم متابعته أولاً بأول.</p>
-        </div>
-        <div class="feature-item">
-          <h3>قوانين واضحة وعادلة</h3>
-          <p>لوائح تنظيمية تحمي حقوق الجميع وتضمن تجربة آمنة وممتعة لكل الأعضاء.</p>
-        </div>
-      </div>
-    </section>
+<!-- ADMIN LOGIN -->
+<section id="adminLogin" class="page">
+ <div class="panel" style="max-width:500px;margin:35px auto">
+  <h2>🔐 دخول الإدارة</h2>
+  <p class="desc">هذه المنطقة مخصصة للإداريين المخولين فقط.</p>
+  <form id="loginForm">
+   <label>البريد الإلكتروني</label>
+   <input id="email" type="email" required autocomplete="username">
+   <label>كلمة المرور</label>
+   <input id="password" type="password" required autocomplete="current-password">
+   <button class="btn primary" style="width:100%;margin-top:15px">تسجيل الدخول</button>
+  </form>
+  <p id="loginMessage" class="notice" aria-live="polite"></p>
+ </div>
+</section>
 
-    <section id="rules" class="card">
-      <div class="section-head">
-        <div>
-          <h2 class="section-title">القوانين واللوائح</h2>
-          <p class="section-sub">الالتزام بالقوانين يضمن استمرارك في المجتمع</p>
-        </div>
-      </div>
-      <ul class="rules-list">
-        <li>
-          <span class="rule-num">1</span>
-          <div><strong>الاحترام المتبادل:</strong> يُمنع منعاً باتاً السب أو القذف أو التنمر أو الإساءة لأي عضو أو إداري.</div>
-        </li>
-        <li>
-          <span class="rule-num">2</span>
-          <div><strong>عدم الإزعاج أو السبام:</strong> تجنب تكرار الرسائل أو المنشن العشوائي في الرومات العامة أو التذاكر.</div>
-        </li>
-        <li>
-          <span class="rule-num">3</span>
-          <div><strong>منع الروابط المشبوهة:</strong> أي محاولة لنشر روابط تهكير أو إعلانات غير مصرح بها تؤدي للحظر الفوري.</div>
-        </li>
-        <li>
-          <span class="rule-num">4</span>
-          <div><strong>احترام قرارات الإدارة:</strong> في حال وجود اعتراض، يرجى فتح تكت رسمي وتوضيح التفاصيل بأسلوب راقٍ.</div>
-        </li>
-        <li>
-          <span class="rule-num">5</span>
-          <div><strong>الخصوصية والأمان:</strong> يُحظر مشاركة بياناتك الشخصية أو بيانات غيرك داخل السيرفر.</div>
-        </li>
-      </ul>
-    </section>
-
-    <section id="ranks" class="card">
-      <div class="section-head">
-        <div>
-          <h2 class="section-title">الرتب الإدارية والصلاحيات</h2>
-          <p class="section-sub">الهيكل التنظيمي لإدارة TOOR SERVER</p>
-        </div>
-      </div>
-      <div class="grid-3">
-        <div class="feature-item">
-          <span class="badge badge-high">الإدارة العليا</span>
-          <h3 style="margin-top:0.6rem">High Admin / Owner</h3>
-          <p>صلاحية كاملة لإدارة جميع الإداريين، تعديل الرتب، إضافة حسابات جديدة، ومتابعة كافة التذاكر.</p>
-        </div>
-        <div class="feature-item">
-          <span class="badge badge-mid">الإدارة الوسطى</span>
-          <h3 style="margin-top:0.6rem">Mid Admin / Mod</h3>
-          <p>متابعة التذاكر، الرد على الاستفسارات، ومراجعة البلاغات مع الاطلاع على قائمة الطاقم.</p>
-        </div>
-        <div class="feature-item">
-          <span class="badge badge-support">الدعم الفني</span>
-          <h3 style="margin-top:0.6rem">Support Team</h3>
-          <p>استقبال تذاكر الأعضاء ومساعدتهم في حل المشاكل اليومية ورفع الحالات الصعبة للإدارة العليا.</p>
-        </div>
-      </div>
-    </section>
-
-    <section id="ticketSection" class="card">
-      <div class="section-head">
-        <div>
-          <h2 class="section-title">نظام التذاكر والدعم الفني</h2>
-          <p class="section-sub">أرسل طلبك وسيتم حفظه مباشرة ومراجعته من الإدارة</p>
-        </div>
-      </div>
-      <form id="ticketForm">
-        <div class="form-grid">
-          <div class="form-group">
-            <label for="ticketName">اسم المستخدم (ديسكورد / السيرفر)</label>
-            <input type="text" id="ticketName" required placeholder="مثال: Waleed_3X">
-          </div>
-          <div class="form-group">
-            <label for="ticketContact">وسيلة التواصل (اختياري)</label>
-            <input type="text" id="ticketContact" placeholder="يوزر ديسكورد أو بريد إلكتروني">
-          </div>
-          <div class="form-group">
-            <label for="ticketType">نوع الطلب</label>
-            <select id="ticketType">
-              <option value="دعم فني">دعم فني</option>
-              <option value="شكوى / بلاغ">شكوى / بلاغ</option>
-              <option value="استفسار عام">استفسار عام</option>
-              <option value="طلب رتبة / انضمام">طلب رتبة / انضمام</option>
-            </select>
-          </div>
-        </div>
-        <div class="form-group">
-          <label for="ticketDesc">تفاصيل الطلب</label>
-          <textarea id="ticketDesc" rows="4" required placeholder="اكتب تفاصيل المشكلة أو الطلب بوضوح..."></textarea>
-        </div>
-        <button type="submit" class="btn">إرسال التكت</button>
-        <div id="ticketMsg" class="msg"></div>
-      </form>
-    </section>
-
+<!-- ADMIN DASHBOARD -->
+<section id="dashboard" class="page">
+ <div class="panel">
+  <div class="row between">
+   <div><h2>🛡️ لوحة إدارة TOOR</h2><p id="adminWelcome" class="muted"></p></div>
+   <button class="btn danger" onclick="logout()">تسجيل الخروج</button>
   </div>
+  <div class="tabs">
+   <button class="btn" onclick="adminTab('overview')">الرئيسية الإدارية</button>
+   <button class="btn" onclick="adminTab('violations')">مركز Taqat</button>
+   <button class="btn" onclick="adminTab('meetings')">الاجتماعات</button>
+   <button class="btn" onclick="adminTab('ranks')">الرتب والمهام</button>
+   <button class="btn" onclick="adminTab('logs')">سجل العمليات</button>
+  </div>
+ </div>
 
-  <!-- ========== صفحة تسجيل دخول الإدارة ========== -->
-  <section id="loginView" class="card hidden" style="max-width:480px;margin:2rem auto;">
-    <div class="section-head">
-      <div>
-        <h2 class="section-title">تسجيل دخول الإدارة</h2>
-        <p class="section-sub">أدخل البريد الإلكتروني وكلمة المرور الخاصة بك</p>
-      </div>
+ <div id="admin-overview" class="admin-panel">
+  <div class="panel">
+   <h2>مركز التحكم</h2>
+   <div class="grid">
+    <div class="card"><h3>مركز المخالفات</h3><p>إدارة مخالفات الأعضاء والإدارة.</p><button class="btn" onclick="adminTab('violations')">فتح المركز</button></div>
+    <div class="card"><h3>الاجتماعات</h3><p>جدولة ومتابعة الاجتماعات.</p><button class="btn" onclick="adminTab('meetings')">فتح الاجتماعات</button></div>
+    <div class="card"><h3>القوانين والمهام</h3><p>الاطلاع على المسؤوليات الإدارية.</p><button class="btn" onclick="adminTab('ranks')">عرض المهام</button></div>
+   </div>
+  </div>
+ </div>
+
+ <div id="admin-violations" class="admin-panel hidden">
+  <div class="panel">
+   <h2>⚖️ مركز Taqat للمخالفات والعقوبات</h2>
+   <p class="desc">السجلات هنا سرية ولا تظهر إلا للحسابات الإدارية المصرح لها.</p>
+   <div class="tabs">
+    <button class="btn" onclick="loadViolations('member')">مخالفات الأعضاء</button>
+    <button class="btn" onclick="loadViolations('admin')">مخالفات الإدارة</button>
+   </div>
+   <form id="violationForm">
+    <input type="hidden" id="vCategory" value="member">
+    <div class="form-grid">
+     <div><label>اسم المخالف</label><input id="vName" required></div>
+     <div><label>معرف Discord (اختياري)</label><input id="vDiscord"></div>
+     <div><label>نوع المخالفة</label><select id="vType" required></select></div>
+     <div><label>العقوبة</label>
+      <select id="vPenalty">
+       <option>تنبيه شفهي</option><option>إنذار أول</option>
+       <option>إنذار ثانٍ</option><option>إنذار نهائي</option>
+       <option>كتم مؤقت</option><option>إيقاف مؤقت</option>
+       <option>سجن افتراضي</option><option>سحب رتبة</option>
+       <option>تعليق صلاحيات</option><option>إحالة للإدارة العليا</option>
+       <option>حظر وفق اللوائح</option>
+      </select>
+     </div>
+     <div><label>مدة العقوبة</label><input id="vDuration" placeholder="مثال: 24 ساعة أو حسب القرار"></div>
     </div>
-    <form id="loginForm">
-      <div class="form-group">
-        <label for="email">البريد الإلكتروني</label>
-        <input type="email" id="email" required placeholder="admin@toorserver.local">
-      </div>
-      <div class="form-group">
-        <label for="password">كلمة المرور</label>
-        <input type="password" id="password" required placeholder="••••••••">
-      </div>
-      <button type="submit" class="btn" style="width:100%">دخول إلى اللوحة</button>
-      <button type="button" class="btn btn-outline" style="width:100%;margin-top:0.65rem" onclick="showMainSite()">العودة للموقع</button>
-      <div id="loginMsg" class="msg"></div>
-    </form>
-  </section>
+    <label>تفاصيل المخالفة والأدلة</label>
+    <textarea id="vDetails"></textarea>
+    <button class="btn primary" style="margin-top:12px">حفظ المخالفة</button>
+   </form>
+   <div id="violationsList" class="list"></div>
+  </div>
+ </div>
 
-  <!-- ========== لوحة التحكم الإدارية ========== -->
-  <section id="adminView" class="card hidden">
-    <div class="section-head">
-      <div>
-        <h2 class="section-title">لوحة التحكم بالإدارة</h2>
-        <p class="section-sub" id="userInfo">جاري التحقق من الحساب...</p>
-      </div>
-      <div style="display:flex;gap:0.5rem;flex-wrap:wrap">
-        <button class="btn btn-outline btn-sm" onclick="showMainSite()">عرض الموقع</button>
-        <button class="btn btn-sm" onclick="refreshAllAdminData()">تحديث البيانات</button>
-      </div>
-    </div>
+ <div id="admin-meetings" class="admin-panel hidden">
+  <div class="panel">
+   <h2>📅 الاجتماعات الإدارية</h2>
+   <p class="desc">المواعيد الأسبوعية: الأحد والثلاثاء والخميس.</p>
+   <form id="meetingForm">
+    <label>عنوان الاجتماع</label><input id="mTitle" required>
+    <label>موعد الاجتماع</label><input id="mDate" type="datetime-local" required>
+    <label>جدول الأعمال</label><textarea id="mDescription"></textarea>
+    <button class="btn primary" style="margin-top:12px">إضافة اجتماع</button>
+   </form>
+   <div id="meetingsList" class="list"></div>
+  </div>
+ </div>
 
-    <div class="tabs">
-      <button class="tab-btn active" data-tab="tabAdmins" onclick="switchTab(this)">الإداريون والصلاحيات</button>
-      <button class="tab-btn" data-tab="tabTickets" onclick="switchTab(this)">تذاكر الدعم</button>
-      <button class="tab-btn" data-tab="tabAddAdmin" onclick="switchTab(this)">إضافة إداري جديد</button>
-    </div>
+ <div id="admin-ranks" class="admin-panel hidden">
+  <div class="panel">
+   <h2>🛡️ الرتب والمهام الإدارية</h2>
+   <div id="rankTasks"></div>
+  </div>
+ </div>
 
-    <div id="adminMsg" class="msg"></div>
+ <div id="admin-logs" class="admin-panel hidden">
+  <div class="panel">
+   <h2>سجل العمليات الإدارية</h2>
+   <div id="logsList" class="list"></div>
+  </div>
+ </div>
+</section>
 
-    <!-- تبويب الإداريين -->
-    <div id="tabAdmins" class="tab-panel">
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>البريد الإلكتروني</th>
-              <th>الاسم</th>
-              <th>الرتبة / الصلاحية</th>
-              <th>الحالة</th>
-              <th>إجراء</th>
-            </tr>
-          </thead>
-          <tbody id="adminsTable">
-            <tr><td colspan="5" style="text-align:center;color:var(--muted)">جاري تحميل البيانات...</td></tr>
-          </tbody>
-        </table>
-      </div>
-    </div>
-
-    <!-- تبويب التذاكر -->
-    <div id="tabTickets" class="tab-panel hidden">
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>المستخدم</th>
-              <th>النوع</th>
-              <th>التفاصيل</th>
-              <th>الحالة</th>
-              <th>إجراء</th>
-            </tr>
-          </thead>
-          <tbody id="ticketsTable">
-            <tr><td colspan="5" style="text-align:center;color:var(--muted)">جاري تحميل التذاكر...</td></tr>
-          </tbody>
-        </table>
-      </div>
-    </div>
-
-    <!-- تبويب إضافة إداري جديد -->
-    <div id="tabAddAdmin" class="tab-panel hidden">
-      <div class="grid-2">
-        <div class="feature-item">
-          <h3>إضافة إداري إلى جدول admin_users</h3>
-          <p style="margin-bottom:1rem">
-            تأكد أولاً من إنشاء حساب البريد الإلكتروني وكلمة المرور من لوحة Supabase Authentication → Users، ثم أضفه هنا لتفعيل صلاحياته.
-          </p>
-          <form id="addAdminForm">
-            <div class="form-group">
-              <label for="newAdminEmail">البريد الإلكتروني للإداري</label>
-              <input type="email" id="newAdminEmail" required placeholder="deputy@toorserver.local">
-            </div>
-            <div class="form-group">
-              <label for="newAdminName">الاسم / اللقب</label>
-              <input type="text" id="newAdminName" placeholder="مثال: النائب">
-            </div>
-            <div class="form-group">
-              <label for="newAdminRole">الرتبة / الصلاحية</label>
-              <select id="newAdminRole">
-                <option value="الإدارة العليا">الإدارة العليا</option>
-                <option value="الإدارة الوسطى" selected>الإدارة الوسطى</option>
-                <option value="الدعم الفني">الدعم الفني</option>
-              </select>
-            </div>
-            <button type="submit" class="btn btn-success">حفظ الإداري</button>
-            <div id="addAdminMsg" class="msg"></div>
-          </form>
-        </div>
-
-        <div class="feature-item">
-          <h3>خطوات إضافة نائب أو إداري جديد</h3>
-          <p style="margin-bottom:0.65rem">1. افتح لوحة مشروعك في <strong>Supabase</strong>.</p>
-          <p style="margin-bottom:0.65rem">2. ادخل على <strong>Authentication → Users</strong>.</p>
-          <p style="margin-bottom:0.65rem">3. اضغط <strong>Add user → Create new user</strong> واكتب بريده وكلمة مروره.</p>
-          <p style="margin-bottom:0.65rem">4. ارجع هنا واملأ النموذج بنفس البريد واختر رتبته.</p>
-          <p>5. يقدر يسجل دخول فوراً من زر <strong>دخول الإدارة</strong> وتظهر له صلاحياته.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-</main>
-
-<footer>
-  <p>© 2026 TOOR SERVER | سيرفر تور — جميع الحقوق محفوظة</p>
-</footer>
+<footer>© 2026 TOOR SERVER — جميع الحقوق محفوظة ❄️</footer>
+</div>
 
 <script>
-// =========================================================
-// 1) إعدادات Supabase — استبدل القيمتين التاليتين ببيانات مشروعك
-// =========================================================
+/* =========================================
+   SUPABASE CONFIGURATION
+   ضع بيانات مشروعك هنا
+========================================= */
 const SUPABASE_URL = "YOUR_SUPABASE_PROJECT_URL";
 const SUPABASE_KEY = "YOUR_SUPABASE_ANON_OR_PUBLISHABLE_KEY";
 
-const isConfigured =
-  SUPABASE_URL &&
-  SUPABASE_KEY &&
-  !SUPABASE_URL.includes("YOUR_SUPABASE") &&
-  !SUPABASE_KEY.includes("YOUR_SUPABASE");
+const configured =
+ !SUPABASE_URL.startsWith("YOUR_") &&
+ !SUPABASE_KEY.startsWith("YOUR_");
 
-let sb = null;
-const configWarning = document.getElementById("configWarning");
+const db = configured
+ ? window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY)
+ : null;
 
-if (isConfigured && window.supabase) {
-  sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-} else {
-  configWarning.classList.add("show");
+let currentAdmin = null;
+let currentCategory = "member";
+
+/* =========================================
+   NAVIGATION
+========================================= */
+function go(id){
+ document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+ const target=document.getElementById(id);
+ if(target) target.classList.add("active");
+ window.scrollTo({top:0,behavior:"smooth"});
+ if(id==="dashboard" && !currentAdmin) go("adminLogin");
+}
+function adminTab(name){
+ if(!currentAdmin)return go("adminLogin");
+ document.querySelectorAll(".admin-panel").forEach(p=>p.classList.add("hidden"));
+ document.getElementById("admin-"+name)?.classList.remove("hidden");
+ if(name==="meetings")loadMeetings();
+ if(name==="logs")loadLogs();
+ if(name==="violations")loadViolations(currentCategory);
 }
 
-// =========================================================
-// 2) خلفية الثلج وشاشة الترحيب
-// =========================================================
-const canvas = document.getElementById("canvas-bg");
-const ctx = canvas.getContext("2d");
-let particles = [];
+/* =========================================
+   VOICE LINKS
+========================================= */
+const voiceLinks=[
+ "1567709265555234920",
+ "1567709673480519770",
+ "1567709802153381918",
+ "1567709879622307940",
+ "1567710003245359145",
+ "1567710080479142100",
+ "1567710157847138335",
+ "1567710209915359383",
+ "1567710277506564186",
+ "1567710349623558224"
+];
+document.getElementById("voiceGrid").innerHTML=voiceLinks.map((id,i)=>`
+ <a class="card card-link" href="https://discord.com/channels/1567148826580623420/${id}" target="_blank" rel="noopener">
+  <div class="icon">🎙️</div><h3>Toor ${i+1}</h3>
+  <p>فتح القناة الصوتية في Discord ←</p>
+ </a>`).join("");
 
-function resizeCanvas() {
-  canvas.width = window.innerWidth;
-  canvas.height = window.innerHeight;
+/* =========================================
+   ARABIC ADMIN RULES
+========================================= */
+const rules=[
+ ["الالتزام الإداري",[
+ "الالتزام بالاحترام والحياد في التعامل مع الجميع.",
+ "تنفيذ المهام وفق الصلاحيات المحددة لكل رتبة.",
+ "عدم استغلال المنصب لتحقيق مصالح شخصية.",
+ "المحافظة على سرية المعلومات الإدارية.",
+ "توثيق القرارات والعقوبات المهمة.",
+ "عدم التدخل في صلاحيات إداري آخر دون تنسيق.",
+ "الالتزام بالتعليمات المعتمدة من الإدارة العليا.",
+ "رفع التقارير عند الطلب."
+ ]],
+ ["التعامل مع الأعضاء",[
+ "الاستماع إلى الشكاوى والتعامل معها بعدالة.",
+ "عدم الإساءة أو الاستفزاز أو التمييز.",
+ "شرح القوانين للأعضاء بوضوح.",
+ "عدم إصدار عقوبة دون سبب واضح.",
+ "احترام خصوصية الأعضاء وعدم نشر بياناتهم."
+ ]],
+ ["الحضور والاجتماعات",[
+ "متابعة الإعلانات ومواعيد الاجتماعات.",
+ "الاعتذار المسبق عند تعذر الحضور.",
+ "المشاركة باحترام في مناقشات الاجتماعات.",
+ "تنفيذ المهام المسندة بعد الاجتماع."
+ ]],
+ ["المخالفات والمراجعة",[
+ "تتناسب العقوبة مع جسامة المخالفة وتكرارها.",
+ "يجب توثيق سبب كل عقوبة.",
+ "يحق للعضو طلب مراجعة القرار عبر القنوات المعتمدة.",
+ "لا يجوز حذف السجلات لتغطية مخالفة.",
+ "تراجع العقوبات الجسيمة من الإدارة العليا."
+ ]]
+];
+document.getElementById("rulesContent").innerHTML=rules.map(group=>`
+ <div class="card" style="margin:12px 0"><h3>${group[0]}</h3>
+ ${group[1].map((x,i)=>`<div class="task">${i+1}. ${x}</div>`).join("")}</div>`).join("");
+
+/* =========================================
+   ROLE TASKS
+========================================= */
+const roleTasks={
+ owner:["اعتماد السياسات والقرارات العليا","إدارة الصلاحيات الحساسة","مراجعة أداء الإدارات","اعتماد التعيينات والترقيات العليا","الإشراف على أمن المجتمع"],
+ upper:["متابعة الإدارات والأقسام","مراجعة التقارير","اعتماد الخطط التشغيلية","حل النزاعات المصعّدة","متابعة أداء القيادات"],
+ middle:["تنظيم عمل المشرفين","متابعة المناوبات","مراجعة المخالفات","تدريب الإداريين","رفع التقارير"],
+ interactive:["تنظيم الفعاليات","تشجيع التفاعل الإيجابي","استقبال اقتراحات الأعضاء","تنسيق الأنشطة","رفع ملخص النشاط"]
+};
+const roleNames={owner:"المالك",upper:"الإدارة العليا",middle:"الإدارة الوسطى",interactive:"الإدارة التفاعلية"};
+document.getElementById("rankTasks").innerHTML=Object.keys(roleTasks).map(key=>`
+ <div class="card" style="margin:12px 0"><h3>${roleNames[key]}</h3>
+ ${roleTasks[key].map((t,i)=>`<div class="task">${i+1}. ${t}</div>`).join("")}</div>`).join("");
+
+/* =========================================
+   AUTHENTICATION
+========================================= */
+document.getElementById("loginForm").addEventListener("submit",async e=>{
+ e.preventDefault();
+ const message=document.getElementById("loginMessage");
+ if(!db){message.textContent="أضف بيانات Supabase أولاً.";return;}
+ message.textContent="جارٍ التحقق...";
+ const {data,error}=await db.auth.signInWithPassword({
+  email:document.getElementById("email").value.trim(),
+  password:document.getElementById("password").value
+ });
+ if(error){message.textContent="تعذر تسجيل الدخول. تحقق من البيانات.";return;}
+ await checkAdmin();
+ if(!currentAdmin){
+  await db.auth.signOut();
+  message.textContent="هذا الحساب غير مخوّل لدخول لوحة الإدارة.";
+  return;
+ }
+ message.textContent="";
+ go("dashboard");
+});
+
+async function checkAdmin(){
+ if(!db)return false;
+ const {data:{user}}=await db.auth.getUser();
+ if(!user){currentAdmin=null;return false;}
+ const {data,error}=await db.from("admin_users")
+  .select("user_id,display_name,role,active")
+  .eq("user_id",user.id).maybeSingle();
+ if(error || !data || !data.active){currentAdmin=null;return false;}
+ currentAdmin=data;
+ document.getElementById("adminWelcome").textContent=
+  "مرحباً "+data.display_name+" — "+(roleNames[data.role]||data.role);
+ return true;
 }
-window.addEventListener("resize", resizeCanvas);
-resizeCanvas();
 
-for (let i = 0; i < 85; i++) {
-  particles.push({
-    x: Math.random() * canvas.width,
-    y: Math.random() * canvas.height,
-    r: Math.random() * 2.2 + 0.8,
-    vy: Math.random() * 1.1 + 0.4,
-    vx: (Math.random() - 0.5) * 0.35
-  });
+async function logout(){
+ if(db)await db.auth.signOut();
+ currentAdmin=null;
+ go("home");
 }
 
-function drawSnow() {
-  ctx.clearRect(0, 0, canvas.width, canvas.height);
-  ctx.fillStyle = "rgba(191, 233, 255, 0.55)";
-  ctx.beginPath();
-  for (const p of particles) {
+async function requireAdmin(){
+ if(!db || !currentAdmin){
+  go("adminLogin");return false;
+ }
+ const ok=await checkAdmin();
+ if(!ok){go("adminLogin");return false;}
+ return true;
+}
+
+if(db){
+ db.auth.onAuthStateChange((event,session)=>{
+  if(event==="SIGNED_OUT")currentAdmin=null;
+ });
+}
+
+/* =========================================
+   TAQAT VIOLATIONS
+========================================= */
+const violationTypes={
+ member:[
+ "السب والشتم","الإساءة الشخصية","الاستفزاز المتعمد",
+ "الإزعاج الصوتي","السبام والتكرار","التخريب",
+ "الإعلانات غير المصرح بها","انتحال الشخصية",
+ "نشر روابط ضارة","التهديد والمضايقة","إثارة النزاعات",
+ "مخالفة تعليمات المشرفين","إساءة استخدام القنوات",
+ "تعطيل الفعاليات","تكرار المخالفات"
+ ],
+ admin:[
+ "استغلال الصلاحيات","إساءة استخدام أوامر الإدارة",
+ "التحيز والمحسوبية","إفشاء المعلومات الإدارية",
+ "الغياب دون اعتذار","تجاهل الشكاوى",
+ "إساءة التعامل مع الأعضاء","عقوبة دون توثيق",
+ "التدخل في صلاحيات الآخرين","التلاعب بالسجلات",
+ "مخالفة قرارات الإدارة العليا","تعطيل مهام الفريق",
+ "إهمال المسؤوليات","تجاوز التسلسل الإداري",
+ "إساءة استخدام الثقة الإدارية"
+ ]
+};
+
+function setViolationTypes(category){
+ const select=document.getElementById("vType");
+ select.innerHTML=violationTypes[category].map(x=>`<option>${x}</option>`).join("");
+ document.getElementById("vCategory").value=category;
+}
+async function loadViolations(category){
+ if(!await requireAdmin())return;
+ currentCategory=category;
+ setViolationTypes(category);
+ const list=document.getElementById("violationsList");
+ list.innerHTML='<p class="muted">جارٍ تحميل السجلات...</p>';
+ const {data,error}=await db.from("violations")
+  .select("*").eq("category",category).order("created_at",{ascending:false});
+ if(error){list.textContent="تعذر تحميل السجلات.";return;}
+ list.innerHTML=data.length?data.map(v=>`
+  <div class="item">
+   <div class="row between"><strong>${escapeHTML(v.person_name)}</strong>
+   <span class="tag ${v.status==="active"?"red":""}">${escapeHTML(v.status)}</span></div>
+   <p>المخالفة: ${escapeHTML(v.violation_type)}</p>
+   <p>العقوبة: ${escapeHTML(v.penalty)} ${escapeHTML(v.duration||"")}</p>
+   <p>التفاصيل: ${escapeHTML(v.details||"لا توجد تفاصيل")}</p>
+   <p>التاريخ: ${new Date(v.created_at).toLocaleString("ar-SA")}</p>
+   ${v.status==="active"?`<button class="btn" onclick="closeViolation('${v.id}')">إنهاء العقوبة</button>`:""}
+  </div>`).join(""):'<p class="muted">لا توجد مخالفات مسجلة.</p>';
+}
+
+document.getElementById("violationForm").addEventListener("submit",async e=>{
+ e.preventDefault();
+ if(!await requireAdmin())return;
+ const payload={
+  category:document.getElementById("vCategory").value,
+  person_name:document.getElementById("vName").value.trim(),
+  discord_id:document.getElementById("vDiscord").value.trim(),
+  violation_type:document.getElementById("vType").value,
+  penalty:document.getElementById("vPenalty").value,
+  duration:document.getElementById("vDuration").value.trim(),
+  details:document.getElementById("vDetails").value.trim(),
+  issued_by:currentAdmin.user_id
+ };
+ const {error}=await db.from("violations").insert(payload);
+ if(error){alert("تعذر حفظ المخالفة. تحقق من الصلاحيات.");return;}
+ await logAction("إضافة مخالفة",payload.person_name+" - "+payload.violation_type);
+ e.target.reset();
+ setViolationTypes(currentCategory);
+ loadViolations(currentCategory);
+});
+
+async function closeViolation(id){
+ if(!await requireAdmin())return;
+ if(!confirm("هل تريد إنهاء هذه العقوبة؟"))return;
+ const {error}=await db.from("violations").update({status:"completed"}).eq("id",id);
+ if(error){alert("تعذر تحديث السجل.");return;}
+ await logAction("إنهاء عقوبة",id);
+ loadViolations(currentCategory);
+}
+
+/* =========================================
+   MEETINGS
+========================================= */
+document.getElementById("meetingForm").addEventListener("submit",async e=>{
+ e.preventDefault();
+ if(!await requireAdmin())return;
+ const date=document.getElementById("mDate").value;
+ const payload={
+  title:document.getElementById("mTitle").value.trim(),
+  meeting_date:new Date(date).toISOString(),
+  description:document.getElementById("mDescription").value.trim(),
+  created_by:currentAdmin.user_id
+ };
+ const {error}=await db.from("meetings").insert(payload);
+ if(error){alert("تعذر حفظ الاجتماع.");return;}
+ await logAction("إضافة اجتماع",payload.title);
+ e.target.reset();loadMeetings();
+});
+
+async function loadMeetings(){
+ if(!await requireAdmin())return;
+ const list=document.getElementById("meetingsList");
+ const {data,error}=await db.from("meetings").select("*")
+  .order("meeting_date",{ascending:true});
+ if(error){list.textContent="تعذر تحميل الاجتماعات.";return;}
+ list.innerHTML=data.length?data.map(m=>`
+  <div class="item">
+   <h3>${escapeHTML(m.title)}</h3>
+   <p>${new Date(m.meeting_date).toLocaleString("ar-SA",{timeZone:"Asia/Riyadh"})} — الرياض</p>
+   <p>${escapeHTML(m.description||"")}</p>
+   <button class="btn warning" onclick="deleteMeeting('${m.id}')">حذف الاجتماع</button>
+  </div>`).join(""):'<p class="muted">لا توجد اجتماعات مجدولة.</p>';
+}
+
+async function deleteMeeting(id){
+ if(!await requireAdmin())return;
+ if(!confirm("تأكيد حذف الاجتماع؟"))return;
+ const {error}=await db.from("meetings").delete().eq("id",id);
+ if(error){alert("تعذر حذف الاجتماع.");return;}
+ await logAction("حذف اجتماع",id);
+ loadMeetings();
+}
+
+/* =========================================
+   AUDIT LOGS
+========================================= */
+async function logAction(action,details){
+ if(!currentAdmin)return;
+ await db.from("admin_logs").insert({
+  action,details,actor:currentAdmin.user_id
+ });
+}
+async function loadLogs(){
+ if(!await requireAdmin())return;
+ const list=document.getElementById("logsList");
+ const {data,error}=await db.from("admin_logs").select("*")
+  .order("created_at",{ascending:false}).limit(100);
+ if(error){list.textContent="تعذر تحميل السجل.";return;}
+ list.innerHTML=data.length?data.map(x=>`
+  <div class="item"><strong>${escapeHTML(x.action)}</strong>
+  <p>${escapeHTML(x.details||"")}</p>
+  <p>${new Date(x.created_at).toLocaleString("ar-SA")}</p></div>
+ `).join(""):'<p class="muted">لا توجد عمليات مسجلة.</p>';
+}
+
+/* Escape untrusted database text before HTML insertion */
+function escapeHTML(value){
+ return String(value??"").replace(/[&<>"']/g,c=>({
+  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ }[c]));
+}
+
+/* =========================================
+   SNOW & STARS CANVAS
+========================================= */
+const canvas=document.getElementById("bgCanvas");
+const ctx=canvas.getContext("2d");
+let W=0,H=0,flakes=[],stars=[];
+function resize(){
+ const dpr=Math.min(devicePixelRatio||1,2);
+ W=innerWidth;H=innerHeight;
+ canvas.width=W*dpr;canvas.height=H*dpr;
+ ctx.setTransform(dpr,0,0,dpr,0,0);
+ flakes=Array.from({length:Math.min(100,Math.floor(W/9))},()=>({
+  x:Math.random()*W,y:Math.random()*H,
+  r:Math.random()*2.7+.6,v:Math.random()*.8+.35,
+  drift:(Math.random()-.5)*.6
+ }));
+ stars=Array.from({length:90},()=>({
+  x:Math.random()*W,y:Math.random()*H,
+  r:Math.random()*1.4+.3,a:Math.random(),d:.003+Math.random()*.009
+ }));
+}
+addEventListener("resize",resize);resize();
+function animate(){
+ ctx.clearRect(0,0,W,H);
+ stars.forEach(s=>{
+  s.a+=s.d;if(s.a>1||s.a<.15)s.d*=-1;
+  ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,Math.PI*2);
+  ctx.fillStyle=`rgba(220,244,255,${s.a})`;ctx.fill();
+ });
+ flakes.forEach(f=>{
+  ctx.beginPath();ctx.arc(f.x,f.y,f.r,0,Math.PI*2);
+  ctx.fillStyle="rgba(235,248,255,.8)";ctx.fill();
+  f.y+=f.v;f.x+=f.drift+Math.sin(f.y/45)*.25;
+  if(f.y>H+5){f.y=-5;f.x=Math.random()*W}
+  if(f.x>W)f.x=0;if(f.x<0)f.x=W;
+ });
+ requestAnimationFrame(animate);
+}
+if(!matchMedia("(prefers-reduced-motion: reduce)").matches)animate();
+
+/* =========================================
+   STARTUP & CROSS-DEVICE SESSION
+========================================= */
+setTimeout(()=>document.getElementById("splash").classList.add("hide"),3000);
+
+(async()=>{
+ if(!db)return;
+ const {data:{session}}=await db.auth.getSession();
+ if(session && await checkAdmin()){
+  go("dashboard");
+ }
+})();
+</script>
+</body>
+</html>
