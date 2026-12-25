@@ -438,64 +438,119 @@ const roleTasks={
 const roleNames={owner:"المالك",upper:"الإدارة العليا",middle:"الإدارة الوسطى",interactive:"الإدارة التفاعلية"};
 document.getElementById("rankTasks").innerHTML=Object.keys(roleTasks).map(key=>`
  <div class="card" style="margin:12px 0"><h3>${roleNames[key]}</h3>
- ${roleTasks[key].map((t,i)=>`<div class="task">${i+1}. ${t}</div>`).join("")}</div>`).join("");
+ ${roleTasks[key].map((t,i)=>`<div class="task">${i+1}. ${t}</div>`).join("")}</div>`).
 
-/* =========================================
-   AUTHENTICATION
+  /* =========================================
+   AUTHENTICATION - TOOR SERVER
 ========================================= */
-document.getElementById("loginForm").addEventListener("submit",async e=>{
- e.preventDefault();
- const message=document.getElementById("loginMessage");
- if(!db){message.textContent="أضف بيانات Supabase أولاً.";return;}
- message.textContent="جارٍ التحقق...";
- const {data,error}=await db.auth.signInWithPassword({
-  email:document.getElementById("email").value.trim(),
-  password:document.getElementById("password").value
- });
- if(error){message.textContent="تعذر تسجيل الدخول. تحقق من البيانات.";return;}
- await checkAdmin();
- if(!currentAdmin){
-  await db.auth.signOut();
-  message.textContent="هذا الحساب غير مخوّل لدخول لوحة الإدارة.";
-  return;
- }
- message.textContent="";
- go("dashboard");
+
+const ADMIN_EMAIL = "Toor502@gmail.com";
+
+document.getElementById("loginForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+
+  const message = document.getElementById("loginMessage");
+  const email = document.getElementById("email").value.trim();
+  const password = document.getElementById("password").value;
+
+  if (!db) {
+    message.textContent = "أضف بيانات Supabase أولاً.";
+    return;
+  }
+
+  if (email.toLowerCase() !== ADMIN_EMAIL.toLowerCase()) {
+    message.textContent = "هذا البريد غير مصرح له بدخول الإدارة.";
+    return;
+  }
+
+  message.textContent = "جارٍ تسجيل الدخول...";
+
+  const { error } = await db.auth.signInWithPassword({
+    email: ADMIN_EMAIL,
+    password
+  });
+
+  if (error) {
+    message.textContent = "تعذر تسجيل الدخول. تحقق من البيانات.";
+    return;
+  }
+
+  const authorized = await checkAdmin();
+
+  if (!authorized) {
+    await db.auth.signOut();
+    message.textContent = "هذا الحساب غير مخوّل لدخول لوحة الإدارة.";
+    return;
+  }
+
+  message.textContent = "";
+  go("dashboard");
 });
 
-async function checkAdmin(){
- if(!db)return false;
- const {data:{user}}=await db.auth.getUser();
- if(!user){currentAdmin=null;return false;}
- const {data,error}=await db.from("admin_users")
-  .select("user_id,display_name,role,active")
-  .eq("user_id",user.id).maybeSingle();
- if(error || !data || !data.active){currentAdmin=null;return false;}
- currentAdmin=data;
- document.getElementById("adminWelcome").textContent=
-  "مرحباً "+data.display_name+" — "+(roleNames[data.role]||data.role);
- return true;
+async function checkAdmin() {
+  if (!db) return false;
+
+  const { data: { user }, error: userError } = await db.auth.getUser();
+
+  if (userError || !user) {
+    currentAdmin = null;
+    return false;
+  }
+
+  if (user.email?.toLowerCase() !== ADMIN_EMAIL.toLowerCase()) {
+    currentAdmin = null;
+    return false;
+  }
+
+  const { data, error } = await db
+    .from("admin_users")
+    .select("user_id,display_name,role,active")
+    .eq("user_id", user.id)
+    .maybeSingle();
+
+  if (error || !data || !data.active) {
+    currentAdmin = null;
+    return false;
+  }
+
+  currentAdmin = data;
+
+  document.getElementById("adminWelcome").textContent =
+    "مرحباً " + data.display_name + " — " +
+    (roleNames[data.role] || data.role);
+
+  return true;
 }
 
-async function logout(){
- if(db)await db.auth.signOut();
- currentAdmin=null;
- go("home");
+async function logout() {
+  if (db) await db.auth.signOut();
+
+  currentAdmin = null;
+  go("home");
 }
 
-async function requireAdmin(){
- if(!db || !currentAdmin){
-  go("adminLogin");return false;
- }
- const ok=await checkAdmin();
- if(!ok){go("adminLogin");return false;}
- return true;
+async function requireAdmin() {
+  if (!db || !currentAdmin) {
+    go("adminLogin");
+    return false;
+  }
+
+  const authorized = await checkAdmin();
+
+  if (!authorized) {
+    go("adminLogin");
+    return false;
+  }
+
+  return true;
 }
 
-if(db){
- db.auth.onAuthStateChange((event,session)=>{
-  if(event==="SIGNED_OUT")currentAdmin=null;
- });
+if (db) {
+  db.auth.onAuthStateChange((event) => {
+    if (event === "SIGNED_OUT") {
+      currentAdmin = null;
+    }
+  });
 }
 
 /* =========================================
