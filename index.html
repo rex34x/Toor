@@ -24,19 +24,19 @@
   --support-border:rgba(190,225,255,.35);
   --support-header-bg:rgba(169,234,255,.12);
   --support-icon:#061320;
+  --text-primary:#f6fbff;
+  --text-secondary:#9fb2c8;
+  --card-bg:linear-gradient(150deg,rgba(255,255,255,.09),rgba(255,255,255,.03));
+  --bg-grad:radial-gradient(1200px 800px at 10% 5%,#123a5e 0,transparent 45%),radial-gradient(1000px 700px at 90% 95%,#17305a 0,transparent 50%),linear-gradient(155deg,#03060e,#07101f 45%,#050912);
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{
-  margin:0;min-height:100vh;color:var(--white);
+  margin:0;min-height:100vh;color:var(--text-primary);
   font-family:Tahoma,Arial,sans-serif;
-  background:radial-gradient(1200px 800px at 10% 5%,#123a5e 0,transparent 45%),radial-gradient(1000px 700px at 90% 95%,#17305a 0,transparent 50%),linear-gradient(155deg,#03060e,#07101f 45%,#050912);
-  background-attachment:fixed;transition:background .5s ease;
+  background:var(--bg-grad);
+  background-attachment:fixed;transition:background .5s ease,color .3s ease;
 }
-body.theme-snow{background:linear-gradient(155deg,#dbeaf7,#eef5fc 50%,#cfe3f5);color:#1a2a3a}
-body.theme-snow .card,body.theme-snow .hero{background:rgba(255,255,255,.75);color:#1a2a3a;border-color:rgba(0,0,0,.1)}
-body.theme-snow .small,body.theme-snow p,body.theme-snow h2,body.theme-snow h3{color:#1a2a3a}
-body.theme-snow input,body.theme-snow select,body.theme-snow textarea{background:#fff;color:#1a2a3a}
 button,input,select,textarea{font:inherit;color:inherit}
 button,a{cursor:pointer}
 a{text-decoration:none;color:inherit}
@@ -46,8 +46,9 @@ a{text-decoration:none;color:inherit}
 #splash h1{font-size:clamp(50px,10vw,110px);letter-spacing:14px;color:var(--ice);text-shadow:0 0 30px #74cfff}
 .snowman{font-size:80px;display:block;animation:bob 2.2s infinite}
 @keyframes bob{50%{transform:translateY(-14px)}}
-#skipSplash{position:fixed;top:18px;left:18px;z-index:250;padding:10px 16px;border-radius:12px;background:rgba(255,255,255,.1);border:1px solid var(--line-strong);color:#fff;font-size:13px;cursor:pointer}
-#skipSplash:hover{border-color:var(--ice);box-shadow:0 0 20px rgba(169,234,255,.4)}
+#skipSplash{position:fixed;top:18px;left:18px;z-index:250;padding:12px 20px;border-radius:16px;background:linear-gradient(135deg,var(--accent),var(--accent-2));border:1px solid var(--line-strong);color:#061320;font-size:14px;font-weight:bold;cursor:pointer;display:flex;align-items:center;gap:8px;box-shadow:0 8px 30px rgba(139,200,233,.4);backdrop-filter:blur(10px);transition:.3s}
+#skipSplash:hover{transform:scale(1.05);box-shadow:0 12px 40px rgba(139,200,233,.6)}
+#skipSplash .icon{width:26px;height:26px;border-radius:8px;background:rgba(255,255,255,.35);display:grid;place-items:center;font-size:14px}
 .topbar{position:relative;z-index:5;margin-top:20px;padding:14px 5%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);background:rgba(6,12,22,.6);backdrop-filter:blur(18px)}
 .logo{font-weight:900;font-size:24px;letter-spacing:6px;color:var(--ice)}
 .auth-area{display:flex;align-items:center;gap:8px;position:relative}
@@ -91,21 +92,21 @@ p{line-height:1.9}
 .hero h2{justify-content:center;color:#e9f8ff}
 .hero p{color:#c2d5e7}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
-.card{position:relative;overflow:hidden;padding:20px;border-radius:var(--radius);background:linear-gradient(150deg,rgba(255,255,255,.09),rgba(255,255,255,.03));border:1px solid var(--line);backdrop-filter:blur(16px);box-shadow:0 16px 44px rgba(0,0,0,.32);transition:.35s}
+.card{position:relative;overflow:hidden;padding:20px;border-radius:var(--radius);background:var(--card-bg);border:1px solid var(--line);backdrop-filter:blur(16px);box-shadow:0 16px 44px rgba(0,0,0,.32);transition:.35s}
 .card:hover{transform:translateY(-4px);border-color:rgba(169,234,255,.55)}
 .actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:20px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid var(--line-strong);background:rgba(255,255,255,.05);color:var(--white);padding:11px 18px;border-radius:13px;font-size:14px;transition:.2s}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid var(--line-strong);background:rgba(255,255,255,.05);color:var(--text-primary);padding:11px 18px;border-radius:13px;font-size:14px;transition:.2s}
 .btn:hover{border-color:var(--ice);background:rgba(169,234,255,.10);transform:translateY(-2px)}
 .btn.primary{background:linear-gradient(120deg,var(--accent-2),var(--accent));color:#061320;border:0;font-weight:800}
 .btn.danger{color:#ffabb4;border-color:rgba(160,70,90,.7);background:rgba(160,70,90,.08)}
 .btn.small{padding:8px 12px;font-size:12px}
 .field{display:grid;gap:6px;margin:12px 0}
-.field label{font-size:12.5px;color:var(--muted)}
-input,select,textarea{width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--line);color:var(--white);background:rgba(6,14,26,.85);outline:none}
+.field label{font-size:12.5px;color:var(--text-secondary)}
+input,select,textarea{width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--line);color:var(--text-primary);background:rgba(6,14,26,.85);outline:none}
 input:focus,select:focus,textarea:focus{border-color:var(--ice);box-shadow:0 0 0 3px rgba(169,234,255,.14)}
 textarea{min-height:90px;resize:vertical}
 select option{background:#0e1a2c}
-.status{padding:12px 14px;border-radius:12px;background:rgba(255,255,255,.05);border:1px solid var(--line);color:var(--muted);margin:12px 0;font-size:13.5px}
+.status{padding:12px 14px;border-radius:12px;background:rgba(255,255,255,.05);border:1px solid var(--line);color:var(--text-secondary);margin:12px 0;font-size:13.5px}
 .status.error{color:var(--red);border-color:rgba(255,120,140,.35);background:rgba(255,120,140,.06)}
 .status.ok{color:var(--green);border-color:rgba(110,224,168,.35);background:rgba(110,224,168,.06)}
 .tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
@@ -123,6 +124,11 @@ select option{background:#0e1a2c}
 .meeting-link{display:inline-block;padding:10px 16px;border-radius:12px;background:linear-gradient(120deg,var(--accent-2),var(--accent));color:#061320;font-weight:700;margin-top:8px}
 #notifBox{position:fixed;top:72px;left:50%;transform:translateX(-50%);z-index:95;display:flex;flex-direction:column;gap:6px;width:min(340px,calc(100vw - 24px))}
 .notif-toast{padding:10px 14px;border-radius:12px;background:linear-gradient(120deg,var(--accent-2),var(--accent));color:#061320;font-weight:700;font-size:13px;box-shadow:0 8px 30px rgba(0,0,0,.4);animation:fadeUp .3s ease;cursor:pointer}
+.visitor-card{display:flex;align-items:center;gap:10px;padding:10px;border-radius:12px;background:rgba(255,255,255,.05);border:1px solid var(--line);margin-bottom:8px}
+.visitor-card img{width:38px;height:38px;border-radius:50%}
+.visitor-card .info{flex:1}
+.visitor-card .info b{display:block;font-size:14px}
+.visitor-card .info span{font-size:11px;color:var(--muted)}
 @media(max-width:760px){
 #toorDock{max-width:calc(100vw - 12px);padding:6px 8px;gap:3px}
 #toorDock button{width:36px;height:36px;font-size:15px}
@@ -139,7 +145,7 @@ select option{background:#0e1a2c}
 </head>
 <body>
 <canvas id="snow"></canvas>
-<button id="skipSplash" onclick="skipSplash()">تخطي ⏭</button>
+<button id="skipSplash" onclick="skipSplash()"><span class="icon">⏭</span> تخطي</button>
 <div id="splash"><div><span class="snowman">☃</span><h1>TOOR</h1><p>WELCOME TO TOOR SERVER</p></div></div>
 <header class="topbar">
   <div class="logo" id="topLogo">TOOR SERVER</div>
@@ -189,6 +195,7 @@ select option{background:#0e1a2c}
     </div>
     <div class="tabs" style="margin-top:16px">
       <button class="tab-btn active" data-tab="overview">نظرة عامة</button>
+      <button class="tab-btn" data-tab="visitors">الزوار</button>
       <button class="tab-btn" data-tab="admins">الإداريين</button>
       <button class="tab-btn" data-tab="rules">القوانين</button>
       <button class="tab-btn" data-tab="voices">الصوت</button>
@@ -212,6 +219,10 @@ select option{background:#0e1a2c}
           <div class="card"><b>التحديثات</b><p id="statUpdates">0</p></div>
         </div>
       </div>
+    </div>
+
+    <div class="admin-pane" data-pane="visitors">
+      <div class="card"><h3>👥 الزوار المسجلين</h3><p class="small">الأعضاء الذين دخلوا الموقع بحساب ديسكورد.</p><div id="visitorsList"></div></div>
     </div>
 
     <div class="admin-pane" data-pane="admins">
@@ -403,13 +414,11 @@ let db = null;
 try { db = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY); } catch (e) { console.error(e); }
 
 const $ = id => document.getElementById(id);
-const state = { user: null, admin: null, notifCount: 0 };
+const state = { user:null, admin:null, notifCount:0, lastNotifId:null };
 
 window.skipSplash = function(){
-  const s = $("splash");
-  if(s){ s.classList.add("hide"); setTimeout(()=>s.remove(), 400); }
-  const sk = $("skipSplash");
-  if(sk) sk.style.display = "none";
+  const s=$("splash"); if(s){ s.classList.add("hide"); setTimeout(()=>s.remove(),400); }
+  const sk=$("skipSplash"); if(sk) sk.style.display="none";
 };
 
 /* القائمة */
@@ -419,26 +428,25 @@ let menuLabels = {
 };
 
 function buildMenu(){
-  const navMenu = $("navMenu"); navMenu.replaceChildren();
+  const navMenu=$("navMenu"); navMenu.replaceChildren();
   Object.keys(menuLabels).forEach(id=>{
     if(!$(id)) return;
-    const b = document.createElement("button");
-    b.textContent = menuLabels[id];
-    b.onclick = ()=>{ navigate(id); navMenu.classList.remove("open"); };
+    const b=document.createElement("button"); b.textContent=menuLabels[id];
+    b.onclick=()=>{ navigate(id); navMenu.classList.remove("open"); };
     navMenu.appendChild(b);
   });
   document.querySelectorAll("[data-custom-page]").forEach(p=>{
-    const b = document.createElement("button");
-    b.textContent = p.dataset.customTitle || p.id;
-    b.onclick = ()=>{ navigate(p.id); navMenu.classList.remove("open"); };
+    const b=document.createElement("button");
+    b.textContent=p.dataset.customTitle||p.id;
+    b.onclick=()=>{ navigate(p.id); navMenu.classList.remove("open"); };
     navMenu.appendChild(b);
   });
 }
-$("menuToggle").onclick = ()=> $("navMenu").classList.toggle("open");
+$("menuToggle").onclick=()=>$("navMenu").classList.toggle("open");
 
 function navigate(pageId){
   document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
-  const page = $(pageId); if(page) page.classList.add("active");
+  const page=$(pageId); if(page) page.classList.add("active");
   window.scrollTo({top:0,behavior:"smooth"});
   if(pageId==="meetings") loadMeetings();
   if(pageId==="updates") loadUpdates();
@@ -484,32 +492,36 @@ function showMessage(id,msg,type=""){ const el=$(id); if(!el) return; el.textCon
 
 setTimeout(()=>{ if(window.skipSplash) skipSplash(); }, 1800);
 
-/* الألوان */
+/* الألوان الكاملة (تتغير كل شيء) */
 function applyTheme(theme){
-  document.body.classList.remove("theme-snow");
   const palettes = {
-    "default": { accent:"#8bc8e9", accent2:"#d9f4ff", heroA:"rgba(24,52,80,.92)", heroB:"rgba(8,14,26,.96)", supBg:"rgba(8,16,30,.97)", supBorder:"rgba(190,225,255,.35)", supHead:"rgba(169,234,255,.12)", supIcon:"#061320" },
-    "black":   { accent:"#888888", accent2:"#e0e0e0", heroA:"rgba(20,20,20,.92)", heroB:"rgba(5,5,5,.96)", supBg:"rgba(15,15,15,.97)", supBorder:"rgba(120,120,120,.4)", supHead:"rgba(200,200,200,.12)", supIcon:"#0a0a0a" },
-    "dark":    { accent:"#6a8a9a", accent2:"#d0e0ea", heroA:"rgba(30,40,50,.92)", heroB:"rgba(10,15,20,.96)", supBg:"rgba(20,25,30,.97)", supBorder:"rgba(150,170,190,.4)", supHead:"rgba(180,200,220,.12)", supIcon:"#0a0f14" },
-    "snow":    { accent:"#5a9bc4", accent2:"#eaf5ff", heroA:"rgba(220,235,250,.95)", heroB:"rgba(190,215,240,.95)", supBg:"rgba(230,240,250,.97)", supBorder:"rgba(90,155,196,.4)", supHead:"rgba(90,155,196,.2)", supIcon:"#fff" },
-    "purple":  { accent:"#a56de8", accent2:"#e6d4ff", heroA:"rgba(60,20,100,.92)", heroB:"rgba(20,5,40,.96)", supBg:"rgba(30,10,55,.97)", supBorder:"rgba(165,109,232,.4)", supHead:"rgba(165,109,232,.15)", supIcon:"#1a0528" },
-    "red":     { accent:"#e84a5a", accent2:"#ffd4d4", heroA:"rgba(90,20,20,.92)", heroB:"rgba(30,5,5,.96)", supBg:"rgba(45,10,10,.97)", supBorder:"rgba(232,74,90,.4)", supHead:"rgba(232,74,90,.15)", supIcon:"#1e0505" },
-    "green":   { accent:"#4ae86a", accent2:"#d4ffd9", heroA:"rgba(20,80,40,.92)", heroB:"rgba(5,30,15,.96)", supBg:"rgba(10,45,20,.97)", supBorder:"rgba(74,232,106,.4)", supHead:"rgba(74,232,106,.15)", supIcon:"#051e0f" },
-    "gold":    { accent:"#e8c24a", accent2:"#fff3c4", heroA:"rgba(80,60,20,.92)", heroB:"rgba(30,20,5,.96)", supBg:"rgba(45,35,10,.97)", supBorder:"rgba(232,194,74,.4)", supHead:"rgba(232,194,74,.15)", supIcon:"#1e1405" },
-    "blue":    { accent:"#4aa8e8", accent2:"#c4e6ff", heroA:"rgba(20,50,90,.92)", heroB:"rgba(5,15,30,.96)", supBg:"rgba(10,25,45,.97)", supBorder:"rgba(74,168,232,.4)", supHead:"rgba(74,168,232,.15)", supIcon:"#050f1e" },
-    "pink":    { accent:"#e84aa0", accent2:"#ffd4ec", heroA:"rgba(90,20,55,.92)", heroB:"rgba(30,5,20,.96)", supBg:"rgba(45,10,30,.97)", supBorder:"rgba(232,74,160,.4)", supHead:"rgba(232,74,160,.15)", supIcon:"#1e0514" },
-    "orange":  { accent:"#e8884a", accent2:"#ffe0c4", heroA:"rgba(90,50,20,.92)", heroB:"rgba(30,15,5,.96)", supBg:"rgba(45,25,10,.97)", supBorder:"rgba(232,136,74,.4)", supHead:"rgba(232,136,74,.15)", supIcon:"#1e0f05" },
-    "cyan":    { accent:"#4ae8d8", accent2:"#c4fff9", heroA:"rgba(20,80,80,.92)", heroB:"rgba(5,30,30,.96)", supBg:"rgba(10,45,45,.97)", supBorder:"rgba(74,232,216,.4)", supHead:"rgba(74,232,216,.15)", supIcon:"#051e1e" }
+    "default": { accent:"#8bc8e9", accent2:"#d9f4ff", heroA:"rgba(24,52,80,.92)", heroB:"rgba(8,14,26,.96)", supBg:"rgba(8,16,30,.97)", supBorder:"rgba(190,225,255,.35)", supHead:"rgba(169,234,255,.12)", supIcon:"#061320", text1:"#f6fbff", text2:"#9fb2c8", card:"linear-gradient(150deg,rgba(255,255,255,.09),rgba(255,255,255,.03))", bg:"radial-gradient(1200px 800px at 10% 5%,#123a5e 0,transparent 45%),radial-gradient(1000px 700px at 90% 95%,#17305a 0,transparent 50%),linear-gradient(155deg,#03060e,#07101f 45%,#050912)" },
+    "black":   { accent:"#888888", accent2:"#e0e0e0", heroA:"rgba(20,20,20,.92)", heroB:"rgba(5,5,5,.96)", supBg:"rgba(15,15,15,.97)", supBorder:"rgba(120,120,120,.4)", supHead:"rgba(200,200,200,.12)", supIcon:"#0a0a0a", text1:"#f0f0f0", text2:"#a0a0a0", card:"linear-gradient(150deg,rgba(255,255,255,.06),rgba(255,255,255,.02))", bg:"linear-gradient(155deg,#000,#0a0a0a 50%,#000)" },
+    "dark":    { accent:"#6a8a9a", accent2:"#d0e0ea", heroA:"rgba(30,40,50,.92)", heroB:"rgba(10,15,20,.96)", supBg:"rgba(20,25,30,.97)", supBorder:"rgba(150,170,190,.4)", supHead:"rgba(180,200,220,.12)", supIcon:"#0a0f14", text1:"#e0e8f0", text2:"#8a9aaa", card:"linear-gradient(150deg,rgba(255,255,255,.07),rgba(255,255,255,.02))", bg:"linear-gradient(155deg,#0a0f15,#141c24 50%,#0a0f15)" },
+    "snow":    { accent:"#5a9bc4", accent2:"#eaf5ff", heroA:"rgba(220,235,250,.95)", heroB:"rgba(190,215,240,.95)", supBg:"rgba(240,248,255,.97)", supBorder:"rgba(90,155,196,.4)", supHead:"rgba(90,155,196,.2)", supIcon:"#061320", text1:"#1a2a3a", text2:"#4a5a6a", card:"linear-gradient(150deg,rgba(255,255,255,.85),rgba(240,248,255,.75))", bg:"linear-gradient(155deg,#dbeaf7,#eef5fc 50%,#cfe3f5)" },
+    "purple":  { accent:"#a56de8", accent2:"#e6d4ff", heroA:"rgba(60,20,100,.92)", heroB:"rgba(20,5,40,.96)", supBg:"rgba(30,10,55,.97)", supBorder:"rgba(165,109,232,.4)", supHead:"rgba(165,109,232,.15)", supIcon:"#1a0528", text1:"#f6f0ff", text2:"#b0a0c8", card:"linear-gradient(150deg,rgba(165,109,232,.15),rgba(165,109,232,.05))", bg:"linear-gradient(155deg,#1a0b2e,#2a1452 50%,#1a0b2e)" },
+    "red":     { accent:"#e84a5a", accent2:"#ffd4d4", heroA:"rgba(90,20,20,.92)", heroB:"rgba(30,5,5,.96)", supBg:"rgba(45,10,10,.97)", supBorder:"rgba(232,74,90,.4)", supHead:"rgba(232,74,90,.15)", supIcon:"#1e0505", text1:"#fff0f0", text2:"#c8a0a0", card:"linear-gradient(150deg,rgba(232,74,90,.12),rgba(232,74,90,.04))", bg:"linear-gradient(155deg,#2b0a0a,#4a1111 50%,#2b0a0a)" },
+    "green":   { accent:"#4ae86a", accent2:"#d4ffd9", heroA:"rgba(20,80,40,.92)", heroB:"rgba(5,30,15,.96)", supBg:"rgba(10,45,20,.97)", supBorder:"rgba(74,232,106,.4)", supHead:"rgba(74,232,106,.15)", supIcon:"#051e0f", text1:"#f0fff4", text2:"#a0c8b0", card:"linear-gradient(150deg,rgba(74,232,106,.12),rgba(74,232,106,.04))", bg:"linear-gradient(155deg,#0a2b15,#11542a 50%,#0a2b15)" },
+    "gold":    { accent:"#e8c24a", accent2:"#fff3c4", heroA:"rgba(80,60,20,.92)", heroB:"rgba(30,20,5,.96)", supBg:"rgba(45,35,10,.97)", supBorder:"rgba(232,194,74,.4)", supHead:"rgba(232,194,74,.15)", supIcon:"#1e1405", text1:"#fffaf0", text2:"#c8b890", card:"linear-gradient(150deg,rgba(232,194,74,.12),rgba(232,194,74,.04))", bg:"linear-gradient(155deg,#2b200a,#544211 50%,#2b200a)" },
+    "blue":    { accent:"#4aa8e8", accent2:"#c4e6ff", heroA:"rgba(20,50,90,.92)", heroB:"rgba(5,15,30,.96)", supBg:"rgba(10,25,45,.97)", supBorder:"rgba(74,168,232,.4)", supHead:"rgba(74,168,232,.15)", supIcon:"#050f1e", text1:"#f0f8ff", text2:"#a0b8d0", card:"linear-gradient(150deg,rgba(74,168,232,.12),rgba(74,168,232,.04))", bg:"linear-gradient(155deg,#0a1a2b,#113654 50%,#0a1a2b)" },
+    "pink":    { accent:"#e84aa0", accent2:"#ffd4ec", heroA:"rgba(90,20,55,.92)", heroB:"rgba(30,5,20,.96)", supBg:"rgba(45,10,30,.97)", supBorder:"rgba(232,74,160,.4)", supHead:"rgba(232,74,160,.15)", supIcon:"#1e0514", text1:"#fff0f8", text2:"#c8a0c0", card:"linear-gradient(150deg,rgba(232,74,160,.12),rgba(232,74,160,.04))", bg:"linear-gradient(155deg,#2b0a1e,#54113a 50%,#2b0a1e)" },
+    "orange":  { accent:"#e8884a", accent2:"#ffe0c4", heroA:"rgba(90,50,20,.92)", heroB:"rgba(30,15,5,.96)", supBg:"rgba(45,25,10,.97)", supBorder:"rgba(232,136,74,.4)", supHead:"rgba(232,136,74,.15)", supIcon:"#1e0f05", text1:"#fff6ee", text2:"#c8b098", card:"linear-gradient(150deg,rgba(232,136,74,.12),rgba(232,136,74,.04))", bg:"linear-gradient(155deg,#2b140a,#542811 50%,#2b140a)" },
+    "cyan":    { accent:"#4ae8d8", accent2:"#c4fff9", heroA:"rgba(20,80,80,.92)", heroB:"rgba(5,30,30,.96)", supBg:"rgba(10,45,45,.97)", supBorder:"rgba(74,232,216,.4)", supHead:"rgba(74,232,216,.15)", supIcon:"#051e1e", text1:"#f0fffe", text2:"#a0c8c8", card:"linear-gradient(150deg,rgba(74,232,216,.12),rgba(74,232,216,.04))", bg:"linear-gradient(155deg,#0a2b2b,#115454 50%,#0a2b2b)" }
   };
   const p = palettes[theme] || palettes["default"];
-  document.documentElement.style.setProperty("--accent", p.accent);
-  document.documentElement.style.setProperty("--accent-2", p.accent2);
-  document.documentElement.style.setProperty("--hero-bg", `linear-gradient(140deg,${p.heroA},${p.heroB})`);
-  document.documentElement.style.setProperty("--support-bg", p.supBg);
-  document.documentElement.style.setProperty("--support-border", p.supBorder);
-  document.documentElement.style.setProperty("--support-header-bg", p.supHead);
-  document.documentElement.style.setProperty("--support-icon", p.supIcon);
-  if(theme==="snow") document.body.classList.add("theme-snow");
+  const root = document.documentElement.style;
+  root.setProperty("--accent", p.accent);
+  root.setProperty("--accent-2", p.accent2);
+  root.setProperty("--hero-bg", `linear-gradient(140deg,${p.heroA},${p.heroB})`);
+  root.setProperty("--support-bg", p.supBg);
+  root.setProperty("--support-border", p.supBorder);
+  root.setProperty("--support-header-bg", p.supHead);
+  root.setProperty("--support-icon", p.supIcon);
+  root.setProperty("--text-primary", p.text1);
+  root.setProperty("--text-secondary", p.text2);
+  root.setProperty("--card-bg", p.card);
+  root.setProperty("--bg-grad", p.bg);
+  document.body.style.color = p.text1;
 }
 
 async function loadSettings(){
@@ -521,10 +533,7 @@ async function loadSettings(){
     if(s.key==="hero_title"){ $("heroTitle").textContent=s.value||"TOOR"; if($("settingHeroTitle")) $("settingHeroTitle").value=s.value||""; }
     if(s.key==="hero_subtitle"){ $("heroSubtitle").textContent=s.value||""; if($("settingHeroSubtitle")) $("settingHeroSubtitle").value=s.value||""; }
     if(s.key==="hero_desc"){ $("heroDesc").textContent=s.value||""; if($("settingHeroDesc")) $("settingHeroDesc").value=s.value||""; }
-    if(s.key==="site_logo"){
-      if(s.value && s.value.trim()) $("siteLogo").innerHTML=`<img src="${s.value}" style="max-height:90px;border-radius:14px">`;
-      if($("settingLogo")) $("settingLogo").value=s.value||"";
-    }
+    if(s.key==="site_logo"){ if(s.value && s.value.trim()) $("siteLogo").innerHTML=`<img src="${s.value}" style="max-height:90px;border-radius:14px">`; if($("settingLogo")) $("settingLogo").value=s.value||""; }
     if(s.key==="site_theme"){ applyTheme(s.value||"default"); if($("settingTheme")) $("settingTheme").value=s.value||"default"; }
     if(s.key==="menu_labels"){ try{ Object.assign(menuLabels, JSON.parse(s.value)); buildMenu(); }catch(e){} }
   });
@@ -547,14 +556,17 @@ $("settingsForm").addEventListener("submit", async e=>{
   loadSettings();
 });
 
-/* الزوار والإحصائيات والإشعارات */
+/* الزوار */
 async function trackVisit(){
   let vid = localStorage.getItem("visitor_id");
   const isNew = !vid;
   if(!vid){ vid = "v_"+Math.random().toString(36).substring(2)+Date.now(); localStorage.setItem("visitor_id",vid); }
   const user = JSON.parse(localStorage.getItem("discordUser")||"null");
   await db.from("site_visits").upsert({
-    visitor_id:vid, discord_id:user?user.id:null, last_seen:new Date().toISOString()
+    visitor_id:vid, discord_id:user?user.id:null,
+    discord_name:user?(user.global_name||user.username):null,
+    discord_avatar:user?user.avatar:null,
+    last_seen:new Date().toISOString()
   });
   if(isNew){
     await db.from("admin_notifications").insert({
@@ -562,6 +574,36 @@ async function trackVisit(){
     });
   }
 }
+
+async function loadVisitors(){
+  const list=$("visitorsList"); if(!list) return; list.replaceChildren();
+  const {data} = await db.from("site_visits").select("*").order("last_seen",{ascending:false});
+  if(!data || !data.length){ list.innerHTML="<p class='small'>لا يوجد زوار مسجلين.</p>"; return; }
+  data.forEach(v=>{
+    const card=document.createElement("div"); card.className="visitor-card";
+    card.innerHTML=`
+      ${v.discord_avatar?`<img src="${v.discord_avatar}" alt="">`:`<div style="width:38px;height:38px;border-radius:50%;background:#333"></div>`}
+      <div class="info">
+        <b>${v.discord_name||"زائر"}</b>
+        <span>${v.discord_id||"بدون حساب"} · ${new Date(v.last_seen).toLocaleString('ar-SA')}</span>
+      </div>
+      <button class="btn small" onclick="giveRole('${v.discord_id||''}','${v.discord_name||''}')">إعطاء رتبة</button>
+    `;
+    list.append(card);
+  });
+}
+
+window.giveRole = async (discordId, name)=>{
+  if(!discordId){ alert("هذا زائر بدون حساب ديسكورد"); return; }
+  const role = prompt("اكتب الصلاحية (owner / upper / middle / viewer):", "middle");
+  if(!role) return;
+  await db.from("admin_users").insert({
+    user_id: crypto.randomUUID(), display_name:name, role:role, active:true, discord_id:discordId
+  });
+  alert("تمت الإضافة ✅");
+  loadAdmins();
+  loadVisitors();
+};
 
 async function loadStats(){
   const [v,a,vi,u] = await Promise.all([
@@ -578,35 +620,125 @@ async function loadStats(){
 
 /* الإشعارات */
 function showToast(text){
-  const box = $("notifBox");
-  const t = document.createElement("div");
-  t.className = "notif-toast";
-  t.textContent = text;
-  t.onclick = ()=>{ t.remove(); navigate("admin"); };
-  box.appendChild(t);
-  setTimeout(()=>t.remove(), 6000);
+  const box=$("notifBox");
+  const t=document.createElement("div"); t.className="notif-toast"; t.textContent=text;
+  t.onclick=()=>{ t.remove(); navigate("admin"); };
+  box.appendChild(t); setTimeout(()=>t.remove(),6000);
 }
 
 async function checkNotifications(){
   if(!state.admin) return;
-  const {data} = await db.from("admin_notifications").select("*").eq("is_read", false).order("created_at",{ascending:false}).limit(20);
+  const {data}=await db.from("admin_notifications").select("*").eq("is_read",false).order("created_at",{ascending:false}).limit(20);
   if(!data) return;
-  state.notifCount = data.length;
-  const dot = $("notifDot");
-  if(dot){
-    dot.hidden = data.length === 0;
-    dot.textContent = data.length;
-  }
+  state.notifCount=data.length;
+  const dot=$("notifDot");
+  if(dot){ dot.hidden=data.length===0; dot.textContent=data.length; }
 }
 
 async function markNotificationsRead(){
-  await db.from("admin_notifications").update({is_read:true}).eq("is_read", false);
-  state.notifCount = 0;
-  const dot = $("notifDot");
-  if(dot) dot.hidden = true;
+  await db.from("admin_notifications").update({is_read:true}).eq("is_read",false);
+  state.notifCount=0;
+  const dot=$("notifDot"); if(dot) dot.hidden=true;
 }
 
-/* القوانين */
+/* الدعم الخاص */
+let supportOpen=false;
+function getDiscordUser(){ const s=localStorage.getItem("discordUser"); return s?JSON.parse(s):null; }
+
+$("supportBtn").onclick=async ()=>{
+  supportOpen=!supportOpen;
+  $("supportModal").classList.toggle("open", supportOpen);
+  if(supportOpen) await loadMySupport();
+};
+$("closeSupport").onclick=()=>{ supportOpen=false; $("supportModal").classList.remove("open"); };
+
+async function loadMySupport(){
+  const conv=$("supportConversation");
+  conv.innerHTML='<p class="small" style="text-align:center">جارٍ التحميل...</p>';
+  const user=getDiscordUser();
+  if(!user){ conv.innerHTML='<p class="small" style="text-align:center">سجل دخولك بديسكورد أولاً.</p>'; return; }
+  const {data,error}=await db.from("support_messages").select("*").eq("discord_id",user.id).order("created_at",{ascending:true});
+  if(error || !data.length){ conv.innerHTML='<p class="small" style="text-align:center">لا توجد رسائل.</p>'; return; }
+  conv.innerHTML="";
+  data.forEach(m=>{
+    const d=document.createElement("div"); d.className="support-msg "+(m.is_admin_reply?"admin":"user");
+    d.innerHTML=`${m.message}<small>${m.is_admin_reply?'🛡️ الإدارة':'👤 أنت'} · ${new Date(m.created_at).toLocaleString('ar-SA')}</small>`;
+    conv.append(d);
+  });
+  conv.scrollTop=conv.scrollHeight;
+}
+
+$("sendSupport").onclick=async ()=>{
+  const user=getDiscordUser();
+  if(!user){ alert("سجل دخولك بديسكورد أولاً"); return; }
+  const msg=$("supportMsg").value.trim(); if(!msg) return;
+  const {error}=await db.from("support_messages").insert({
+    discord_id:user.id, guest_name:user.global_name||user.username,
+    message:msg, is_admin_reply:false, status:"open"
+  });
+  if(error){ alert("تعذر الإرسال: "+error.message); return; }
+  await db.from("admin_notifications").insert({
+    type:"support", message:(user.global_name||user.username)+" أرسل رسالة دعم", discord_id:user.id
+  });
+  $("supportMsg").value=""; await loadMySupport();
+};
+
+async function loadSupport(){
+  const list=$("supportList"); list.replaceChildren();
+  const {data}=await db.from("support_messages").select("*").order("created_at",{ascending:false}).limit(100);
+  if(!data || !data.length){ list.innerHTML="<p class='small'>لا توجد رسائل.</p>"; return; }
+  const byUser={};
+  data.forEach(m=>{ const k=m.discord_id||m.guest_name||"unknown"; if(!byUser[k]) byUser[k]=[]; byUser[k].push(m); });
+  Object.keys(byUser).forEach(uid=>{
+    const msgs=byUser[uid], userName=msgs[0].guest_name||"عضو";
+    const card=document.createElement("div"); card.className="card"; card.style.marginBottom="12px";
+    card.innerHTML=`<h3>👤 ${userName}</h3><div class="support-thread"></div>`;
+    const thread=card.querySelector(".support-thread");
+    msgs.slice().reverse().forEach(m=>{
+      const d=document.createElement("div"); d.className="support-msg "+(m.is_admin_reply?"admin":"user");
+      d.innerHTML=`${m.message}<small>${m.is_admin_reply?'🛡️ الإدارة':'👤 '+userName} · ${new Date(m.created_at).toLocaleString('ar-SA')}</small>`;
+      thread.append(d);
+    });
+    const inp=document.createElement("input"); inp.placeholder="اكتب الرد..."; inp.style.marginBottom="6px";
+    const btn=document.createElement("button"); btn.className="btn small primary"; btn.textContent="إرسال الرد";
+    btn.onclick=async ()=>{
+      const r=inp.value.trim(); if(!r) return;
+      await db.from("support_messages").insert({
+        discord_id:uid, guest_name:userName, message:r, is_admin_reply:true, status:"answered"
+      });
+      loadSupport();
+    };
+    card.append(inp, btn); list.append(card);
+  });
+}
+
+/* التابات */
+document.querySelectorAll(".tab-btn").forEach(btn=>{
+  btn.addEventListener("click", ()=>{
+    document.querySelectorAll(".tab-btn").forEach(b=>b.classList.remove("active"));
+    btn.classList.add("active");
+    const tab=btn.dataset.tab;
+    document.querySelectorAll(".admin-pane").forEach(p=>p.classList.toggle("active", p.dataset.pane===tab));
+    if(tab==="overview") loadStats();
+    if(tab==="visitors") loadVisitors();
+    if(tab==="admins") loadAdmins();
+    if(tab==="rules") loadRulesAdmin();
+    if(tab==="voices") loadVoicesAdmin();
+    if(tab==="ranks") loadRanksAdmin();
+    if(tab==="links") loadLinksAdmin();
+    if(tab==="taqat") loadTaqatAdmin();
+    if(tab==="violations") loadViolations();
+    if(tab==="meetings") loadMeetingsAdmin();
+    if(tab==="updates") loadUpdatesAdmin();
+    if(tab==="support"){ loadSupport(); markNotificationsRead(); }
+    if(tab==="sections") loadCustomSections();
+    if(tab==="settings") loadSettings();
+  });
+});
+</script>
+
+<script>
+/* ====== القوانين ====== */
 async function loadRules(){
   const list=$("rulesList"); if(!list) return; list.innerHTML="";
   const {data} = await db.from("site_rules").select("*").order("sort_order",{ascending:true});
@@ -635,7 +767,7 @@ async function loadRulesAdmin(){
   });
 }
 
-/* الصوت */
+/* ====== الصوت ====== */
 async function loadVoices(){
   const list=$("voicesList"); if(!list) return; list.innerHTML="";
   const {data} = await db.from("site_voices").select("*").order("sort_order",{ascending:true});
@@ -663,7 +795,7 @@ async function loadVoicesAdmin(){
   });
 }
 
-/* الرتب */
+/* ====== الرتب ====== */
 async function loadRanks(){
   const list=$("ranksList"); if(!list) return; list.innerHTML="";
   const {data} = await db.from("site_ranks").select("*").order("sort_order",{ascending:true});
@@ -691,7 +823,7 @@ async function loadRanksAdmin(){
   });
 }
 
-/* الروابط */
+/* ====== الروابط ====== */
 async function loadLinks(){
   const list=$("linksList"); if(!list) return; list.innerHTML="";
   const {data} = await db.from("site_links").select("*").order("sort_order",{ascending:true});
@@ -719,7 +851,7 @@ async function loadLinksAdmin(){
   });
 }
 
-/* الطاقات */
+/* ====== الطاقات ====== */
 async function loadTaqat(){
   const list=$("taqatList"); if(!list) return; list.innerHTML="";
   const {data} = await db.from("site_taqat").select("*").order("sort_order",{ascending:true});
@@ -747,10 +879,10 @@ async function loadTaqatAdmin(){
   });
 }
 
-/* التحديثات */
+/* ====== التحديثات ====== */
 async function loadUpdates(){
   const list=$("updatesList"); if(!list) return; list.replaceChildren();
-  const {data,error} = await db.from("updates").select("*").order("created_at",{ascending:false});
+  const {data,error}=await db.from("updates").select("*").order("created_at",{ascending:false});
   if(error || !data || !data.length){ list.innerHTML='<div class="card"><p>لا توجد تحديثات.</p></div>'; return; }
   data.forEach(u=>{
     const c=document.createElement("div"); c.className="card"; c.style.marginTop="14px";
@@ -769,7 +901,7 @@ $("updateForm").addEventListener("submit", async e=>{
 });
 async function loadUpdatesAdmin(){
   const list=$("updatesAdminList"); if(!list) return; list.replaceChildren();
-  const {data} = await db.from("updates").select("*").order("created_at",{ascending:false});
+  const {data}=await db.from("updates").select("*").order("created_at",{ascending:false});
   (data||[]).forEach(u=>{
     const d=document.createElement("div"); d.className="item";
     d.innerHTML=`<b>${u.title}</b><p class="small">${u.content||''}</p>`;
@@ -779,17 +911,17 @@ async function loadUpdatesAdmin(){
   });
 }
 
-/* الاجتماعات */
+/* ====== الاجتماعات ====== */
 async function loadMeetings(){
   const list=$("meetingsList"); if(!list) return; list.replaceChildren();
-  const {data} = await db.from("meetings").select("*").order("meeting_date",{ascending:true});
+  const {data}=await db.from("meetings").select("*").order("meeting_date",{ascending:true});
   if(!data || !data.length){ list.innerHTML='<div class="card"><p>لا توجد اجتماعات.</p></div>'; return; }
   data.forEach(m=>{
     const d=document.createElement("div"); d.className="card"; d.style.marginBottom="12px";
     d.innerHTML=`<b>${m.title}</b><p class="small">${[m.meeting_day,m.meeting_date,m.meeting_time,m.notes].filter(Boolean).join(' · ')}</p>`;
     if(m.link_url){
       const a=document.createElement("a"); a.className="meeting-link"; a.href=m.link_url; a.target="_blank";
-      a.textContent = m.link_type==="voice"?"🎙️ دخول الفويس":m.link_type==="invite"?"🔗 رابط الدعوة":"📍 فتح القناة";
+      a.textContent=m.link_type==="voice"?"🎙️ دخول الفويس":m.link_type==="invite"?"🔗 رابط الدعوة":"📍 فتح القناة";
       d.append(a);
     }
     list.append(d);
@@ -808,7 +940,7 @@ $("meetingForm").addEventListener("submit", async e=>{
 });
 async function loadMeetingsAdmin(){
   const list=$("meetingsListAdmin"); if(!list) return; list.replaceChildren();
-  const {data} = await db.from("meetings").select("*").order("meeting_date",{ascending:true});
+  const {data}=await db.from("meetings").select("*").order("meeting_date",{ascending:true});
   (data||[]).forEach(m=>{
     const d=document.createElement("div"); d.className="item";
     d.innerHTML=`<b>${m.title}</b><p class="small">${[m.meeting_day,m.meeting_date,m.meeting_time,m.notes].filter(Boolean).join(' · ')}</p>`;
@@ -818,7 +950,7 @@ async function loadMeetingsAdmin(){
   });
 }
 
-/* الإداريين والمخالفات */
+/* ====== الإداريين ====== */
 $("addAdminForm").addEventListener("submit", async e=>{
   e.preventDefault();
   await db.from("admin_users").insert({
@@ -830,13 +962,15 @@ $("addAdminForm").addEventListener("submit", async e=>{
 });
 async function loadAdmins(){
   const list=$("adminsList"); list.replaceChildren();
-  const {data} = await db.from("admin_users").select("*").order("created_at",{ascending:false});
+  const {data}=await db.from("admin_users").select("*").order("created_at",{ascending:false});
   (data||[]).forEach(a=>{
     const d=document.createElement("div"); d.className="item";
     d.innerHTML=`<b>${a.display_name||a.user_id}</b> <span class="badge">${a.role}</span> <span class="badge ${a.active?'admin':'closed'}">${a.active?'نشط':'معطل'}</span><p class="small">Discord: ${a.discord_id||'—'}</p>`;
     list.append(d);
   });
 }
+
+/* ====== المخالفات ====== */
 $("violationForm").addEventListener("submit", async e=>{
   e.preventDefault();
   await db.from("violations").insert({
@@ -849,7 +983,7 @@ $("violationForm").addEventListener("submit", async e=>{
 });
 async function loadViolations(){
   const list=$("violationsList"); list.replaceChildren();
-  const {data} = await db.from("violations").select("*").order("created_at",{ascending:false});
+  const {data}=await db.from("violations").select("*").order("created_at",{ascending:false});
   (data||[]).forEach(v=>{
     const d=document.createElement("div"); d.className="item";
     d.innerHTML=`<b>${v.subject}</b> — ${v.violation_type} <span class="badge ${v.status==='closed'?'closed':''}">${v.status==='closed'?'مغلق':'مفتوح'}</span><p class="small">${v.details||''}</p>`;
@@ -857,78 +991,7 @@ async function loadViolations(){
   });
 }
 
-/* الدعم الخاص */
-let supportOpen=false;
-function getDiscordUser(){ const s=localStorage.getItem("discordUser"); return s?JSON.parse(s):null; }
-
-$("supportBtn").onclick = async ()=>{
-  supportOpen=!supportOpen;
-  $("supportModal").classList.toggle("open", supportOpen);
-  if(supportOpen) await loadMySupport();
-};
-$("closeSupport").onclick = ()=>{ supportOpen=false; $("supportModal").classList.remove("open"); };
-
-async function loadMySupport(){
-  const conv=$("supportConversation");
-  conv.innerHTML='<p class="small" style="text-align:center">جارٍ التحميل...</p>';
-  const user=getDiscordUser();
-  if(!user){ conv.innerHTML='<p class="small" style="text-align:center">سجل دخولك بديسكورد أولاً.</p>'; return; }
-  const {data,error}=await db.from("support_messages").select("*").eq("discord_id",user.id).order("created_at",{ascending:true});
-  if(error || !data.length){ conv.innerHTML='<p class="small" style="text-align:center">لا توجد رسائل.</p>'; return; }
-  conv.innerHTML="";
-  data.forEach(m=>{
-    const d=document.createElement("div"); d.className="support-msg "+(m.is_admin_reply?"admin":"user");
-    d.innerHTML=`${m.message}<small>${m.is_admin_reply?'🛡️ الإدارة':'👤 أنت'} · ${new Date(m.created_at).toLocaleString('ar-SA')}</small>`;
-    conv.append(d);
-  });
-  conv.scrollTop=conv.scrollHeight;
-}
-
-$("sendSupport").onclick = async ()=>{
-  const user=getDiscordUser();
-  if(!user){ alert("سجل دخولك بديسكورد أولاً"); return; }
-  const msg=$("supportMsg").value.trim(); if(!msg) return;
-  const {error}=await db.from("support_messages").insert({
-    discord_id:user.id, guest_name:user.global_name||user.username,
-    message:msg, is_admin_reply:false, status:"open"
-  });
-  if(error){ alert("تعذر الإرسال: "+error.message); return; }
-  await db.from("admin_notifications").insert({
-    type:"support", message:(user.global_name||user.username)+" أرسل رسالة دعم", discord_id:user.id
-  });
-  $("supportMsg").value=""; await loadMySupport();
-};
-
-async function loadSupport(){
-  const list=$("supportList"); list.replaceChildren();
-  const {data} = await db.from("support_messages").select("*").order("created_at",{ascending:false}).limit(100);
-  if(!data || !data.length){ list.innerHTML="<p class='small'>لا توجد رسائل.</p>"; return; }
-  const byUser={};
-  data.forEach(m=>{ const k=m.discord_id||m.guest_name||"unknown"; if(!byUser[k]) byUser[k]=[]; byUser[k].push(m); });
-  Object.keys(byUser).forEach(uid=>{
-    const msgs=byUser[uid], userName=msgs[0].guest_name||"عضو";
-    const card=document.createElement("div"); card.className="card"; card.style.marginBottom="12px";
-    card.innerHTML=`<h3>👤 ${userName}</h3><div class="support-thread"></div>`;
-    const thread=card.querySelector(".support-thread");
-    msgs.slice().reverse().forEach(m=>{
-      const d=document.createElement("div"); d.className="support-msg "+(m.is_admin_reply?"admin":"user");
-      d.innerHTML=`${m.message}<small>${m.is_admin_reply?'🛡️ الإدارة':'👤 '+userName} · ${new Date(m.created_at).toLocaleString('ar-SA')}</small>`;
-      thread.append(d);
-    });
-    const inp=document.createElement("input"); inp.placeholder="اكتب الرد..."; inp.style.marginBottom="6px";
-    const btn=document.createElement("button"); btn.className="btn small primary"; btn.textContent="إرسال الرد";
-    btn.onclick=async ()=>{
-      const r=inp.value.trim(); if(!r) return;
-      await db.from("support_messages").insert({
-        discord_id:uid, guest_name:userName, message:r, is_admin_reply:true, status:"answered"
-      });
-      loadSupport();
-    };
-    card.append(inp, btn); list.append(card);
-  });
-}
-
-/* الأقسام المخصصة */
+/* ====== الأقسام المخصصة ====== */
 $("sectionForm").addEventListener("submit", async e=>{
   e.preventDefault();
   await db.from("custom_sections").insert({
@@ -940,9 +1003,8 @@ $("sectionForm").addEventListener("submit", async e=>{
   $("sectionForm").reset(); loadCustomSections();
   showMessage("sectionMsg","تم الإضافة ✅","ok");
 });
-
 async function loadCustomSections(){
-  const {data} = await db.from("custom_sections").select("*").order("sort_order",{ascending:true});
+  const {data}=await db.from("custom_sections").select("*").order("sort_order",{ascending:true});
   document.querySelectorAll("[data-custom-page]").forEach(el=>el.remove());
   (data||[]).forEach(s=>{
     if($(s.page_id)) return;
@@ -965,72 +1027,49 @@ async function loadCustomSections(){
   });
 }
 
-/* التابات */
-document.querySelectorAll(".tab-btn").forEach(btn=>{
-  btn.addEventListener("click", ()=>{
-    document.querySelectorAll(".tab-btn").forEach(b=>b.classList.remove("active"));
-    btn.classList.add("active");
-    const tab=btn.dataset.tab;
-    document.querySelectorAll(".admin-pane").forEach(p=>p.classList.toggle("active", p.dataset.pane===tab));
-    if(tab==="overview") loadStats();
-    if(tab==="admins") loadAdmins();
-    if(tab==="rules") loadRulesAdmin();
-    if(tab==="voices") loadVoicesAdmin();
-    if(tab==="ranks") loadRanksAdmin();
-    if(tab==="links") loadLinksAdmin();
-    if(tab==="taqat") loadTaqatAdmin();
-    if(tab==="violations") loadViolations();
-    if(tab==="meetings") loadMeetingsAdmin();
-    if(tab==="updates") loadUpdatesAdmin();
-    if(tab==="support"){ loadSupport(); markNotificationsRead(); }
-    if(tab==="sections") loadCustomSections();
-    if(tab==="settings") loadSettings();
-  });
-});
+/* ====== دخول ديسكورد ====== */
+const DISCORD_CLIENT_ID="1567172148303372408";
+const DISCORD_REDIRECT="https://rex34x.github.io/Toor/";
+const discordLoginURL=`https://discord.com/api/oauth2/authorize?client_id=${DISCORD_CLIENT_ID}&redirect_uri=${encodeURIComponent(DISCORD_REDIRECT)}&response_type=code&scope=identify`;
+$("discordLoginBtn").href=discordLoginURL;
+$("discordLoginAdminBtn").href=discordLoginURL;
 
-/* تسجيل دخول ديسكورد */
-const DISCORD_CLIENT_ID = "1567172148303372408";
-const DISCORD_REDIRECT = "https://rex34x.github.io/Toor/";
-const discordLoginURL = `https://discord.com/api/oauth2/authorize?client_id=${DISCORD_CLIENT_ID}&redirect_uri=${encodeURIComponent(DISCORD_REDIRECT)}&response_type=code&scope=identify`;
-$("discordLoginBtn").href = discordLoginURL;
-$("discordLoginAdminBtn").href = discordLoginURL;
-
-const urlParams = new URLSearchParams(window.location.search);
-const code = urlParams.get("code");
-if (code) {
-  (async () => {
-    const res = await fetch("https://hffuizqmgrdzlfnyzcej.supabase.co/functions/v1/discord-auth", {
-      method: "POST",
-      headers: { "Content-Type": "application/json", "apikey": SUPABASE_ANON_KEY, "Authorization": "Bearer " + SUPABASE_ANON_KEY },
-      body: JSON.stringify({ code })
+const urlParams=new URLSearchParams(window.location.search);
+const code=urlParams.get("code");
+if(code){
+  (async()=>{
+    const res=await fetch("https://hffuizqmgrdzlfnyzcej.supabase.co/functions/v1/discord-auth",{
+      method:"POST",
+      headers:{"Content-Type":"application/json","apikey":SUPABASE_ANON_KEY,"Authorization":"Bearer "+SUPABASE_ANON_KEY},
+      body:JSON.stringify({code})
     });
-    const user = await res.json();
-    if (user.id) {
-      localStorage.setItem("discordUser", JSON.stringify(user));
+    const user=await res.json();
+    if(user.id){
+      localStorage.setItem("discordUser",JSON.stringify(user));
       window.history.replaceState({}, document.title, window.location.pathname);
       await showDiscordUser(user);
-    } else { alert("فشل تسجيل الدخول بديسكورد"); }
+    } else alert("فشل تسجيل الدخول بديسكورد");
   })();
 }
 
-async function showDiscordUser(user) {
-  const area = document.getElementById("authArea");
-  area.innerHTML = `<div class="user-chip">${user.avatar ? `<img src="${user.avatar}" alt="">` : ""}<span>${user.global_name || user.username}</span></div><button class="auth-btn" onclick="localStorage.removeItem('discordUser'); location.reload();">خروج</button>`;
-  const ADMIN_ROLE_IDS = { "1582762009005522996": "owner", "1567712564589367346": "middle", "1567714916796862686": "middle" };
-  let adminRole = null;
-  const adminRoles = (user.roles || []).filter(r => r in ADMIN_ROLE_IDS);
-  if (adminRoles.length > 0) adminRole = ADMIN_ROLE_IDS[adminRoles[0]];
-  if (!adminRole) {
-    const {data} = await db.from("admin_users").select("*").eq("discord_id", user.id).eq("active", true).maybeSingle();
-    if (data) adminRole = data.role;
+async function showDiscordUser(user){
+  const area=document.getElementById("authArea");
+  area.innerHTML=`<div class="user-chip">${user.avatar?`<img src="${user.avatar}" alt="">`:""}<span>${user.global_name||user.username}</span></div><button class="auth-btn" onclick="localStorage.removeItem('discordUser'); location.reload();">خروج</button>`;
+  const ADMIN_ROLE_IDS={"1582762009005522996":"owner","1567712564589367346":"middle","1567714916796862686":"middle"};
+  let adminRole=null;
+  const adminRoles=(user.roles||[]).filter(r=>r in ADMIN_ROLE_IDS);
+  if(adminRoles.length>0) adminRole=ADMIN_ROLE_IDS[adminRoles[0]];
+  if(!adminRole){
+    const {data}=await db.from("admin_users").select("*").eq("discord_id",user.id).eq("active",true).maybeSingle();
+    if(data) adminRole=data.role;
   }
-  if (adminRole) {
-    state.admin = { display_name: user.global_name || user.username, role: adminRole, active: true, user_id: null };
-    state.user = { id: null, email: "discord:" + user.id };
-    document.getElementById("loginPanel").hidden = true;
-    document.getElementById("adminPanel").hidden = false;
-    document.getElementById("adminIdentity").textContent = state.admin.display_name + " — الصلاحية: " + state.admin.role;
-    $("notifBell").hidden = false;
+  if(adminRole){
+    state.admin={display_name:user.global_name||user.username,role:adminRole,active:true,user_id:null};
+    state.user={id:null,email:"discord:"+user.id};
+    $("loginPanel").hidden=true;
+    $("adminPanel").hidden=false;
+    $("adminIdentity").textContent=state.admin.display_name+" — الصلاحية: "+state.admin.role;
+    $("notifBell").hidden=false;
     await loadAll();
     await checkNotifications();
     navigate("admin");
@@ -1038,16 +1077,20 @@ async function showDiscordUser(user) {
 }
 
 async function loadAll(){
-  await loadStats(); await loadAdmins(); await loadRulesAdmin(); await loadVoicesAdmin();
-  await loadRanksAdmin(); await loadLinksAdmin(); await loadTaqatAdmin(); await loadViolations();
-  await loadMeetingsAdmin(); await loadUpdatesAdmin(); await loadSupport(); await loadCustomSections();
-  await loadSettings();
+  await loadStats(); await loadVisitors(); await loadAdmins(); await loadRulesAdmin();
+  await loadVoicesAdmin(); await loadRanksAdmin(); await loadLinksAdmin(); await loadTaqatAdmin();
+  await loadViolations(); await loadMeetingsAdmin(); await loadUpdatesAdmin(); await loadSupport();
+  await loadCustomSections(); await loadSettings();
 }
 
-$("logoutBtn").addEventListener("click", ()=>{ localStorage.removeItem("discordUser"); location.reload(); });
-
+$("logoutBtn").addEventListener("click", ()=>{
+  localStorage.removeItem("discordUser");
+  localStorage.removeItem("visitor_id");
+  location.reload();
+});
 $("notifBell").addEventListener("click", ()=>{ navigate("admin"); markNotificationsRead(); });
 
+/* التهيئة */
 buildMenu();
 loadSettings();
 loadRules(); loadVoices(); loadRanks(); loadLinks(); loadTaqat();
@@ -1055,17 +1098,17 @@ loadUpdates(); loadMeetings(); trackVisit(); loadCustomSections();
 
 setInterval(async ()=>{
   if(state.admin){
-    const {data} = await db.from("admin_notifications").select("*").eq("is_read", false).order("created_at",{ascending:false}).limit(1);
+    const {data}=await db.from("admin_notifications").select("*").eq("is_read",false).order("created_at",{ascending:false}).limit(1);
     if(data && data.length && data[0].id !== state.lastNotifId){
-      state.lastNotifId = data[0].id;
-      showToast("🔔 " + data[0].message);
+      state.lastNotifId=data[0].id;
+      showToast("🔔 "+data[0].message);
     }
     await checkNotifications();
   }
 }, 8000);
 
-const savedDiscord = localStorage.getItem("discordUser");
-if (savedDiscord) showDiscordUser(JSON.parse(savedDiscord));
+const savedDiscord=localStorage.getItem("discordUser");
+if(savedDiscord) showDiscordUser(JSON.parse(savedDiscord));
 </script>
 </body>
 </html>
