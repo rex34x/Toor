@@ -2,33 +2,55 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#061325">
 <title>TOOR SERVER | سيرفر تور</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 :root {
   --bg: #061325;
-  --panel: rgba(14, 38, 68, 0.82);
-  --card: rgba(5, 19, 36, 0.85);
-  --border: rgba(147, 213, 255, 0.25);
+  --bg-deep: #030a14;
+  --panel: rgba(14, 38, 68, 0.85);
+  --card: rgba(7, 22, 42, 0.88);
+  --card-hover: rgba(12, 34, 62, 0.95);
+  --border: rgba(147, 213, 255, 0.22);
+  --border-strong: rgba(56, 189, 248, 0.5);
   --ice: #bfe9ff;
   --blue: #38bdf8;
+  --blue-dark: #0284c7;
   --text: #f0f9ff;
-  --muted: #a5c9e3;
+  --muted: #94b8d3;
   --green: #34d399;
+  --green-bg: rgba(52, 211, 153, 0.12);
   --amber: #fbbf24;
+  --amber-bg: rgba(251, 191, 36, 0.12);
   --red: #fb7185;
+  --red-bg: rgba(251, 113, 133, 0.12);
+  --purple: #a78bfa;
+  --radius: 14px;
+  --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
 }
-* { box-sizing: border-box; margin: 0; padding: 0; }
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
 body {
-  font-family: system-ui, Tahoma, Arial, sans-serif;
-  background: radial-gradient(circle at top, #10325a, #07192e 55%, #040d1a);
+  font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+  background: radial-gradient(circle at top center, #10325a 0%, #07192e 52%, #030a14 100%);
   color: var(--text);
   min-height: 100vh;
-  line-height: 1.6;
+  line-height: 1.7;
   overflow-x: hidden;
 }
+
+/* خلفية الثلج */
 #canvas-bg {
   position: fixed;
   top: 0;
@@ -38,86 +60,559 @@ body {
   pointer-events: none;
   z-index: 0;
 }
+
+/* شاشة الترحيب */
 #splash {
   position: fixed;
   inset: 0;
-  background: var(--bg);
+  background: radial-gradient(circle at center, #0e2a4d, #040d1a);
   z-index: 9999;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  transition: opacity 0.5s ease;
+  transition: opacity 0.6s ease, visibility 0.6s ease;
 }
+
+#splash.hide {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.splash-logo {
+  font-size: 2.5rem;
+  font-weight: 900;
+  letter-spacing: 3px;
+  color: var(--ice);
+  text-shadow: 0 0 25px rgba(56, 189, 248, 0.65);
+  margin-bottom: 1.2rem;
+}
+
 .spinner {
-  width: 50px;
-  height: 50px;
-  border: 3px solid var(--blue);
-  border-top-color: transparent;
+  width: 48px;
+  height: 48px;
+  border: 3px solid rgba(56, 189, 248, 0.2);
+  border-top-color: var(--blue);
   border-radius: 50%;
-  animation: spin 1s linear infinite;
+  animation: spin 0.9s linear infinite;
 }
-@keyframes spin { to { transform: rotate(360deg); } }
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.splash-text {
+  margin-top: 1rem;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+/* الهيدر */
 header {
-  position: relative;
-  z-index: 10;
-  background: var(--panel);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(6, 19, 37, 0.85);
   border-bottom: 1px solid var(--border);
-  padding: 1rem 2rem;
+  backdrop-filter: blur(14px);
+  padding: 0.9rem 2rem;
+}
+
+.header-inner {
+  max-width: 1180px;
+  margin: 0 auto;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  backdrop-filter: blur(10px);
+  gap: 1rem;
+  flex-wrap: wrap;
 }
-h1 { font-size: 1.4rem; color: var(--ice); }
-.btn {
-  background: var(--blue);
-  color: #040d1a;
-  border: none;
-  padding: 0.55rem 1.2rem;
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  text-decoration: none;
+  color: var(--text);
+}
+
+.brand-badge {
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, var(--blue), #0369a1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 900;
+  font-size: 1.15rem;
+  color: #fff;
+  box-shadow: 0 0 15px rgba(56, 189, 248, 0.4);
+}
+
+.brand-title {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--ice);
+  line-height: 1.2;
+}
+
+.brand-sub {
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+nav {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+}
+
+.nav-link {
+  color: var(--muted);
+  text-decoration: none;
+  padding: 0.45rem 0.85rem;
   border-radius: 8px;
-  font-weight: bold;
-  cursor: pointer;
+  font-size: 0.92rem;
   transition: 0.2s;
+  cursor: pointer;
 }
-.btn:hover { opacity: 0.9; }
+
+.nav-link:hover {
+  color: var(--text);
+  background: rgba(56, 189, 248, 0.12);
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+/* الأزرار */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  background: var(--blue);
+  color: #030a14;
+  border: none;
+  padding: 0.6rem 1.25rem;
+  border-radius: 9px;
+  font-size: 0.92rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.15s ease, opacity 0.2s ease, box-shadow 0.2s ease;
+  text-decoration: none;
+}
+
+.btn:hover {
+  opacity: 0.92;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(56, 189, 248, 0.28);
+}
+
+.btn:active {
+  transform: translateY(0);
+}
+
 .btn-outline {
   background: transparent;
-  border: 1px solid var(--blue);
-  color: var(--blue);
+  border: 1px solid var(--border-strong);
+  color: var(--ice);
 }
+
+.btn-outline:hover {
+  background: rgba(56, 189, 248, 0.14);
+}
+
+.btn-danger {
+  background: var(--red);
+  color: #fff;
+}
+
+.btn-success {
+  background: var(--green);
+  color: #030a14;
+}
+
+.btn-sm {
+  padding: 0.35rem 0.75rem;
+  font-size: 0.82rem;
+  border-radius: 7px;
+}
+
+/* الحاوية */
 .container {
   position: relative;
   z-index: 10;
-  max-width: 900px;
-  margin: 2rem auto;
-  padding: 0 1rem;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 2rem 1.25rem 4rem;
 }
+
+/* البطاقات */
 .card {
   background: var(--card);
   border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: 1.5rem;
-  margin-bottom: 1.5rem;
-  backdrop-filter: blur(10px);
+  border-radius: var(--radius);
+  padding: 1.75rem;
+  margin-bottom: 1.75rem;
+  backdrop-filter: blur(12px);
+  box-shadow: var(--shadow);
+  transition: border-color 0.25s ease;
 }
-.hidden { display: none !important; }
-input, textarea, select {
-  width: 100%;
-  padding: 0.7rem;
-  margin: 0.5rem 0 1rem;
-  border-radius: 8px;
+
+.card:hover {
+  border-color: rgba(147, 213, 255, 0.38);
+}
+
+/* الهيرو */
+.hero {
+  text-align: center;
+  padding: 3.5rem 1.5rem;
+  background: linear-gradient(160deg, rgba(16, 50, 90, 0.55), rgba(4, 13, 26, 0.85));
+  border: 1px solid var(--border-strong);
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-tag {
+  display: inline-block;
+  padding: 0.35rem 1rem;
+  border-radius: 999px;
+  background: rgba(56, 189, 248, 0.14);
+  border: 1px solid var(--border-strong);
+  color: var(--ice);
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-bottom: 1.25rem;
+}
+
+.hero h1 {
+  font-size: clamp(2rem, 4.5vw, 3.2rem);
+  font-weight: 900;
+  color: #fff;
+  margin-bottom: 0.85rem;
+  text-shadow: 0 4px 20px rgba(56, 189, 248, 0.3);
+}
+
+.hero p {
+  max-width: 680px;
+  margin: 0 auto 2rem;
+  color: var(--muted);
+  font-size: 1.05rem;
+}
+
+.hero-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 0.85rem;
+  flex-wrap: wrap;
+}
+
+/* الإحصائيات */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 1.15rem;
+  margin-bottom: 2rem;
+}
+
+.stat-box {
+  background: var(--card);
   border: 1px solid var(--border);
-  background: #040d1a;
-  color: var(--text);
+  border-radius: var(--radius);
+  padding: 1.35rem;
+  text-align: center;
 }
-.table-wrap { overflow-x: auto; }
-table { width: 100%; border-collapse: collapse; margin-top: 1rem; }
-th, td { padding: 0.75rem; border-bottom: 1px solid var(--border); text-align: right; }
-th { color: var(--ice); }
-.msg { margin-top: 0.8rem; font-size: 0.95rem; }
-.err { color: var(--red); }
-.ok { color: var(--green); }
+
+.stat-num {
+  font-size: 1.9rem;
+  font-weight: 900;
+  color: var(--blue);
+}
+
+.stat-label {
+  color: var(--muted);
+  font-size: 0.9rem;
+  margin-top: 0.25rem;
+}
+
+/* العناوين */
+.section-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+  flex-wrap: wrap;
+}
+
+.section-title {
+  font-size: 1.45rem;
+  color: var(--ice);
+  font-weight: 800;
+}
+
+.section-sub {
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+/* الشبكة */
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: 1.25rem;
+}
+
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1.25rem;
+}
+
+.feature-item {
+  background: rgba(4, 14, 28, 0.7);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1.25rem;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.feature-item:hover {
+  transform: translateY(-3px);
+  border-color: var(--blue);
+}
+
+.feature-item h3 {
+  color: var(--ice);
+  font-size: 1.08rem;
+  margin-bottom: 0.45rem;
+}
+
+.feature-item p {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+/* القوانين */
+.rules-list {
+  list-style: none;
+  display: grid;
+  gap: 0.75rem;
+}
+
+.rules-list li {
+  background: rgba(4, 14, 28, 0.65);
+  border: 1px solid var(--border);
+  border-right: 4px solid var(--blue);
+  border-radius: 9px;
+  padding: 0.85rem 1.1rem;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+
+.rule-num {
+  background: rgba(56, 189, 248, 0.16);
+  color: var(--blue);
+  font-weight: 800;
+  min-width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.85rem;
+}
+
+/* الشارات */
+.badge {
+  display: inline-block;
+  padding: 0.22rem 0.65rem;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.badge-high {
+  background: var(--red-bg);
+  color: var(--red);
+  border: 1px solid rgba(251, 113, 133, 0.35);
+}
+
+.badge-mid {
+  background: var(--amber-bg);
+  color: var(--amber);
+  border: 1px solid rgba(251, 191, 36, 0.35);
+}
+
+.badge-support {
+  background: var(--green-bg);
+  color: var(--green);
+  border: 1px solid rgba(52, 211, 153, 0.35);
+}
+
+.badge-info {
+  background: rgba(56, 189, 248, 0.14);
+  color: var(--blue);
+  border: 1px solid var(--border-strong);
+}
+
+/* النماذج */
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 1rem;
+}
+
+.form-group {
+  margin-bottom: 1rem;
+}
+
+label {
+  display: block;
+  margin-bottom: 0.38rem;
+  color: var(--ice);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+input, select, textarea {
+  width: 100%;
+  padding: 0.72rem 0.9rem;
+  border-radius: 9px;
+  border: 1px solid var(--border);
+  background: rgba(3, 10, 20, 0.9);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 0.94rem;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+input:focus, select:focus, textarea:focus {
+  outline: none;
+  border-color: var(--blue);
+  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.18);
+}
+
+/* الرسائل */
+.msg {
+  margin-top: 0.85rem;
+  padding: 0.75rem 1rem;
+  border-radius: 9px;
+  font-size: 0.92rem;
+  display: none;
+}
+
+.msg.show {
+  display: block;
+}
+
+.msg.ok {
+  background: var(--green-bg);
+  color: var(--green);
+  border: 1px solid rgba(52, 211, 153, 0.35);
+}
+
+.msg.err {
+  background: var(--red-bg);
+  color: var(--red);
+  border: 1px solid rgba(251, 113, 133, 0.35);
+}
+
+.msg.info {
+  background: rgba(56, 189, 248, 0.12);
+  color: var(--ice);
+  border: 1px solid var(--border-strong);
+}
+
+/* الجداول */
+.table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 560px;
+}
+
+th, td {
+  padding: 0.85rem 1rem;
+  border-bottom: 1px solid var(--border);
+  text-align: right;
+  font-size: 0.9rem;
+}
+
+th {
+  background: rgba(14, 38, 68, 0.75);
+  color: var(--ice);
+  font-weight: 700;
+}
+
+tr:last-child td {
+  border-bottom: none;
+}
+
+tbody tr:hover {
+  background: rgba(56, 189, 248, 0.06);
+}
+
+/* التبويبات داخل لوحة الإدارة */
+.tabs {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+  flex-wrap: wrap;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 0.85rem;
+}
+
+.tab-btn {
+  background: rgba(4, 14, 28, 0.7);
+  color: var(--muted);
+  border: 1px solid var(--border);
+  padding: 0.55rem 1.1rem;
+  border-radius: 9px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: 0.2s;
+}
+
+.tab-btn.active {
+  background: var(--blue);
+  color: #030a14;
+  border-color: var(--blue);
+}
+
+/* الفوتر */
+footer {
+  position: relative;
+  z-index: 10;
+  border-top: 1px solid var(--border);
+  background: rgba(3, 10, 20, 0.9);
+  padding: 2rem 1.25rem;
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.hidden {
+  display: none !important;
+}
+
+@media (max-width: 768px) {
+  header { padding: 0.85rem 1rem; }
+  .hero { padding: 2.25rem 1rem; }
+  .card { padding: 1.25rem; }
+}
 </style>
 </head>
 <body>
@@ -125,207 +620,376 @@ th { color: var(--ice); }
 <canvas id="canvas-bg"></canvas>
 
 <div id="splash">
+  <div class="splash-logo">TOOR SERVER</div>
   <div class="spinner"></div>
-  <p style="margin-top: 1rem; color: var(--ice);">جاري تهيئة سيرفر تور...</p>
+  <p class="splash-text">جاري تحميل البوابة الرسمية...</p>
 </div>
 
 <header>
-  <h1>TOOR SERVER | سيرفر تور</h1>
-  <div>
-    <button id="openLoginBtn" class="btn btn-outline">الإدارة</button>
-    <button id="logoutBtn" class="btn hidden">تسجيل خروج</button>
+  <div class="header-inner">
+    <a class="brand" href="#top" onclick="showMainSite()">
+      <div class="brand-badge">TR</div>
+      <div>
+        <div class="brand-title">TOOR SERVER</div>
+        <div class="brand-sub">سيرفر تور الرسمي</div>
+      </div>
+    </a>
+
+    <nav id="mainNav">
+      <a class="nav-link" href="#features" onclick="showMainSite()">المميزات</a>
+      <a class="nav-link" href="#rules" onclick="showMainSite()">القوانين</a>
+      <a class="nav-link" href="#ranks" onclick="showMainSite()">الرتب</a>
+      <a class="nav-link" href="#ticketSection" onclick="showMainSite()">الدعم الفني</a>
+    </nav>
+
+    <div class="header-actions">
+      <button id="openLoginBtn" class="btn btn-outline">دخول الإدارة</button>
+      <button id="openAdminBtn" class="btn hidden">لوحة التحكم</button>
+      <button id="logoutBtn" class="btn btn-danger btn-sm hidden">خروج</button>
+    </div>
   </div>
 </header>
 
-<div class="container">
-  <!-- القسم الرئيسي -->
-  <div id="homeView" class="card">
-    <h2>مرحباً بك في سيرفر تور</h2>
-    <p style="color: var(--muted); margin-top: 0.5rem;">
-      المجتمع الأفضل للتواصل والألعاب. استكشف أقسامنا أو تواصل معنا مباشرة.
-    </p>
-    <div style="margin-top: 1rem;">
-      <button class="btn" onclick="document.getElementById('ticketView').scrollIntoView({behavior:'smooth'})">فتح تكت دعم</button>
+<main class="container" id="top">
+
+  <!-- تنبيه الإعداد إذا لم يتم استبدال مفاتيح Supabase -->
+  <div id="configWarning" class="msg err">
+    تنبيه: لم يتم وضع بيانات Supabase الحقيقية بعد. افتح ملف index.html واستبدل YOUR_SUPABASE_PROJECT_URL و YOUR_SUPABASE_ANON_OR_PUBLISHABLE_KEY ببيانات مشروعك.
+  </div>
+
+  <!-- ========== الواجهة الرئيسية للموقع ========== -->
+  <div id="mainSiteView">
+
+    <section class="card hero">
+      <span class="hero-tag">المجتمع الرسمي • نظام إدارة متكامل</span>
+      <h1>مرحباً بك في TOOR SERVER</h1>
+      <p>
+        بيئة متكاملة للتواصل والألعاب والفعاليات، مع نظام دعم فني سريع ولوحة إدارة
+        متصلة بقاعدة البيانات مباشرة لإدارة الصلاحيات والطلبات بكفاءة عالية.
+      </p>
+      <div class="hero-buttons">
+        <a href="#ticketSection" class="btn">فتح تكت دعم</a>
+        <a href="#rules" class="btn btn-outline">استعراض القوانين</a>
+      </div>
+    </section>
+
+    <section class="stats-grid">
+      <div class="stat-box">
+        <div class="stat-num">24/7</div>
+        <div class="stat-label">تواجد الدعم الفني</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num">3</div>
+        <div class="stat-label">مستويات صلاحيات إدارية</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num">100%</div>
+        <div class="stat-label">حماية وتشفير البيانات</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num" id="publicAdminsCount">-</div>
+        <div class="stat-label">أعضاء طاقم الإدارة</div>
+      </div>
+    </section>
+
+    <section id="features" class="card">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">مميزات السيرفر</h2>
+          <p class="section-sub">أهم ما يميز مجتمع سيرفر تور</p>
+        </div>
+      </div>
+      <div class="grid-3">
+        <div class="feature-item">
+          <h3>نظام إدارة احترافي</h3>
+          <p>لوحة تحكم مربوطة بقاعدة بيانات Supabase لتوزيع الصلاحيات بين الإدارة العليا والوسطى والدعم.</p>
+        </div>
+        <div class="feature-item">
+          <h3>تذاكر دعم منظمة</h3>
+          <p>أرسل استفسارك أو بلاغك مباشرة عبر النموذج ليظهر في لوحة الإدارة ويتم متابعته أولاً بأول.</p>
+        </div>
+        <div class="feature-item">
+          <h3>قوانين واضحة وعادلة</h3>
+          <p>لوائح تنظيمية تحمي حقوق الجميع وتضمن تجربة آمنة وممتعة لكل الأعضاء.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="rules" class="card">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">القوانين واللوائح</h2>
+          <p class="section-sub">الالتزام بالقوانين يضمن استمرارك في المجتمع</p>
+        </div>
+      </div>
+      <ul class="rules-list">
+        <li>
+          <span class="rule-num">1</span>
+          <div><strong>الاحترام المتبادل:</strong> يُمنع منعاً باتاً السب أو القذف أو التنمر أو الإساءة لأي عضو أو إداري.</div>
+        </li>
+        <li>
+          <span class="rule-num">2</span>
+          <div><strong>عدم الإزعاج أو السبام:</strong> تجنب تكرار الرسائل أو المنشن العشوائي في الرومات العامة أو التذاكر.</div>
+        </li>
+        <li>
+          <span class="rule-num">3</span>
+          <div><strong>منع الروابط المشبوهة:</strong> أي محاولة لنشر روابط تهكير أو إعلانات غير مصرح بها تؤدي للحظر الفوري.</div>
+        </li>
+        <li>
+          <span class="rule-num">4</span>
+          <div><strong>احترام قرارات الإدارة:</strong> في حال وجود اعتراض، يرجى فتح تكت رسمي وتوضيح التفاصيل بأسلوب راقٍ.</div>
+        </li>
+        <li>
+          <span class="rule-num">5</span>
+          <div><strong>الخصوصية والأمان:</strong> يُحظر مشاركة بياناتك الشخصية أو بيانات غيرك داخل السيرفر.</div>
+        </li>
+      </ul>
+    </section>
+
+    <section id="ranks" class="card">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">الرتب الإدارية والصلاحيات</h2>
+          <p class="section-sub">الهيكل التنظيمي لإدارة TOOR SERVER</p>
+        </div>
+      </div>
+      <div class="grid-3">
+        <div class="feature-item">
+          <span class="badge badge-high">الإدارة العليا</span>
+          <h3 style="margin-top:0.6rem">High Admin / Owner</h3>
+          <p>صلاحية كاملة لإدارة جميع الإداريين، تعديل الرتب، إضافة حسابات جديدة، ومتابعة كافة التذاكر.</p>
+        </div>
+        <div class="feature-item">
+          <span class="badge badge-mid">الإدارة الوسطى</span>
+          <h3 style="margin-top:0.6rem">Mid Admin / Mod</h3>
+          <p>متابعة التذاكر، الرد على الاستفسارات، ومراجعة البلاغات مع الاطلاع على قائمة الطاقم.</p>
+        </div>
+        <div class="feature-item">
+          <span class="badge badge-support">الدعم الفني</span>
+          <h3 style="margin-top:0.6rem">Support Team</h3>
+          <p>استقبال تذاكر الأعضاء ومساعدتهم في حل المشاكل اليومية ورفع الحالات الصعبة للإدارة العليا.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="ticketSection" class="card">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">نظام التذاكر والدعم الفني</h2>
+          <p class="section-sub">أرسل طلبك وسيتم حفظه مباشرة ومراجعته من الإدارة</p>
+        </div>
+      </div>
+      <form id="ticketForm">
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="ticketName">اسم المستخدم (ديسكورد / السيرفر)</label>
+            <input type="text" id="ticketName" required placeholder="مثال: Waleed_3X">
+          </div>
+          <div class="form-group">
+            <label for="ticketContact">وسيلة التواصل (اختياري)</label>
+            <input type="text" id="ticketContact" placeholder="يوزر ديسكورد أو بريد إلكتروني">
+          </div>
+          <div class="form-group">
+            <label for="ticketType">نوع الطلب</label>
+            <select id="ticketType">
+              <option value="دعم فني">دعم فني</option>
+              <option value="شكوى / بلاغ">شكوى / بلاغ</option>
+              <option value="استفسار عام">استفسار عام</option>
+              <option value="طلب رتبة / انضمام">طلب رتبة / انضمام</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="ticketDesc">تفاصيل الطلب</label>
+          <textarea id="ticketDesc" rows="4" required placeholder="اكتب تفاصيل المشكلة أو الطلب بوضوح..."></textarea>
+        </div>
+        <button type="submit" class="btn">إرسال التكت</button>
+        <div id="ticketMsg" class="msg"></div>
+      </form>
+    </section>
+
+  </div>
+
+  <!-- ========== صفحة تسجيل دخول الإدارة ========== -->
+  <section id="loginView" class="card hidden" style="max-width:480px;margin:2rem auto;">
+    <div class="section-head">
+      <div>
+        <h2 class="section-title">تسجيل دخول الإدارة</h2>
+        <p class="section-sub">أدخل البريد الإلكتروني وكلمة المرور الخاصة بك</p>
+      </div>
     </div>
-  </div>
-
-  <!-- نموذج التواصل والتكت -->
-  <div id="ticketView" class="card">
-    <h2>نظام التكت التفاعلي</h2>
-    <form id="ticketForm" style="margin-top: 1rem;">
-      <label>اسم المستخدم</label>
-      <input type="text" id="ticketName" required placeholder="اكتب اسمك هنا">
-      <label>نوع الطلب</label>
-      <select id="ticketType">
-        <option value="دعم فني">دعم فني</option>
-        <option value="شكوى">شكوى</option>
-        <option value="استفسار">استفسار</option>
-      </select>
-      <label>تفاصيل الطلب</label>
-      <textarea id="ticketDesc" rows="4" required placeholder="اشرح مشكلتك أو طلبك..."></textarea>
-      <button type="submit" class="btn">إرسال التكت</button>
-      <div id="ticketMsg" class="msg"></div>
-    </form>
-  </div>
-
-  <!-- نموذج تسجيل الدخول -->
-  <div id="loginView" class="card hidden">
-    <h2>تسجيل دخول الإدارة</h2>
-    <form id="loginForm" style="margin-top: 1rem;">
-      <label>البريد الإلكتروني</label>
-      <input type="email" id="email" required placeholder="admin@toorserver.local">
-      <label>كلمة المرور</label>
-      <input type="password" id="password" required placeholder="••••••••">
-      <button type="submit" class="btn" style="width: 100%;">دخول</button>
+    <form id="loginForm">
+      <div class="form-group">
+        <label for="email">البريد الإلكتروني</label>
+        <input type="email" id="email" required placeholder="admin@toorserver.local">
+      </div>
+      <div class="form-group">
+        <label for="password">كلمة المرور</label>
+        <input type="password" id="password" required placeholder="••••••••">
+      </div>
+      <button type="submit" class="btn" style="width:100%">دخول إلى اللوحة</button>
+      <button type="button" class="btn btn-outline" style="width:100%;margin-top:0.65rem" onclick="showMainSite()">العودة للموقع</button>
       <div id="loginMsg" class="msg"></div>
     </form>
-  </div>
+  </section>
 
-  <!-- لوحة التحكم -->
-  <div id="adminView" class="card hidden">
-    <h2>لوحة التحكم بالإدارة</h2>
-    <p id="userInfo" style="color: var(--ice); margin: 0.5rem 0 1rem;"></p>
-    <div class="table-wrap">
-      <table>
-        <thead>
-          <tr><th>البريد الإلكتروني</th><th>الرتبة / الصلاحية</th></tr>
-        </thead>
-        <tbody id="adminsTable"></tbody>
-      </table>
+  <!-- ========== لوحة التحكم الإدارية ========== -->
+  <section id="adminView" class="card hidden">
+    <div class="section-head">
+      <div>
+        <h2 class="section-title">لوحة التحكم بالإدارة</h2>
+        <p class="section-sub" id="userInfo">جاري التحقق من الحساب...</p>
+      </div>
+      <div style="display:flex;gap:0.5rem;flex-wrap:wrap">
+        <button class="btn btn-outline btn-sm" onclick="showMainSite()">عرض الموقع</button>
+        <button class="btn btn-sm" onclick="refreshAllAdminData()">تحديث البيانات</button>
+      </div>
     </div>
+
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="tabAdmins" onclick="switchTab(this)">الإداريون والصلاحيات</button>
+      <button class="tab-btn" data-tab="tabTickets" onclick="switchTab(this)">تذاكر الدعم</button>
+      <button class="tab-btn" data-tab="tabAddAdmin" onclick="switchTab(this)">إضافة إداري جديد</button>
+    </div>
+
     <div id="adminMsg" class="msg"></div>
-  </div>
-</div>
+
+    <!-- تبويب الإداريين -->
+    <div id="tabAdmins" class="tab-panel">
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>البريد الإلكتروني</th>
+              <th>الاسم</th>
+              <th>الرتبة / الصلاحية</th>
+              <th>الحالة</th>
+              <th>إجراء</th>
+            </tr>
+          </thead>
+          <tbody id="adminsTable">
+            <tr><td colspan="5" style="text-align:center;color:var(--muted)">جاري تحميل البيانات...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- تبويب التذاكر -->
+    <div id="tabTickets" class="tab-panel hidden">
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>المستخدم</th>
+              <th>النوع</th>
+              <th>التفاصيل</th>
+              <th>الحالة</th>
+              <th>إجراء</th>
+            </tr>
+          </thead>
+          <tbody id="ticketsTable">
+            <tr><td colspan="5" style="text-align:center;color:var(--muted)">جاري تحميل التذاكر...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- تبويب إضافة إداري جديد -->
+    <div id="tabAddAdmin" class="tab-panel hidden">
+      <div class="grid-2">
+        <div class="feature-item">
+          <h3>إضافة إداري إلى جدول admin_users</h3>
+          <p style="margin-bottom:1rem">
+            تأكد أولاً من إنشاء حساب البريد الإلكتروني وكلمة المرور من لوحة Supabase Authentication → Users، ثم أضفه هنا لتفعيل صلاحياته.
+          </p>
+          <form id="addAdminForm">
+            <div class="form-group">
+              <label for="newAdminEmail">البريد الإلكتروني للإداري</label>
+              <input type="email" id="newAdminEmail" required placeholder="deputy@toorserver.local">
+            </div>
+            <div class="form-group">
+              <label for="newAdminName">الاسم / اللقب</label>
+              <input type="text" id="newAdminName" placeholder="مثال: النائب">
+            </div>
+            <div class="form-group">
+              <label for="newAdminRole">الرتبة / الصلاحية</label>
+              <select id="newAdminRole">
+                <option value="الإدارة العليا">الإدارة العليا</option>
+                <option value="الإدارة الوسطى" selected>الإدارة الوسطى</option>
+                <option value="الدعم الفني">الدعم الفني</option>
+              </select>
+            </div>
+            <button type="submit" class="btn btn-success">حفظ الإداري</button>
+            <div id="addAdminMsg" class="msg"></div>
+          </form>
+        </div>
+
+        <div class="feature-item">
+          <h3>خطوات إضافة نائب أو إداري جديد</h3>
+          <p style="margin-bottom:0.65rem">1. افتح لوحة مشروعك في <strong>Supabase</strong>.</p>
+          <p style="margin-bottom:0.65rem">2. ادخل على <strong>Authentication → Users</strong>.</p>
+          <p style="margin-bottom:0.65rem">3. اضغط <strong>Add user → Create new user</strong> واكتب بريده وكلمة مروره.</p>
+          <p style="margin-bottom:0.65rem">4. ارجع هنا واملأ النموذج بنفس البريد واختر رتبته.</p>
+          <p>5. يقدر يسجل دخول فوراً من زر <strong>دخول الإدارة</strong> وتظهر له صلاحياته.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <p>© 2026 TOOR SERVER | سيرفر تور — جميع الحقوق محفوظة</p>
+</footer>
 
 <script>
-// إعداد خلفية الثلج
-const canvas = document.getElementById('canvas-bg');
-const ctx = canvas.getContext('2d');
+// =========================================================
+// 1) إعدادات Supabase — استبدل القيمتين التاليتين ببيانات مشروعك
+// =========================================================
+const SUPABASE_URL = "YOUR_SUPABASE_PROJECT_URL";
+const SUPABASE_KEY = "YOUR_SUPABASE_ANON_OR_PUBLISHABLE_KEY";
+
+const isConfigured =
+  SUPABASE_URL &&
+  SUPABASE_KEY &&
+  !SUPABASE_URL.includes("YOUR_SUPABASE") &&
+  !SUPABASE_KEY.includes("YOUR_SUPABASE");
+
+let sb = null;
+const configWarning = document.getElementById("configWarning");
+
+if (isConfigured && window.supabase) {
+  sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+} else {
+  configWarning.classList.add("show");
+}
+
+// =========================================================
+// 2) خلفية الثلج وشاشة الترحيب
+// =========================================================
+const canvas = document.getElementById("canvas-bg");
+const ctx = canvas.getContext("2d");
 let particles = [];
 
-function resize() {
+function resizeCanvas() {
   canvas.width = window.innerWidth;
   canvas.height = window.innerHeight;
 }
-window.onresize = resize;
-resize();
+window.addEventListener("resize", resizeCanvas);
+resizeCanvas();
 
-for(let i=0; i<80; i++) {
+for (let i = 0; i < 85; i++) {
   particles.push({
-    x: Math.random()*canvas.width,
-    y: Math.random()*canvas.height,
-    r: Math.random()*2+1,
-    vy: Math.random()*1+0.5
+    x: Math.random() * canvas.width,
+    y: Math.random() * canvas.height,
+    r: Math.random() * 2.2 + 0.8,
+    vy: Math.random() * 1.1 + 0.4,
+    vx: (Math.random() - 0.5) * 0.35
   });
 }
 
-function draw() {
-  ctx.clearRect(0,0,canvas.width, canvas.height);
-  ctx.fillStyle = "rgba(255,255,255,0.6)";
+function drawSnow() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  ctx.fillStyle = "rgba(191, 233, 255, 0.55)";
   ctx.beginPath();
-  particles.forEach(p => {
-    ctx.moveTo(p.x, p.y);
-    ctx.arc(p.x, p.y, p.r, 0, Math.PI*2);
-    p.y += p.vy;
-    if(p.y > canvas.height) p.y = 0;
-  });
-  ctx.fill();
-  requestAnimationFrame(draw);
-}
-draw();
-
-// إخفاء شاشة الترحيب بعد ثانيتين
-setTimeout(() => {
-  const splash = document.getElementById('splash');
-  splash.style.opacity = '0';
-  setTimeout(() => splash.remove(), 500);
-}, 2000);
-
-// إعداد Supabase
-const SUPABASE_URL = "YOUR_SUPABASE_PROJECT_URL";
-const SUPABASE_KEY = "YOUR_SUPABASE_ANON_OR_PUBLISHABLE_KEY";
-const sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-
-const homeView = document.getElementById('homeView');
-const ticketView = document.getElementById('ticketView');
-const loginView = document.getElementById('loginView');
-const adminView = document.getElementById('adminView');
-const openLoginBtn = document.getElementById('openLoginBtn');
-const logoutBtn = document.getElementById('logoutBtn');
-const loginForm = document.getElementById('loginForm');
-const loginMsg = document.getElementById('loginMsg');
-const adminMsg = document.getElementById('adminMsg');
-const userInfo = document.getElementById('userInfo');
-const adminsTable = document.getElementById('adminsTable');
-const ticketForm = document.getElementById('ticketForm');
-const ticketMsg = document.getElementById('ticketMsg');
-
-function hideAll() {
-  homeView.classList.add('hidden');
-  ticketView.classList.add('hidden');
-  loginView.classList.add('hidden');
-  adminView.classList.add('hidden');
-}
-
-openLoginBtn.onclick = () => {
-  hideAll();
-  loginView.classList.remove('hidden');
-};
-
-logoutBtn.onclick = async () => {
-  await sb.auth.signOut();
-  logoutBtn.classList.add('hidden');
-  openLoginBtn.classList.remove('hidden');
-  hideAll();
-  homeView.classList.remove('hidden');
-  ticketView.classList.remove('hidden');
-};
-
-async function loadAdminData(user) {
-  openLoginBtn.classList.add('hidden');
-  logoutBtn.classList.remove('hidden');
-  userInfo.textContent = `مسجل الدخول بـ: ${user.email}`;
-  hideAll();
-  adminView.classList.remove('hidden');
-
-  const { data, error } = await sb.from('admin_users').select('email, role');
-  if (error) {
-    adminMsg.textContent = 'خطأ في جلب البيانات: ' + error.message;
-    adminMsg.className = 'msg err';
-    return;
-  }
-  adminsTable.innerHTML = data.map(row => `<tr><td>${row.email}</td><td>${row.role}</td></tr>`).join('');
-  adminMsg.textContent = '';
-}
-
-loginForm.onsubmit = async (e) => {
-  e.preventDefault();
-  loginMsg.textContent = 'جاري التحقق...';
-  loginMsg.className = 'msg';
-  const email = document.getElementById('email').value.trim();
-  const password = document.getElementById('password').value;
-
-  const { data, error } = await sb.auth.signInWithPassword({ email, password });
-  if (error) {
-    loginMsg.textContent = 'فشل الدخول: ' + error.message;
-    loginMsg.className = 'msg err';
-    return;
-  }
-  loginMsg.textContent = 'تم تسجيل الدخول بنجاح!';
-  loginMsg.className = 'msg ok';
-  loadAdminData(data.user);
-};
-
-ticketForm.onsubmit = (e) => {
-  e.preventDefault();
-  ticketMsg.textContent = 'تم استلام طلبك بنجاح وسنتواصل معك قريباً.';
-  ticketMsg.className = 'msg ok';
-  ticketForm.reset();
-};
-
-sb.auth.getSession().then(({ data: { session } }) => {
-  if (session) loadAdminData(session.user);
-});
-</script>
-</body>
-</html>
+  for (const p of particles) {
