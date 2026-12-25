@@ -28,11 +28,13 @@ button,input,select,textarea{font:inherit;color:inherit}
 button,a{cursor:pointer}
 a{text-decoration:none;color:inherit}
 #snow{position:fixed;inset:0;z-index:0;pointer-events:none}
-#splash{position:fixed;inset:0;z-index:200;display:grid;place-items:center;text-align:center;background:radial-gradient(circle at center,#0b1a30,#04070f 70%);transition:opacity .8s}
+#splash{position:fixed;inset:0;z-index:200;display:grid;place-items:center;text-align:center;background:radial-gradient(circle at center,#0b1a30,#04070f 70%);transition:opacity .6s}
 #splash.hide{opacity:0;visibility:hidden}
 #splash h1{font-size:clamp(50px,10vw,110px);letter-spacing:14px;color:var(--ice);text-shadow:0 0 30px #74cfff}
 .snowman{font-size:80px;display:block;animation:bob 2.2s infinite}
 @keyframes bob{50%{transform:translateY(-14px)}}
+#skipSplash{position:fixed;top:18px;left:18px;z-index:250;padding:10px 16px;border-radius:12px;background:rgba(255,255,255,.1);border:1px solid var(--line-strong);color:#fff;font-size:13px;cursor:pointer}
+#skipSplash:hover{border-color:var(--ice);box-shadow:0 0 20px rgba(169,234,255,.4)}
 .topbar{position:relative;z-index:5;margin-top:20px;padding:14px 5%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);background:rgba(6,12,22,.6);backdrop-filter:blur(18px)}
 .logo{font-weight:900;font-size:24px;letter-spacing:6px;color:var(--ice)}
 .auth-area{display:flex;align-items:center;gap:8px}
@@ -63,7 +65,7 @@ a{text-decoration:none;color:inherit}
 .support-thread{max-height:250px;overflow-y:auto;margin-bottom:10px}
 .container{position:relative;z-index:2;max-width:1200px;margin:34px auto;padding:0 18px 130px}
 .page{display:none}
-.page.active{display:block;animation:fade .5s ease}
+.page.active{display:block;animation:fade .45s ease}
 @keyframes fade{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
 h2{color:var(--ice);font-size:clamp(22px,3vw,30px);font-weight:800;margin-top:0}
 h3{color:var(--gold);font-size:19px;margin-top:0}
@@ -120,6 +122,7 @@ select option{background:#0e1a2c}
 </head>
 <body>
 <canvas id="snow"></canvas>
+<button id="skipSplash" onclick="skipSplash()">تخطي ⏭</button>
 <div id="splash"><div><span class="snowman">☃</span><h1>TOOR</h1><p>WELCOME TO TOOR SERVER</p></div></div>
 <header class="topbar">
   <div class="logo" id="topLogo">TOOR SERVER</div>
@@ -383,16 +386,22 @@ try { db = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY); } catc
 const $ = id => document.getElementById(id);
 const state = { user: null, admin: null };
 
-/* ====== القائمة ====== */
+/* زر تخطي شاشة البداية */
+window.skipSplash = function(){
+  const s = $("splash");
+  if(s){ s.classList.add("hide"); setTimeout(()=>s.remove(), 400); }
+  const sk = $("skipSplash");
+  if(sk) sk.style.display = "none";
+};
+
+/* القائمة */
 let menuLabels = {
-  home: "الرئيسية", links: "الروابط", voice: "الصوت", taqat: "الطاقات",
-  rules: "القوانين", ranks: "الرتب", updates: "التحديثات",
-  meetings: "الاجتماعات", admin: "الإدارة"
+  home:"الرئيسية", links:"الروابط", voice:"الصوت", taqat:"الطاقات",
+  rules:"القوانين", ranks:"الرتب", updates:"التحديثات", meetings:"الاجتماعات", admin:"الإدارة"
 };
 
 function buildMenu(){
-  const navMenu = $("navMenu");
-  navMenu.replaceChildren();
+  const navMenu = $("navMenu"); navMenu.replaceChildren();
   Object.keys(menuLabels).forEach(id=>{
     if(!$(id)) return;
     const b = document.createElement("button");
@@ -407,13 +416,11 @@ function buildMenu(){
     navMenu.appendChild(b);
   });
 }
-
 $("menuToggle").onclick = ()=> $("navMenu").classList.toggle("open");
 
 function navigate(pageId){
   document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
-  const page = $(pageId);
-  if(page) page.classList.add("active");
+  const page = $(pageId); if(page) page.classList.add("active");
   window.scrollTo({top:0,behavior:"smooth"});
   if(pageId==="meetings") loadMeetings();
   if(pageId==="updates") loadUpdates();
@@ -424,17 +431,13 @@ function navigate(pageId){
   if(pageId==="taqat") loadTaqat();
   $("navMenu").classList.remove("open");
 }
-
 document.querySelectorAll("#toorDock button[data-page]").forEach(btn=>{
   btn.addEventListener("click",()=>navigate(btn.dataset.page));
 });
 
-function showMessage(id,msg,type=""){
-  const el=$(id); if(!el) return;
-  el.textContent=msg; el.className="status "+type;
-}
+function showMessage(id,msg,type=""){ const el=$(id); if(!el) return; el.textContent=msg; el.className="status "+type; }
 
-/* ====== الثلج ====== */
+/* الثلج */
 (function(){
   const canvas=$("snow"), ctx=canvas.getContext("2d");
   let w=0,h=0,flakes=[];
@@ -461,12 +464,12 @@ function showMessage(id,msg,type=""){
   resize(); addEventListener("resize",resize); draw();
 })();
 
-setTimeout(()=>{ const s=$("splash"); if(s){ s.classList.add("hide"); setTimeout(()=>s.remove(),700);} }, 1800);
+setTimeout(()=>{ if(window.skipSplash) skipSplash(); }, 1800);
 
-/* ====== الألوان والإعدادات ====== */
+/* الألوان */
 function applyTheme(theme){
   document.body.classList.remove("theme-dark","theme-snow","theme-purple","theme-red","theme-green","theme-gold","theme-blue","theme-pink","theme-orange","theme-cyan","theme-black");
-  if(theme && theme !== "default") document.body.classList.add("theme-" + theme);
+  if(theme && theme!=="default") document.body.classList.add("theme-"+theme);
 }
 
 async function loadSettings(){
@@ -479,7 +482,7 @@ async function loadSettings(){
     if(s.key==="hero_subtitle"){ $("heroSubtitle").textContent=s.value||""; if($("settingHeroSubtitle")) $("settingHeroSubtitle").value=s.value||""; }
     if(s.key==="hero_desc"){ $("heroDesc").textContent=s.value||""; if($("settingHeroDesc")) $("settingHeroDesc").value=s.value||""; }
     if(s.key==="site_logo"){
-      if(s.value && s.value.trim()) $("siteLogo").innerHTML = `<img src="${s.value}" style="max-height:90px;border-radius:14px">`;
+      if(s.value && s.value.trim()) $("siteLogo").innerHTML=`<img src="${s.value}" style="max-height:90px;border-radius:14px">`;
       if($("settingLogo")) $("settingLogo").value=s.value||"";
     }
     if(s.key==="site_theme"){ applyTheme(s.value||"default"); if($("settingTheme")) $("settingTheme").value=s.value||"default"; }
@@ -498,21 +501,19 @@ $("settingsForm").addEventListener("submit", async e=>{
     site_logo: $("settingLogo").value.trim(),
     site_theme: $("settingTheme").value
   };
-  for(const key in settings){
-    await db.from("site_settings").upsert({key, value: settings[key]});
-  }
+  for(const key in settings){ await db.from("site_settings").upsert({key, value: settings[key]}); }
   applyTheme(settings.site_theme);
   showMessage("settingsMsg","تم الحفظ ✅","ok");
   loadSettings();
 });
 
-/* ====== الزوار والإحصائيات ====== */
+/* الزوار والإحصائيات */
 async function trackVisit(){
   let vid = localStorage.getItem("visitor_id");
-  if(!vid){ vid = "v_" + Math.random().toString(36).substring(2) + Date.now(); localStorage.setItem("visitor_id", vid); }
-  const user = JSON.parse(localStorage.getItem("discordUser") || "null");
+  if(!vid){ vid = "v_"+Math.random().toString(36).substring(2)+Date.now(); localStorage.setItem("visitor_id",vid); }
+  const user = JSON.parse(localStorage.getItem("discordUser")||"null");
   await db.from("site_visits").upsert({
-    visitor_id: vid, discord_id: user ? user.id : null, last_seen: new Date().toISOString()
+    visitor_id:vid, discord_id:user?user.id:null, last_seen:new Date().toISOString()
   });
 }
 
@@ -529,16 +530,15 @@ async function loadStats(){
   $("statUpdates").textContent = u.count ?? 0;
 }
 
-/* ====== القوانين ====== */
+/* القوانين */
 async function loadRules(){
-  const list = $("rulesList"); if(!list) return;
-  list.innerHTML = "";
+  const list=$("rulesList"); if(!list) return; list.innerHTML="";
   const {data} = await db.from("site_rules").select("*").order("sort_order",{ascending:true});
-  if(!data || !data.length){ list.innerHTML = "<p>لا توجد قوانين.</p>"; return; }
+  if(!data || !data.length){ list.innerHTML="<p>لا توجد قوانين.</p>"; return; }
   data.forEach((r,i)=>{
-    const div = document.createElement("div"); div.className = "item";
-    div.innerHTML = `<b>${i+1}. ${r.title}:</b> ${r.description || ""}`;
-    list.append(div);
+    const d=document.createElement("div"); d.className="item";
+    d.innerHTML=`<b>${i+1}. ${r.title}:</b> ${r.description||""}`;
+    list.append(d);
   });
 }
 $("ruleForm").addEventListener("submit", async e=>{
@@ -548,26 +548,25 @@ $("ruleForm").addEventListener("submit", async e=>{
   showMessage("ruleMsg","تم الإضافة ✅","ok");
 });
 async function loadRulesAdmin(){
-  const list = $("rulesAdminList"); list.innerHTML = "";
+  const list=$("rulesAdminList"); list.innerHTML="";
   const {data} = await db.from("site_rules").select("*").order("sort_order",{ascending:true});
   (data||[]).forEach(r=>{
-    const div = document.createElement("div"); div.className = "item";
-    div.innerHTML = `<b>${r.title}</b> - ${r.description}`;
-    const btn = document.createElement("button"); btn.className="btn small danger"; btn.textContent="حذف";
-    btn.onclick = async ()=>{ await db.from("site_rules").delete().eq("id",r.id); loadRulesAdmin(); loadRules(); };
-    div.append(btn); list.append(div);
+    const d=document.createElement("div"); d.className="item";
+    d.innerHTML=`<b>${r.title}</b> - ${r.description}`;
+    const b=document.createElement("button"); b.className="btn small danger"; b.textContent="حذف";
+    b.onclick=async ()=>{ await db.from("site_rules").delete().eq("id",r.id); loadRulesAdmin(); loadRules(); };
+    d.append(b); list.append(d);
   });
 }
 
-/* ====== الصوت ====== */
+/* الصوت */
 async function loadVoices(){
-  const list = $("voicesList"); if(!list) return;
-  list.innerHTML = "";
+  const list=$("voicesList"); if(!list) return; list.innerHTML="";
   const {data} = await db.from("site_voices").select("*").order("sort_order",{ascending:true});
   (data||[]).forEach(v=>{
-    const card = document.createElement("div"); card.className="card";
-    card.innerHTML = `<h3>${v.title}</h3><a class="btn" href="${v.url}" target="_blank">فتح القناة</a>`;
-    list.append(card);
+    const c=document.createElement("div"); c.className="card";
+    c.innerHTML=`<h3>${v.title}</h3><a class="btn" href="${v.url}" target="_blank">فتح القناة</a>`;
+    list.append(c);
   });
 }
 $("voiceForm").addEventListener("submit", async e=>{
@@ -577,26 +576,25 @@ $("voiceForm").addEventListener("submit", async e=>{
   showMessage("voiceMsg","تم الإضافة ✅","ok");
 });
 async function loadVoicesAdmin(){
-  const list = $("voicesAdminList"); list.innerHTML = "";
+  const list=$("voicesAdminList"); list.innerHTML="";
   const {data} = await db.from("site_voices").select("*").order("sort_order",{ascending:true});
   (data||[]).forEach(v=>{
-    const div = document.createElement("div"); div.className="item";
-    div.innerHTML = `<b>${v.title}</b> - ${v.url}`;
-    const btn = document.createElement("button"); btn.className="btn small danger"; btn.textContent="حذف";
-    btn.onclick = async ()=>{ await db.from("site_voices").delete().eq("id",v.id); loadVoicesAdmin(); loadVoices(); };
-    div.append(btn); list.append(div);
+    const d=document.createElement("div"); d.className="item";
+    d.innerHTML=`<b>${v.title}</b> - ${v.url}`;
+    const b=document.createElement("button"); b.className="btn small danger"; b.textContent="حذف";
+    b.onclick=async ()=>{ await db.from("site_voices").delete().eq("id",v.id); loadVoicesAdmin(); loadVoices(); };
+    d.append(b); list.append(d);
   });
 }
 
-/* ====== الرتب ====== */
+/* الرتب */
 async function loadRanks(){
-  const list = $("ranksList"); if(!list) return;
-  list.innerHTML = "";
+  const list=$("ranksList"); if(!list) return; list.innerHTML="";
   const {data} = await db.from("site_ranks").select("*").order("sort_order",{ascending:true});
   (data||[]).forEach(r=>{
-    const card = document.createElement("div"); card.className="card";
-    card.innerHTML = `<h3>${r.name}</h3><p>${r.description || ""}</p>`;
-    list.append(card);
+    const c=document.createElement("div"); c.className="card";
+    c.innerHTML=`<h3>${r.name}</h3><p>${r.description||""}</p>`;
+    list.append(c);
   });
 }
 $("rankForm").addEventListener("submit", async e=>{
@@ -606,26 +604,25 @@ $("rankForm").addEventListener("submit", async e=>{
   showMessage("rankMsg","تم الإضافة ✅","ok");
 });
 async function loadRanksAdmin(){
-  const list = $("ranksAdminList"); list.innerHTML = "";
+  const list=$("ranksAdminList"); list.innerHTML="";
   const {data} = await db.from("site_ranks").select("*").order("sort_order",{ascending:true});
   (data||[]).forEach(r=>{
-    const div = document.createElement("div"); div.className="item";
-    div.innerHTML = `<b>${r.name}</b> - ${r.description}`;
-    const btn = document.createElement("button"); btn.className="btn small danger"; btn.textContent="حذف";
-    btn.onclick = async ()=>{ await db.from("site_ranks").delete().eq("id",r.id); loadRanksAdmin(); loadRanks(); };
-    div.append(btn); list.append(div);
+    const d=document.createElement("div"); d.className="item";
+    d.innerHTML=`<b>${r.name}</b> - ${r.description}`;
+    const b=document.createElement("button"); b.className="btn small danger"; b.textContent="حذف";
+    b.onclick=async ()=>{ await db.from("site_ranks").delete().eq("id",r.id); loadRanksAdmin(); loadRanks(); };
+    d.append(b); list.append(d);
   });
 }
 
-/* ====== الروابط ====== */
+/* الروابط */
 async function loadLinks(){
-  const list = $("linksList"); if(!list) return;
-  list.innerHTML = "";
+  const list=$("linksList"); if(!list) return; list.innerHTML="";
   const {data} = await db.from("site_links").select("*").order("sort_order",{ascending:true});
   (data||[]).forEach(l=>{
-    const card = document.createElement("div"); card.className="card";
-    card.innerHTML = `<h3>${l.title}</h3><p>${l.description||""}</p><a class="btn primary" href="${l.url}" target="_blank">فتح</a>`;
-    list.append(card);
+    const c=document.createElement("div"); c.className="card";
+    c.innerHTML=`<h3>${l.title}</h3><p>${l.description||""}</p><a class="btn primary" href="${l.url}" target="_blank">فتح</a>`;
+    list.append(c);
   });
 }
 $("linkForm").addEventListener("submit", async e=>{
@@ -635,26 +632,25 @@ $("linkForm").addEventListener("submit", async e=>{
   showMessage("linkMsg","تم الإضافة ✅","ok");
 });
 async function loadLinksAdmin(){
-  const list = $("linksAdminList"); list.innerHTML = "";
+  const list=$("linksAdminList"); list.innerHTML="";
   const {data} = await db.from("site_links").select("*").order("sort_order",{ascending:true});
   (data||[]).forEach(l=>{
-    const div = document.createElement("div"); div.className="item";
-    div.innerHTML = `<b>${l.title}</b> - ${l.url}`;
-    const btn = document.createElement("button"); btn.className="btn small danger"; btn.textContent="حذف";
-    btn.onclick = async ()=>{ await db.from("site_links").delete().eq("id",l.id); loadLinksAdmin(); loadLinks(); };
-    div.append(btn); list.append(div);
+    const d=document.createElement("div"); d.className="item";
+    d.innerHTML=`<b>${l.title}</b> - ${l.url}`;
+    const b=document.createElement("button"); b.className="btn small danger"; b.textContent="حذف";
+    b.onclick=async ()=>{ await db.from("site_links").delete().eq("id",l.id); loadLinksAdmin(); loadLinks(); };
+    d.append(b); list.append(d);
   });
 }
 
-/* ====== الطاقات ====== */
+/* الطاقات */
 async function loadTaqat(){
-  const list = $("taqatList"); if(!list) return;
-  list.innerHTML = "";
+  const list=$("taqatList"); if(!list) return; list.innerHTML="";
   const {data} = await db.from("site_taqat").select("*").order("sort_order",{ascending:true});
   (data||[]).forEach(t=>{
-    const card = document.createElement("div"); card.className="card";
-    card.innerHTML = `<h3>${t.title}</h3><p>${t.description||""}</p>${t.url?`<a class="btn" href="${t.url}" target="_blank">فتح</a>`:""}`;
-    list.append(card);
+    const c=document.createElement("div"); c.className="card";
+    c.innerHTML=`<h3>${t.title}</h3><p>${t.description||""}</p>${t.url?`<a class="btn" href="${t.url}" target="_blank">فتح</a>`:""}`;
+    list.append(c);
   });
 }
 $("taqatForm").addEventListener("submit", async e=>{
@@ -664,27 +660,26 @@ $("taqatForm").addEventListener("submit", async e=>{
   showMessage("taqatMsg","تم الإضافة ✅","ok");
 });
 async function loadTaqatAdmin(){
-  const list = $("taqatAdminList"); list.innerHTML = "";
+  const list=$("taqatAdminList"); list.innerHTML="";
   const {data} = await db.from("site_taqat").select("*").order("sort_order",{ascending:true});
   (data||[]).forEach(t=>{
-    const div = document.createElement("div"); div.className="item";
-    div.innerHTML = `<b>${t.title}</b> - ${t.description}`;
-    const btn = document.createElement("button"); btn.className="btn small danger"; btn.textContent="حذف";
-    btn.onclick = async ()=>{ await db.from("site_taqat").delete().eq("id",t.id); loadTaqatAdmin(); loadTaqat(); };
-    div.append(btn); list.append(div);
+    const d=document.createElement("div"); d.className="item";
+    d.innerHTML=`<b>${t.title}</b> - ${t.description}`;
+    const b=document.createElement("button"); b.className="btn small danger"; b.textContent="حذف";
+    b.onclick=async ()=>{ await db.from("site_taqat").delete().eq("id",t.id); loadTaqatAdmin(); loadTaqat(); };
+    d.append(b); list.append(d);
   });
 }
 
-/* ====== التحديثات ====== */
+/* التحديثات */
 async function loadUpdates(){
-  const list = $("updatesList"); if(!list) return;
-  list.replaceChildren();
+  const list=$("updatesList"); if(!list) return; list.replaceChildren();
   const {data,error} = await db.from("updates").select("*").order("created_at",{ascending:false});
-  if(error || !data || !data.length){ list.innerHTML='<div class="card"><p>لا توجد تحديثات حالياً.</p></div>'; return; }
+  if(error || !data || !data.length){ list.innerHTML='<div class="card"><p>لا توجد تحديثات.</p></div>'; return; }
   data.forEach(u=>{
-    const card=document.createElement("div"); card.className="card"; card.style.marginTop="14px";
-    card.innerHTML=`${u.version?`<span class="badge">${u.version}</span>`:""}<h3 style="margin-top:8px">${u.title}</h3>${u.image_url?`<img src="${u.image_url}" style="max-width:100%;border-radius:12px;margin:10px 0">`:""}<p class="small">${u.content||''}</p>`;
-    list.append(card);
+    const c=document.createElement("div"); c.className="card"; c.style.marginTop="14px";
+    c.innerHTML=`${u.version?`<span class="badge">${u.version}</span>`:""}<h3 style="margin-top:8px">${u.title}</h3>${u.image_url?`<img src="${u.image_url}" style="max-width:100%;border-radius:12px;margin:10px 0">`:""}<p class="small">${u.content||''}</p>`;
+    list.append(c);
   });
 }
 $("updateForm").addEventListener("submit", async e=>{
@@ -697,33 +692,31 @@ $("updateForm").addEventListener("submit", async e=>{
   showMessage("updateMsg","تم الحفظ ✅","ok");
 });
 async function loadUpdatesAdmin(){
-  const list=$("updatesAdminList"); if(!list) return;
-  list.replaceChildren();
+  const list=$("updatesAdminList"); if(!list) return; list.replaceChildren();
   const {data} = await db.from("updates").select("*").order("created_at",{ascending:false});
   (data||[]).forEach(u=>{
-    const div=document.createElement("div"); div.className="item";
-    div.innerHTML=`<b>${u.title}</b><p class="small">${u.content||''}</p>`;
+    const d=document.createElement("div"); d.className="item";
+    d.innerHTML=`<b>${u.title}</b><p class="small">${u.content||''}</p>`;
     const b=document.createElement("button"); b.className="btn small danger"; b.textContent="حذف";
     b.onclick=async ()=>{ await db.from("updates").delete().eq("id",u.id); loadUpdatesAdmin(); loadUpdates(); };
-    div.append(b); list.append(div);
+    d.append(b); list.append(d);
   });
 }
 
-/* ====== الاجتماعات ====== */
+/* الاجتماعات */
 async function loadMeetings(){
-  const list=$("meetingsList"); if(!list) return;
-  list.replaceChildren();
+  const list=$("meetingsList"); if(!list) return; list.replaceChildren();
   const {data} = await db.from("meetings").select("*").order("meeting_date",{ascending:true});
   if(!data || !data.length){ list.innerHTML='<div class="card"><p>لا توجد اجتماعات.</p></div>'; return; }
   data.forEach(m=>{
-    const div=document.createElement("div"); div.className="card"; div.style.marginBottom="12px";
-    div.innerHTML=`<b>${m.title}</b><p class="small">${[m.meeting_day,m.meeting_date,m.meeting_time,m.notes].filter(Boolean).join(' · ')}</p>`;
+    const d=document.createElement("div"); d.className="card"; d.style.marginBottom="12px";
+    d.innerHTML=`<b>${m.title}</b><p class="small">${[m.meeting_day,m.meeting_date,m.meeting_time,m.notes].filter(Boolean).join(' · ')}</p>`;
     if(m.link_url){
       const a=document.createElement("a"); a.className="meeting-link"; a.href=m.link_url; a.target="_blank";
-      a.textContent = m.link_type==="voice" ? "🎙️ دخول الفويس" : m.link_type==="invite" ? "🔗 رابط الدعوة" : "📍 فتح القناة";
-      div.append(a);
+      a.textContent = m.link_type==="voice"?"🎙️ دخول الفويس":m.link_type==="invite"?"🔗 رابط الدعوة":"📍 فتح القناة";
+      d.append(a);
     }
-    list.append(div);
+    list.append(d);
   });
 }
 $("meetingForm").addEventListener("submit", async e=>{
@@ -738,19 +731,18 @@ $("meetingForm").addEventListener("submit", async e=>{
   showMessage("meetingFormNotice","تم الحفظ ✅","ok");
 });
 async function loadMeetingsAdmin(){
-  const list=$("meetingsListAdmin"); if(!list) return;
-  list.replaceChildren();
+  const list=$("meetingsListAdmin"); if(!list) return; list.replaceChildren();
   const {data} = await db.from("meetings").select("*").order("meeting_date",{ascending:true});
   (data||[]).forEach(m=>{
-    const div=document.createElement("div"); div.className="item";
-    div.innerHTML=`<b>${m.title}</b><p class="small">${[m.meeting_day,m.meeting_date,m.meeting_time,m.notes].filter(Boolean).join(' · ')}</p>`;
+    const d=document.createElement("div"); d.className="item";
+    d.innerHTML=`<b>${m.title}</b><p class="small">${[m.meeting_day,m.meeting_date,m.meeting_time,m.notes].filter(Boolean).join(' · ')}</p>`;
     const b=document.createElement("button"); b.className="btn small danger"; b.textContent="حذف";
     b.onclick=async ()=>{ await db.from("meetings").delete().eq("id",m.id); loadMeetingsAdmin(); loadMeetings(); };
-    div.append(b); list.append(div);
+    d.append(b); list.append(d);
   });
 }
 
-/* ====== الإداريين والمخالفات ====== */
+/* الإداريين والمخالفات */
 $("addAdminForm").addEventListener("submit", async e=>{
   e.preventDefault();
   await db.from("admin_users").insert({
@@ -764,9 +756,9 @@ async function loadAdmins(){
   const list=$("adminsList"); list.replaceChildren();
   const {data} = await db.from("admin_users").select("*").order("created_at",{ascending:false});
   (data||[]).forEach(a=>{
-    const div=document.createElement("div"); div.className="item";
-    div.innerHTML=`<b>${a.display_name||a.user_id}</b> <span class="badge">${a.role}</span> <span class="badge ${a.active?'admin':'closed'}">${a.active?'نشط':'معطل'}</span><p class="small">Discord: ${a.discord_id||'—'}</p>`;
-    list.append(div);
+    const d=document.createElement("div"); d.className="item";
+    d.innerHTML=`<b>${a.display_name||a.user_id}</b> <span class="badge">${a.role}</span> <span class="badge ${a.active?'admin':'closed'}">${a.active?'نشط':'معطل'}</span><p class="small">Discord: ${a.discord_id||'—'}</p>`;
+    list.append(d);
   });
 }
 $("violationForm").addEventListener("submit", async e=>{
@@ -783,18 +775,18 @@ async function loadViolations(){
   const list=$("violationsList"); list.replaceChildren();
   const {data} = await db.from("violations").select("*").order("created_at",{ascending:false});
   (data||[]).forEach(v=>{
-    const div=document.createElement("div"); div.className="item";
-    div.innerHTML=`<b>${v.subject}</b> — ${v.violation_type} <span class="badge ${v.status==='closed'?'closed':''}">${v.status==='closed'?'مغلق':'مفتوح'}</span><p class="small">${v.details||''}</p>`;
-    list.append(div);
+    const d=document.createElement("div"); d.className="item";
+    d.innerHTML=`<b>${v.subject}</b> — ${v.violation_type} <span class="badge ${v.status==='closed'?'closed':''}">${v.status==='closed'?'مغلق':'مفتوح'}</span><p class="small">${v.details||''}</p>`;
+    list.append(d);
   });
 }
 
-/* ====== الدعم الفني الخاص ====== */
+/* الدعم الخاص */
 let supportOpen=false;
 function getDiscordUser(){ const s=localStorage.getItem("discordUser"); return s?JSON.parse(s):null; }
 
 $("supportBtn").onclick = async ()=>{
-  supportOpen = !supportOpen;
+  supportOpen=!supportOpen;
   $("supportModal").classList.toggle("open", supportOpen);
   if(supportOpen) await loadMySupport();
 };
@@ -806,13 +798,12 @@ async function loadMySupport(){
   const user=getDiscordUser();
   if(!user){ conv.innerHTML='<p class="small" style="text-align:center">سجل دخولك بديسكورد أولاً.</p>'; return; }
   const {data,error}=await db.from("support_messages").select("*").eq("discord_id",user.id).order("created_at",{ascending:true});
-  if(error || !data.length){ conv.innerHTML='<p class="small" style="text-align:center">لا توجد رسائل. اكتب رسالتك أدناه.</p>'; return; }
+  if(error || !data.length){ conv.innerHTML='<p class="small" style="text-align:center">لا توجد رسائل.</p>'; return; }
   conv.innerHTML="";
   data.forEach(m=>{
-    const div=document.createElement("div");
-    div.className="support-msg "+(m.is_admin_reply?"admin":"user");
-    div.innerHTML=`${m.message}<small>${m.is_admin_reply?'🛡️ الإدارة':'👤 أنت'} · ${new Date(m.created_at).toLocaleString('ar-SA')}</small>`;
-    conv.append(div);
+    const d=document.createElement("div"); d.className="support-msg "+(m.is_admin_reply?"admin":"user");
+    d.innerHTML=`${m.message}<small>${m.is_admin_reply?'🛡️ الإدارة':'👤 أنت'} · ${new Date(m.created_at).toLocaleString('ar-SA')}</small>`;
+    conv.append(d);
   });
   conv.scrollTop=conv.scrollHeight;
 }
@@ -837,13 +828,12 @@ async function loadSupport(){
   Object.keys(byUser).forEach(uid=>{
     const msgs=byUser[uid], userName=msgs[0].guest_name||"عضو";
     const card=document.createElement("div"); card.className="card"; card.style.marginBottom="12px";
-    card.innerHTML=`<h3>👤 ${userName}</h3><div class="support-thread" data-uid="${uid}"></div>`;
+    card.innerHTML=`<h3>👤 ${userName}</h3><div class="support-thread"></div>`;
     const thread=card.querySelector(".support-thread");
     msgs.slice().reverse().forEach(m=>{
-      const div=document.createElement("div");
-      div.className="support-msg "+(m.is_admin_reply?"admin":"user");
-      div.innerHTML=`${m.message}<small>${m.is_admin_reply?'🛡️ الإدارة':'👤 '+userName} · ${new Date(m.created_at).toLocaleString('ar-SA')}</small>`;
-      thread.append(div);
+      const d=document.createElement("div"); d.className="support-msg "+(m.is_admin_reply?"admin":"user");
+      d.innerHTML=`${m.message}<small>${m.is_admin_reply?'🛡️ الإدارة':'👤 '+userName} · ${new Date(m.created_at).toLocaleString('ar-SA')}</small>`;
+      thread.append(d);
     });
     const inp=document.createElement("input"); inp.placeholder="اكتب الرد..."; inp.style.marginBottom="6px";
     const btn=document.createElement("button"); btn.className="btn small primary"; btn.textContent="إرسال الرد";
@@ -858,13 +848,13 @@ async function loadSupport(){
   });
 }
 
-/* ====== الأقسام المخصصة ====== */
+/* الأقسام المخصصة */
 $("sectionForm").addEventListener("submit", async e=>{
   e.preventDefault();
   await db.from("custom_sections").insert({
     page_id:$("sectionId").value.trim(),
     title:$("sectionTitle").value.trim(),
-    icon:$("sectionIcon").value.trim() || "✦",
+    icon:$("sectionIcon").value.trim()||"✦",
     content:$("sectionContent").value.trim()
   });
   $("sectionForm").reset(); loadCustomSections();
@@ -873,31 +863,29 @@ $("sectionForm").addEventListener("submit", async e=>{
 
 async function loadCustomSections(){
   const {data} = await db.from("custom_sections").select("*").order("sort_order",{ascending:true});
-  // اضف الصفحات في main
   document.querySelectorAll("[data-custom-page]").forEach(el=>el.remove());
   (data||[]).forEach(s=>{
     if($(s.page_id)) return;
-    const section = document.createElement("section");
-    section.id = s.page_id;
-    section.className = "page";
-    section.dataset.customPage = "true";
-    section.dataset.customTitle = s.icon + " " + s.title;
-    section.innerHTML = `<h2>${s.icon} ${s.title}</h2><div class="card">${s.content || ""}</div>`;
-    document.getElementById("pagesContainer").appendChild(section);
+    const section=document.createElement("section");
+    section.id=s.page_id;
+    section.className="page";
+    section.dataset.customPage="true";
+    section.dataset.customTitle=s.icon+" "+s.title;
+    section.innerHTML=`<h2>${s.icon} ${s.title}</h2><div class="card">${s.content||""}</div>`;
+    $("pagesContainer").appendChild(section);
   });
   buildMenu();
-  // تحديث قائمة الإدارة
   const list=$("sectionsList"); list.innerHTML="";
   (data||[]).forEach(s=>{
-    const div=document.createElement("div"); div.className="item";
-    div.innerHTML=`<b>${s.icon} ${s.title}</b> <p class="small">${s.page_id}</p>`;
+    const d=document.createElement("div"); d.className="item";
+    d.innerHTML=`<b>${s.icon} ${s.title}</b><p class="small">${s.page_id}</p>`;
     const b=document.createElement("button"); b.className="btn small danger"; b.textContent="حذف";
     b.onclick=async ()=>{ await db.from("custom_sections").delete().eq("id",s.id); loadCustomSections(); };
-    div.append(b); list.append(div);
+    d.append(b); list.append(d);
   });
 }
 
-/* ====== التابات ====== */
+/* التابات */
 document.querySelectorAll(".tab-btn").forEach(btn=>{
   btn.addEventListener("click", ()=>{
     document.querySelectorAll(".tab-btn").forEach(b=>b.classList.remove("active"));
@@ -920,7 +908,7 @@ document.querySelectorAll(".tab-btn").forEach(btn=>{
   });
 });
 
-/* ====== تسجيل دخول ديسكورد ====== */
+/* تسجيل دخول ديسكورد */
 const DISCORD_CLIENT_ID = "1567172148303372408";
 const DISCORD_REDIRECT = "https://rex34x.github.io/Toor/";
 const discordLoginURL = `https://discord.com/api/oauth2/authorize?client_id=${DISCORD_CLIENT_ID}&redirect_uri=${encodeURIComponent(DISCORD_REDIRECT)}&response_type=code&scope=identify`;
@@ -974,18 +962,12 @@ async function loadAll(){
   await loadSettings();
 }
 
-$("logoutBtn").addEventListener("click", ()=>{
-  localStorage.removeItem("discordUser"); location.reload();
-});
+$("logoutBtn").addEventListener("click", ()=>{ localStorage.removeItem("discordUser"); location.reload(); });
 
-/* ====== التهيئة الأولى ====== */
 buildMenu();
 loadSettings();
 loadRules(); loadVoices(); loadRanks(); loadLinks(); loadTaqat();
-loadUpdates(); loadMeetings();
-trackVisit();
-loadCustomSections();
-
+loadUpdates(); loadMeetings(); trackVisit(); loadCustomSections();
 const savedDiscord = localStorage.getItem("discordUser");
 if (savedDiscord) showDiscordUser(JSON.parse(savedDiscord));
 </script>
