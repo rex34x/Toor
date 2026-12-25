@@ -6,24 +6,37 @@
 <title>TOOR SERVER</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
-:root{--line:rgba(190,225,255,.16);--line-strong:rgba(190,225,255,.35);--ice:#a9eaff;--gold:#e7c987;--white:#f6fbff;--muted:#9fb2c8;--green:#6ee0a8;--red:#ff9aa5;--glass:rgba(255,255,255,.06);--radius:22px}
+:root{
+  --line:rgba(190,225,255,.16);
+  --line-strong:rgba(190,225,255,.35);
+  --ice:#a9eaff;
+  --gold:#e7c987;
+  --white:#f6fbff;
+  --muted:#9fb2c8;
+  --green:#6ee0a8;
+  --red:#ff9aa5;
+  --glass:rgba(255,255,255,.06);
+  --radius:22px;
+  --accent:#8bc8e9;
+  --accent-2:#d9f4ff;
+  --hero-bg:linear-gradient(140deg,rgba(24,52,80,.92),rgba(8,14,26,.96));
+  --support-bg:rgba(8,16,30,.97);
+  --support-border:rgba(190,225,255,.35);
+  --support-header-bg:rgba(169,234,255,.12);
+  --support-icon:#061320;
+}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;min-height:100vh;color:var(--white);font-family:Tahoma,Arial,sans-serif;background:radial-gradient(1200px 800px at 10% 5%,#123a5e 0,transparent 45%),radial-gradient(1000px 700px at 90% 95%,#17305a 0,transparent 50%),linear-gradient(155deg,#03060e,#07101f 45%,#050912);background-attachment:fixed;transition:background .5s ease}
-body.theme-dark{background:linear-gradient(155deg,#000,#0a0a0a 50%,#000)}
+body{
+  margin:0;min-height:100vh;color:var(--white);
+  font-family:Tahoma,Arial,sans-serif;
+  background:radial-gradient(1200px 800px at 10% 5%,#123a5e 0,transparent 45%),radial-gradient(1000px 700px at 90% 95%,#17305a 0,transparent 50%),linear-gradient(155deg,#03060e,#07101f 45%,#050912);
+  background-attachment:fixed;transition:background .5s ease;
+}
 body.theme-snow{background:linear-gradient(155deg,#dbeaf7,#eef5fc 50%,#cfe3f5);color:#1a2a3a}
 body.theme-snow .card,body.theme-snow .hero{background:rgba(255,255,255,.75);color:#1a2a3a;border-color:rgba(0,0,0,.1)}
 body.theme-snow .small,body.theme-snow p,body.theme-snow h2,body.theme-snow h3{color:#1a2a3a}
 body.theme-snow input,body.theme-snow select,body.theme-snow textarea{background:#fff;color:#1a2a3a}
-body.theme-purple{background:linear-gradient(155deg,#1a0b2e,#2a1452 50%,#1a0b2e)}
-body.theme-red{background:linear-gradient(155deg,#2b0a0a,#4a1111 50%,#2b0a0a)}
-body.theme-green{background:linear-gradient(155deg,#0a2b15,#11542a 50%,#0a2b15)}
-body.theme-gold{background:linear-gradient(155deg,#2b200a,#544211 50%,#2b200a)}
-body.theme-blue{background:linear-gradient(155deg,#0a1a2b,#113654 50%,#0a1a2b)}
-body.theme-pink{background:linear-gradient(155deg,#2b0a1e,#54113a 50%,#2b0a1e)}
-body.theme-orange{background:linear-gradient(155deg,#2b140a,#542811 50%,#2b140a)}
-body.theme-cyan{background:linear-gradient(155deg,#0a2b2b,#115454 50%,#0a2b2b)}
-body.theme-black{background:linear-gradient(155deg,#0a0a0a,#1a1a1a 50%,#0a0a0a)}
 button,input,select,textarea{font:inherit;color:inherit}
 button,a{cursor:pointer}
 a{text-decoration:none;color:inherit}
@@ -37,11 +50,13 @@ a{text-decoration:none;color:inherit}
 #skipSplash:hover{border-color:var(--ice);box-shadow:0 0 20px rgba(169,234,255,.4)}
 .topbar{position:relative;z-index:5;margin-top:20px;padding:14px 5%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);background:rgba(6,12,22,.6);backdrop-filter:blur(18px)}
 .logo{font-weight:900;font-size:24px;letter-spacing:6px;color:var(--ice)}
-.auth-area{display:flex;align-items:center;gap:8px}
+.auth-area{display:flex;align-items:center;gap:8px;position:relative}
 .auth-btn{padding:9px 14px;border-radius:12px;border:1px solid var(--line-strong);background:rgba(255,255,255,.05);color:#fff;font-size:13px}
 .auth-btn:hover{border-color:var(--ice)}
 .user-chip{display:flex;align-items:center;gap:6px;padding:6px 10px;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid var(--line);font-size:13px}
 .user-chip img{width:26px;height:26px;border-radius:50%}
+#notifBell{position:relative;padding:9px 14px;border-radius:12px;border:1px solid var(--line-strong);background:rgba(255,255,255,.05);color:#fff;font-size:16px;cursor:pointer}
+#notifBell .dot{position:absolute;top:-4px;right:-4px;background:var(--red);color:#fff;font-size:10px;padding:2px 6px;border-radius:999px;font-weight:bold}
 #toorDock{position:fixed;z-index:80;bottom:16px;left:50%;transform:translateX(-50%);display:flex;gap:6px;padding:8px 12px;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid var(--line-strong);backdrop-filter:blur(26px);box-shadow:0 0 40px rgba(120,210,255,.18),0 18px 50px rgba(0,0,0,.55)}
 #toorDock button{width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.05);color:#eaf8ff;font-size:17px;display:grid;place-items:center;transition:.25s}
 #toorDock button:hover,#toorDock button.active{background:rgba(169,234,255,.18);border-color:var(--ice);box-shadow:0 0 22px rgba(169,234,255,.45);transform:translateY(-3px)}
@@ -50,11 +65,11 @@ a{text-decoration:none;color:inherit}
 @keyframes fadeUp{from{opacity:0;transform:translateX(-50%) translateY(20px)}to{opacity:1;transform:translateX(-50%) translateY(0)}}
 #navMenu button{background:transparent;border:0;color:#eaf8ff;text-align:right;padding:10px 12px;border-radius:10px;font-size:14px;display:flex;align-items:center;gap:8px}
 #navMenu button:hover{background:rgba(169,234,255,.12)}
-#supportBtn{position:fixed;z-index:90;left:16px;bottom:90px;width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,#8bc8e9,#d9f4ff);color:#061320;border:0;font-size:22px;box-shadow:0 8px 30px rgba(139,200,233,.5);cursor:pointer}
+#supportBtn{position:fixed;z-index:90;left:16px;bottom:90px;width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent-2));color:var(--support-icon);border:0;font-size:22px;box-shadow:0 8px 30px rgba(139,200,233,.5);cursor:pointer;transition:.3s}
 #supportBtn:hover{transform:scale(1.05)}
-#supportModal{position:fixed;z-index:95;left:16px;bottom:150px;width:min(340px,calc(100vw - 32px));display:none;flex-direction:column;border-radius:16px;overflow:hidden;background:rgba(8,16,30,.97);border:1px solid var(--line-strong);box-shadow:0 20px 60px rgba(0,0,0,.6)}
+#supportModal{position:fixed;z-index:95;left:16px;bottom:150px;width:min(340px,calc(100vw - 32px));display:none;flex-direction:column;border-radius:16px;overflow:hidden;background:var(--support-bg);border:1px solid var(--support-border);box-shadow:0 20px 60px rgba(0,0,0,.6)}
 #supportModal.open{display:flex;animation:fadeUp .25s ease}
-#supportModal header{padding:12px;background:rgba(169,234,255,.12);display:flex;justify-content:space-between;align-items:center}
+#supportModal header{padding:12px;background:var(--support-header-bg);display:flex;justify-content:space-between;align-items:center}
 #supportModal header b{color:var(--ice);font-size:14px}
 #supportModal header button{background:transparent;border:0;color:#fff;font-size:18px}
 #supportModal .s-body{padding:12px;display:flex;flex-direction:column;gap:8px;max-height:360px;overflow-y:auto}
@@ -71,7 +86,7 @@ h2{color:var(--ice);font-size:clamp(22px,3vw,30px);font-weight:800;margin-top:0}
 h3{color:var(--gold);font-size:19px;margin-top:0}
 p{line-height:1.9}
 .small{font-size:13px;color:var(--muted)}
-.hero{min-height:480px;display:grid;place-items:center;text-align:center;padding:38px 22px;border-radius:34px;border:1px solid var(--line-strong);background:radial-gradient(circle at 50% 0,rgba(105,200,255,.18),transparent 55%),linear-gradient(140deg,rgba(24,52,80,.92),rgba(8,14,26,.96));box-shadow:0 30px 90px rgba(0,0,0,.65);overflow:hidden;position:relative}
+.hero{min-height:480px;display:grid;place-items:center;text-align:center;padding:38px 22px;border-radius:34px;border:1px solid var(--line-strong);background:var(--hero-bg);box-shadow:0 30px 90px rgba(0,0,0,.65);overflow:hidden;position:relative}
 .hero h1{font-size:clamp(56px,11vw,116px);letter-spacing:12px;margin:10px 0;color:#f0fbff;font-weight:900;text-shadow:0 0 22px rgba(169,234,255,.75),0 0 70px rgba(91,183,255,.55)}
 .hero h2{justify-content:center;color:#e9f8ff}
 .hero p{color:#c2d5e7}
@@ -81,7 +96,7 @@ p{line-height:1.9}
 .actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:20px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid var(--line-strong);background:rgba(255,255,255,.05);color:var(--white);padding:11px 18px;border-radius:13px;font-size:14px;transition:.2s}
 .btn:hover{border-color:var(--ice);background:rgba(169,234,255,.10);transform:translateY(-2px)}
-.btn.primary{background:linear-gradient(120deg,#d9f4ff,#8bc8e9);color:#061320;border:0;font-weight:800}
+.btn.primary{background:linear-gradient(120deg,var(--accent-2),var(--accent));color:#061320;border:0;font-weight:800}
 .btn.danger{color:#ffabb4;border-color:rgba(160,70,90,.7);background:rgba(160,70,90,.08)}
 .btn.small{padding:8px 12px;font-size:12px}
 .field{display:grid;gap:6px;margin:12px 0}
@@ -105,7 +120,9 @@ select option{background:#0e1a2c}
 .badge.admin{background:rgba(110,224,168,.15);border-color:rgba(110,224,168,.4);color:var(--green)}
 .badge.member{background:rgba(255,255,255,.06);border-color:var(--line);color:var(--muted)}
 .badge.closed{background:rgba(255,150,160,.15);border-color:rgba(255,150,160,.4);color:var(--red)}
-.meeting-link{display:inline-block;padding:10px 16px;border-radius:12px;background:linear-gradient(120deg,#d9f4ff,#8bc8e9);color:#061320;font-weight:700;margin-top:8px}
+.meeting-link{display:inline-block;padding:10px 16px;border-radius:12px;background:linear-gradient(120deg,var(--accent-2),var(--accent));color:#061320;font-weight:700;margin-top:8px}
+#notifBox{position:fixed;top:72px;left:50%;transform:translateX(-50%);z-index:95;display:flex;flex-direction:column;gap:6px;width:min(340px,calc(100vw - 24px))}
+.notif-toast{padding:10px 14px;border-radius:12px;background:linear-gradient(120deg,var(--accent-2),var(--accent));color:#061320;font-weight:700;font-size:13px;box-shadow:0 8px 30px rgba(0,0,0,.4);animation:fadeUp .3s ease;cursor:pointer}
 @media(max-width:760px){
 #toorDock{max-width:calc(100vw - 12px);padding:6px 8px;gap:3px}
 #toorDock button{width:36px;height:36px;font-size:15px}
@@ -128,8 +145,10 @@ select option{background:#0e1a2c}
   <div class="logo" id="topLogo">TOOR SERVER</div>
   <div class="auth-area" id="authArea">
     <a class="auth-btn" id="discordLoginBtn" href="#">تسجيل الدخول بديسكورد</a>
+    <button id="notifBell" hidden>🔔<span class="dot" id="notifDot" hidden>0</span></button>
   </div>
 </header>
+<div id="notifBox"></div>
 <main class="container" id="pagesContainer">
 
 <section id="home" class="page active">
@@ -384,9 +403,8 @@ let db = null;
 try { db = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY); } catch (e) { console.error(e); }
 
 const $ = id => document.getElementById(id);
-const state = { user: null, admin: null };
+const state = { user: null, admin: null, notifCount: 0 };
 
-/* زر تخطي شاشة البداية */
 window.skipSplash = function(){
   const s = $("splash");
   if(s){ s.classList.add("hide"); setTimeout(()=>s.remove(), 400); }
@@ -468,8 +486,30 @@ setTimeout(()=>{ if(window.skipSplash) skipSplash(); }, 1800);
 
 /* الألوان */
 function applyTheme(theme){
-  document.body.classList.remove("theme-dark","theme-snow","theme-purple","theme-red","theme-green","theme-gold","theme-blue","theme-pink","theme-orange","theme-cyan","theme-black");
-  if(theme && theme!=="default") document.body.classList.add("theme-"+theme);
+  document.body.classList.remove("theme-snow");
+  const palettes = {
+    "default": { accent:"#8bc8e9", accent2:"#d9f4ff", heroA:"rgba(24,52,80,.92)", heroB:"rgba(8,14,26,.96)", supBg:"rgba(8,16,30,.97)", supBorder:"rgba(190,225,255,.35)", supHead:"rgba(169,234,255,.12)", supIcon:"#061320" },
+    "black":   { accent:"#888888", accent2:"#e0e0e0", heroA:"rgba(20,20,20,.92)", heroB:"rgba(5,5,5,.96)", supBg:"rgba(15,15,15,.97)", supBorder:"rgba(120,120,120,.4)", supHead:"rgba(200,200,200,.12)", supIcon:"#0a0a0a" },
+    "dark":    { accent:"#6a8a9a", accent2:"#d0e0ea", heroA:"rgba(30,40,50,.92)", heroB:"rgba(10,15,20,.96)", supBg:"rgba(20,25,30,.97)", supBorder:"rgba(150,170,190,.4)", supHead:"rgba(180,200,220,.12)", supIcon:"#0a0f14" },
+    "snow":    { accent:"#5a9bc4", accent2:"#eaf5ff", heroA:"rgba(220,235,250,.95)", heroB:"rgba(190,215,240,.95)", supBg:"rgba(230,240,250,.97)", supBorder:"rgba(90,155,196,.4)", supHead:"rgba(90,155,196,.2)", supIcon:"#fff" },
+    "purple":  { accent:"#a56de8", accent2:"#e6d4ff", heroA:"rgba(60,20,100,.92)", heroB:"rgba(20,5,40,.96)", supBg:"rgba(30,10,55,.97)", supBorder:"rgba(165,109,232,.4)", supHead:"rgba(165,109,232,.15)", supIcon:"#1a0528" },
+    "red":     { accent:"#e84a5a", accent2:"#ffd4d4", heroA:"rgba(90,20,20,.92)", heroB:"rgba(30,5,5,.96)", supBg:"rgba(45,10,10,.97)", supBorder:"rgba(232,74,90,.4)", supHead:"rgba(232,74,90,.15)", supIcon:"#1e0505" },
+    "green":   { accent:"#4ae86a", accent2:"#d4ffd9", heroA:"rgba(20,80,40,.92)", heroB:"rgba(5,30,15,.96)", supBg:"rgba(10,45,20,.97)", supBorder:"rgba(74,232,106,.4)", supHead:"rgba(74,232,106,.15)", supIcon:"#051e0f" },
+    "gold":    { accent:"#e8c24a", accent2:"#fff3c4", heroA:"rgba(80,60,20,.92)", heroB:"rgba(30,20,5,.96)", supBg:"rgba(45,35,10,.97)", supBorder:"rgba(232,194,74,.4)", supHead:"rgba(232,194,74,.15)", supIcon:"#1e1405" },
+    "blue":    { accent:"#4aa8e8", accent2:"#c4e6ff", heroA:"rgba(20,50,90,.92)", heroB:"rgba(5,15,30,.96)", supBg:"rgba(10,25,45,.97)", supBorder:"rgba(74,168,232,.4)", supHead:"rgba(74,168,232,.15)", supIcon:"#050f1e" },
+    "pink":    { accent:"#e84aa0", accent2:"#ffd4ec", heroA:"rgba(90,20,55,.92)", heroB:"rgba(30,5,20,.96)", supBg:"rgba(45,10,30,.97)", supBorder:"rgba(232,74,160,.4)", supHead:"rgba(232,74,160,.15)", supIcon:"#1e0514" },
+    "orange":  { accent:"#e8884a", accent2:"#ffe0c4", heroA:"rgba(90,50,20,.92)", heroB:"rgba(30,15,5,.96)", supBg:"rgba(45,25,10,.97)", supBorder:"rgba(232,136,74,.4)", supHead:"rgba(232,136,74,.15)", supIcon:"#1e0f05" },
+    "cyan":    { accent:"#4ae8d8", accent2:"#c4fff9", heroA:"rgba(20,80,80,.92)", heroB:"rgba(5,30,30,.96)", supBg:"rgba(10,45,45,.97)", supBorder:"rgba(74,232,216,.4)", supHead:"rgba(74,232,216,.15)", supIcon:"#051e1e" }
+  };
+  const p = palettes[theme] || palettes["default"];
+  document.documentElement.style.setProperty("--accent", p.accent);
+  document.documentElement.style.setProperty("--accent-2", p.accent2);
+  document.documentElement.style.setProperty("--hero-bg", `linear-gradient(140deg,${p.heroA},${p.heroB})`);
+  document.documentElement.style.setProperty("--support-bg", p.supBg);
+  document.documentElement.style.setProperty("--support-border", p.supBorder);
+  document.documentElement.style.setProperty("--support-header-bg", p.supHead);
+  document.documentElement.style.setProperty("--support-icon", p.supIcon);
+  if(theme==="snow") document.body.classList.add("theme-snow");
 }
 
 async function loadSettings(){
@@ -507,14 +547,20 @@ $("settingsForm").addEventListener("submit", async e=>{
   loadSettings();
 });
 
-/* الزوار والإحصائيات */
+/* الزوار والإحصائيات والإشعارات */
 async function trackVisit(){
   let vid = localStorage.getItem("visitor_id");
+  const isNew = !vid;
   if(!vid){ vid = "v_"+Math.random().toString(36).substring(2)+Date.now(); localStorage.setItem("visitor_id",vid); }
   const user = JSON.parse(localStorage.getItem("discordUser")||"null");
   await db.from("site_visits").upsert({
     visitor_id:vid, discord_id:user?user.id:null, last_seen:new Date().toISOString()
   });
+  if(isNew){
+    await db.from("admin_notifications").insert({
+      type:"visit", message:(user?(user.global_name||user.username):"زائر جديد")+" دخل الموقع", discord_id:user?user.id:null
+    });
+  }
 }
 
 async function loadStats(){
@@ -528,6 +574,36 @@ async function loadStats(){
   $("statAdmins").textContent = a.count ?? 0;
   $("statViolations").textContent = vi.count ?? 0;
   $("statUpdates").textContent = u.count ?? 0;
+}
+
+/* الإشعارات */
+function showToast(text){
+  const box = $("notifBox");
+  const t = document.createElement("div");
+  t.className = "notif-toast";
+  t.textContent = text;
+  t.onclick = ()=>{ t.remove(); navigate("admin"); };
+  box.appendChild(t);
+  setTimeout(()=>t.remove(), 6000);
+}
+
+async function checkNotifications(){
+  if(!state.admin) return;
+  const {data} = await db.from("admin_notifications").select("*").eq("is_read", false).order("created_at",{ascending:false}).limit(20);
+  if(!data) return;
+  state.notifCount = data.length;
+  const dot = $("notifDot");
+  if(dot){
+    dot.hidden = data.length === 0;
+    dot.textContent = data.length;
+  }
+}
+
+async function markNotificationsRead(){
+  await db.from("admin_notifications").update({is_read:true}).eq("is_read", false);
+  state.notifCount = 0;
+  const dot = $("notifDot");
+  if(dot) dot.hidden = true;
 }
 
 /* القوانين */
@@ -812,9 +888,13 @@ $("sendSupport").onclick = async ()=>{
   const user=getDiscordUser();
   if(!user){ alert("سجل دخولك بديسكورد أولاً"); return; }
   const msg=$("supportMsg").value.trim(); if(!msg) return;
-  await db.from("support_messages").insert({
+  const {error}=await db.from("support_messages").insert({
     discord_id:user.id, guest_name:user.global_name||user.username,
     message:msg, is_admin_reply:false, status:"open"
+  });
+  if(error){ alert("تعذر الإرسال: "+error.message); return; }
+  await db.from("admin_notifications").insert({
+    type:"support", message:(user.global_name||user.username)+" أرسل رسالة دعم", discord_id:user.id
   });
   $("supportMsg").value=""; await loadMySupport();
 };
@@ -902,7 +982,7 @@ document.querySelectorAll(".tab-btn").forEach(btn=>{
     if(tab==="violations") loadViolations();
     if(tab==="meetings") loadMeetingsAdmin();
     if(tab==="updates") loadUpdatesAdmin();
-    if(tab==="support") loadSupport();
+    if(tab==="support"){ loadSupport(); markNotificationsRead(); }
     if(tab==="sections") loadCustomSections();
     if(tab==="settings") loadSettings();
   });
@@ -950,7 +1030,9 @@ async function showDiscordUser(user) {
     document.getElementById("loginPanel").hidden = true;
     document.getElementById("adminPanel").hidden = false;
     document.getElementById("adminIdentity").textContent = state.admin.display_name + " — الصلاحية: " + state.admin.role;
+    $("notifBell").hidden = false;
     await loadAll();
+    await checkNotifications();
     navigate("admin");
   }
 }
@@ -964,10 +1046,24 @@ async function loadAll(){
 
 $("logoutBtn").addEventListener("click", ()=>{ localStorage.removeItem("discordUser"); location.reload(); });
 
+$("notifBell").addEventListener("click", ()=>{ navigate("admin"); markNotificationsRead(); });
+
 buildMenu();
 loadSettings();
 loadRules(); loadVoices(); loadRanks(); loadLinks(); loadTaqat();
 loadUpdates(); loadMeetings(); trackVisit(); loadCustomSections();
+
+setInterval(async ()=>{
+  if(state.admin){
+    const {data} = await db.from("admin_notifications").select("*").eq("is_read", false).order("created_at",{ascending:false}).limit(1);
+    if(data && data.length && data[0].id !== state.lastNotifId){
+      state.lastNotifId = data[0].id;
+      showToast("🔔 " + data[0].message);
+    }
+    await checkNotifications();
+  }
+}, 8000);
+
 const savedDiscord = localStorage.getItem("discordUser");
 if (savedDiscord) showDiscordUser(JSON.parse(savedDiscord));
 </script>
