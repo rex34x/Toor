@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -181,7 +180,7 @@ footer{text-align:center;color:var(--muted);padding:20px}
   <div class="row" style="justify-content:center">
    <button class="btn primary" onclick="go('join')">الانتماء للسيرفر</button>
    <button class="btn" onclick="go('voice')">قنوات VOICE</button>
-   <a class="btn" href="https://www.tiktok.com/@toor_b" target="_blank" rel="noopener">حساب TikTok</a>
+   <a class="btn" href="https://www.tiktok.com/@toor_b?_r=1&_t=ZS-9CVeVLWzg8s" target="_blank" rel="noopener">حساب TikTok</a>
   </div>
  </div>
  <div class="grid">
@@ -197,7 +196,7 @@ footer{text-align:center;color:var(--muted);padding:20px}
   <h2>🤝 الانتماء إلى سيرفر تور</h2>
   <p class="desc">انضم إلى مجتمع Toor Server وشاركنا الأجواء.</p>
   <a class="btn primary" href="https://discord.gg/6wTUZDdzu6" target="_blank" rel="noopener">الانضمام إلى Discord</a>
-  <a class="btn" href="https://www.tiktok.com/@toor_b" target="_blank" rel="noopener">حسابنا على TikTok</a>
+  <a class="btn" href="https://www.tiktok.com/@toor_b?_r=1&_t=ZS-9CVeVLWzg8s" target="_blank" rel="noopener">حسابنا على TikTok</a>
  </div>
 </section>
 
@@ -226,9 +225,9 @@ footer{text-align:center;color:var(--muted);padding:20px}
   <p class="desc">هذه المنطقة مخصصة للإداريين المخولين فقط.</p>
   <form id="loginForm">
    <label>البريد الإلكتروني</label>
-   <input id="email" type="email" required autocomplete="username">
+   <input id="email" type="text" value="Toor502" required autocomplete="username">
    <label>كلمة المرور</label>
-   <input id="password" type="password" required autocomplete="current-password">
+   <input id="password" type="password" value="أبو حماد" required autocomplete="current-password">
    <button class="btn primary" style="width:100%;margin-top:15px">تسجيل الدخول</button>
   </form>
   <p id="loginMessage" class="notice" aria-live="polite"></p>
@@ -264,8 +263,13 @@ footer{text-align:center;color:var(--muted);padding:20px}
 
  <div id="admin-violations" class="admin-panel hidden">
   <div class="panel">
-   <h2>⚖️ مركز Taqat للمخالفات والعقوبات</h2>
-   <p class="desc">السجلات هنا سرية ولا تظهر إلا للحسابات الإدارية المصرح لها.</p>
+   <div class="row between">
+    <div>
+     <h2>⚖️ مركز Taqat للمخالفات والعقوبات</h2>
+     <p class="desc">السجلات هنا سرية ولا تظهر إلا للحسابات الإدارية المصرح لها.</p>
+    </div>
+    <a class="btn" href="https://discord.com/channels/1567148826580623420/1567160812408148018" target="_blank" rel="noopener">فتح روم taqat في Discord</a>
+   </div>
    <div class="tabs">
     <button class="btn" onclick="loadViolations('member')">مخالفات الأعضاء</button>
     <button class="btn" onclick="loadViolations('admin')">مخالفات الإدارة</button>
@@ -448,8 +452,10 @@ document.getElementById("loginForm").addEventListener("submit",async e=>{
  const message=document.getElementById("loginMessage");
  if(!db){message.textContent="أضف بيانات Supabase أولاً.";return;}
  message.textContent="جارٍ التحقق...";
+ const rawEmail=document.getElementById("email").value.trim();
+ const authEmail=rawEmail.includes("@")?rawEmail:rawEmail.toLowerCase()+"@toor.local";
  const {data,error}=await db.auth.signInWithPassword({
-  email:document.getElementById("email").value.trim(),
+  email:authEmail,
   password:document.getElementById("password").value
  });
  if(error){message.textContent="تعذر تسجيل الدخول. تحقق من البيانات.";return;}
