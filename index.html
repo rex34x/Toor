@@ -158,7 +158,7 @@ select option{background:#0e1a2c}
 <main class="container" id="pagesContainer">
 
 <section id="home" class="page active">
-  <div class="hero">
+  <div class="hero" id="heroBox">
     <div>
       <div id="siteLogo" style="font-size:44px;letter-spacing:10px">❄️ ✦ ☃️ ✦ ❄️</div>
       <h1 id="heroTitle">TOOR</h1>
@@ -166,12 +166,13 @@ select option{background:#0e1a2c}
       <p id="heroDesc">مجتمع يجمعنا الاحترام والتعاون والانضباط.</p>
       <div class="actions">
         <a class="btn primary" id="serverInviteBtn" target="_blank" rel="noopener">دخول السيرفر</a>
-        <a class="btn" target="_blank" rel="noopener" href="https://www.tiktok.com/@toor_b">حساب TikTok</a>
+        <a class="btn" id="heroBtn2" target="_blank" rel="noopener" href="https://www.tiktok.com/@toor_b">حساب TikTok</a>
       </div>
     </div>
   </div>
 </section>
 
+<section id="events" class="page"><h2>🎉 الفعاليات</h2><div class="grid" id="eventsList"></div></section>
 <section id="links" class="page"><h2>↗ روابط السيرفر</h2><div class="grid" id="linksList"></div></section>
 <section id="voice" class="page"><h2>♫ قنوات الصوت</h2><div class="grid" id="voicesList"></div></section>
 <section id="taqat" class="page"><h2>✧ الطاقات والتنبيهات</h2><div class="grid" id="taqatList"></div></section>
@@ -195,6 +196,8 @@ select option{background:#0e1a2c}
     </div>
     <div class="tabs" style="margin-top:16px">
       <button class="tab-btn active" data-tab="overview">نظرة عامة</button>
+      <button class="tab-btn" data-tab="hero">الواجهة الرئيسية</button>
+      <button class="tab-btn" data-tab="events">الفعاليات</button>
       <button class="tab-btn" data-tab="visitors">الزوار</button>
       <button class="tab-btn" data-tab="admins">الإداريين</button>
       <button class="tab-btn" data-tab="rules">القوانين</button>
@@ -216,13 +219,54 @@ select option{background:#0e1a2c}
           <div class="card"><b>الزوار</b><p id="statVisitors">0</p></div>
           <div class="card"><b>الإداريين</b><p id="statAdmins">0</p></div>
           <div class="card"><b>المخالفات</b><p id="statViolations">0</p></div>
-          <div class="card"><b>التحديثات</b><p id="statUpdates">0</p></div>
+          <div class="card"><b>الفعاليات</b><p id="statEvents">0</p></div>
         </div>
       </div>
     </div>
 
+    <div class="admin-pane" data-pane="hero">
+      <div class="card"><h3>🎨 الواجهة الرئيسية</h3>
+        <form id="heroForm">
+          <div class="field"><label>عنوان الترحيب</label><input id="hTitle"></div>
+          <div class="field"><label>الترحيب الفرعي</label><input id="hSubtitle"></div>
+          <div class="field"><label>الوصف</label><textarea id="hDesc"></textarea></div>
+          <div class="field"><label>الزر الأول - النص</label><input id="hBtn1Text"></div>
+          <div class="field"><label>الزر الأول - الرابط</label><input id="hBtn1Url"></div>
+          <div class="field"><label>الزر الثاني - النص</label><input id="hBtn2Text"></div>
+          <div class="field"><label>الزر الثاني - الرابط</label><input id="hBtn2Url"></div>
+          <div class="field"><label>رابط الشعار</label><input id="hLogo"></div>
+          <div class="field"><label>🎨 نمط الصندوق</label>
+            <select id="hStyle"><option value="color">لون الموقع</option><option value="glass">زجاجي</option></select>
+          </div>
+          <div class="field"><label>🧊 تأثير زجاجي عام</label>
+            <select id="hGlass"><option value="on">مفعل</option><option value="off">معطل</option></select>
+          </div>
+          <div class="field"><label>🎯 أيقونة زر التخطي</label><input id="hSkipIcon" placeholder="⏭"></div>
+          <div class="field"><label>📝 نص زر التخطي</label><input id="hSkipText" placeholder="تخطي"></div>
+          <button class="btn primary" type="submit">حفظ</button>
+        </form>
+        <div id="heroMsg" class="status"></div>
+      </div>
+    </div>
+
+    <div class="admin-pane" data-pane="events">
+      <div class="card"><h3>➕ إضافة فعالية</h3>
+        <form id="eventForm">
+          <div class="field"><label>العنوان</label><input id="eventTitle" required></div>
+          <div class="field"><label>الوصف</label><textarea id="eventDesc" required></textarea></div>
+          <div class="field"><label>الجائزة (اختياري)</label><input id="eventPrize"></div>
+          <div class="field"><label>رابط الصورة</label><input id="eventImage"></div>
+          <div class="field"><label>رابط الفعالية</label><input id="eventLink"></div>
+          <div class="field"><label>التاريخ</label><input id="eventDate" type="date"></div>
+          <button class="btn primary" type="submit">إضافة</button>
+        </form>
+        <div id="eventMsg" class="status"></div>
+      </div>
+      <div class="card" style="margin-top:16px"><h3>📋 الفعاليات</h3><div id="eventsAdminList"></div></div>
+    </div>
+
     <div class="admin-pane" data-pane="visitors">
-      <div class="card"><h3>👥 الزوار المسجلين</h3><p class="small">الأعضاء الذين دخلوا الموقع بحساب ديسكورد.</p><div id="visitorsList"></div></div>
+      <div class="card"><h3>👥 الزوار المسجلين</h3><p class="small">الأعضاء الذين دخلوا الموقع.</p><div id="visitorsList"></div></div>
     </div>
 
     <div class="admin-pane" data-pane="admins">
@@ -242,11 +286,7 @@ select option{background:#0e1a2c}
 
     <div class="admin-pane" data-pane="rules">
       <div class="card"><h3>➕ إضافة قانون</h3>
-        <form id="ruleForm">
-          <div class="field"><label>عنوان القانون</label><input id="ruleTitle" required></div>
-          <div class="field"><label>الوصف</label><textarea id="ruleDesc" required></textarea></div>
-          <button class="btn primary" type="submit">إضافة</button>
-        </form>
+        <form id="ruleForm"><div class="field"><label>العنوان</label><input id="ruleTitle" required></div><div class="field"><label>الوصف</label><textarea id="ruleDesc" required></textarea></div><button class="btn primary" type="submit">إضافة</button></form>
         <div id="ruleMsg" class="status"></div>
       </div>
       <div class="card" style="margin-top:16px"><h3>📋 القوانين</h3><div id="rulesAdminList"></div></div>
@@ -254,23 +294,15 @@ select option{background:#0e1a2c}
 
     <div class="admin-pane" data-pane="voices">
       <div class="card"><h3>➕ إضافة قناة صوتية</h3>
-        <form id="voiceForm">
-          <div class="field"><label>اسم القناة</label><input id="voiceTitle" required></div>
-          <div class="field"><label>الرابط</label><input id="voiceUrl" required></div>
-          <button class="btn primary" type="submit">إضافة</button>
-        </form>
+        <form id="voiceForm"><div class="field"><label>اسم القناة</label><input id="voiceTitle" required></div><div class="field"><label>الرابط</label><input id="voiceUrl" required></div><button class="btn primary" type="submit">إضافة</button></form>
         <div id="voiceMsg" class="status"></div>
       </div>
-      <div class="card" style="margin-top:16px"><h3>📋 القنوات الصوتية</h3><div id="voicesAdminList"></div></div>
+      <div class="card" style="margin-top:16px"><h3>📋 القنوات</h3><div id="voicesAdminList"></div></div>
     </div>
 
     <div class="admin-pane" data-pane="ranks">
       <div class="card"><h3>➕ إضافة رتبة</h3>
-        <form id="rankForm">
-          <div class="field"><label>اسم الرتبة</label><input id="rankName" required></div>
-          <div class="field"><label>الوصف</label><textarea id="rankDesc"></textarea></div>
-          <button class="btn primary" type="submit">إضافة</button>
-        </form>
+        <form id="rankForm"><div class="field"><label>اسم الرتبة</label><input id="rankName" required></div><div class="field"><label>الوصف</label><textarea id="rankDesc"></textarea></div><button class="btn primary" type="submit">إضافة</button></form>
         <div id="rankMsg" class="status"></div>
       </div>
       <div class="card" style="margin-top:16px"><h3>📋 الرتب</h3><div id="ranksAdminList"></div></div>
@@ -278,12 +310,7 @@ select option{background:#0e1a2c}
 
     <div class="admin-pane" data-pane="links">
       <div class="card"><h3>➕ إضافة رابط</h3>
-        <form id="linkForm">
-          <div class="field"><label>العنوان</label><input id="linkTitle" required></div>
-          <div class="field"><label>الوصف</label><textarea id="linkDesc"></textarea></div>
-          <div class="field"><label>الرابط</label><input id="linkUrl" required></div>
-          <button class="btn primary" type="submit">إضافة</button>
-        </form>
+        <form id="linkForm"><div class="field"><label>العنوان</label><input id="linkTitle" required></div><div class="field"><label>الوصف</label><textarea id="linkDesc"></textarea></div><div class="field"><label>الرابط</label><input id="linkUrl" required></div><button class="btn primary" type="submit">إضافة</button></form>
         <div id="linkMsg" class="status"></div>
       </div>
       <div class="card" style="margin-top:16px"><h3>📋 الروابط</h3><div id="linksAdminList"></div></div>
@@ -291,12 +318,7 @@ select option{background:#0e1a2c}
 
     <div class="admin-pane" data-pane="taqat">
       <div class="card"><h3>➕ إضافة بطاقة طاقة</h3>
-        <form id="taqatForm">
-          <div class="field"><label>العنوان</label><input id="taqatTitle" required></div>
-          <div class="field"><label>الوصف</label><textarea id="taqatDesc" required></textarea></div>
-          <div class="field"><label>رابط (اختياري)</label><input id="taqatUrl"></div>
-          <button class="btn primary" type="submit">إضافة</button>
-        </form>
+        <form id="taqatForm"><div class="field"><label>العنوان</label><input id="taqatTitle" required></div><div class="field"><label>الوصف</label><textarea id="taqatDesc" required></textarea></div><div class="field"><label>رابط (اختياري)</label><input id="taqatUrl"></div><button class="btn primary" type="submit">إضافة</button></form>
         <div id="taqatMsg" class="status"></div>
       </div>
       <div class="card" style="margin-top:16px"><h3>📋 الطاقات</h3><div id="taqatAdminList"></div></div>
@@ -324,7 +346,7 @@ select option{background:#0e1a2c}
           <div class="field"><label>التاريخ</label><input id="meetingDate" type="date" required></div>
           <div class="field"><label>الوقت</label><input id="meetingTime" type="time" required></div>
           <div class="field"><label>نوع الرابط</label><select id="meetingLinkType"><option value="channel">قناة</option><option value="voice">فويس</option><option value="invite">دعوة</option></select></div>
-          <div class="field"><label>الرابط</label><input id="meetingLinkUrl" placeholder="https://discord.com/channels/..."></div>
+          <div class="field"><label>الرابط</label><input id="meetingLinkUrl"></div>
           <div class="field"><label>ملاحظات</label><textarea id="meetingNotes"></textarea></div>
           <button class="btn primary" type="submit">حفظ الاجتماع</button>
         </form>
@@ -337,7 +359,7 @@ select option{background:#0e1a2c}
       <div class="card"><h3>➕ إضافة تحديث</h3>
         <form id="updateForm">
           <div class="field"><label>العنوان</label><input id="updateTitle" required></div>
-          <div class="field"><label>النسخة</label><input id="updateVersion" placeholder="v1.0"></div>
+          <div class="field"><label>النسخة</label><input id="updateVersion"></div>
           <div class="field"><label>الوصف</label><textarea id="updateContent" required></textarea></div>
           <div class="field"><label>رابط صورة</label><input id="updateImage"></div>
           <button class="btn primary" type="submit">إضافة</button>
@@ -376,7 +398,18 @@ select option{background:#0e1a2c}
           <div class="field"><label>رابط الشعار</label><input id="settingLogo"></div>
           <div class="field"><label>🎨 اللون</label>
             <select id="settingTheme">
-              <option value="default">الأصلي</option><option value="black">أسود</option><option value="dark">رمادي</option><option value="snow">ثلجي</option><option value="purple">بنفسجي</option><option value="red">أحمر</option><option value="green">أخضر</option><option value="gold">ذهبي</option><option value="blue">أزرق</option><option value="pink">وردي</option><option value="orange">برتقالي</option><option value="cyan">سماوي</option>
+              <option value="default">الأصلي</option>
+              <option value="black">أسود</option>
+              <option value="dark">رمادي</option>
+              <option value="snow">ثلجي</option>
+              <option value="purple">بنفسجي</option>
+              <option value="red">أحمر</option>
+              <option value="green">أخضر</option>
+              <option value="gold">ذهبي</option>
+              <option value="blue">أزرق</option>
+              <option value="pink">وردي</option>
+              <option value="orange">برتقالي</option>
+              <option value="cyan">سماوي</option>
             </select>
           </div>
           <button class="btn primary" type="submit">حفظ الإعدادات</button>
@@ -421,10 +454,10 @@ window.skipSplash = function(){
   const sk=$("skipSplash"); if(sk) sk.style.display="none";
 };
 
-/* القائمة */
 let menuLabels = {
-  home:"الرئيسية", links:"الروابط", voice:"الصوت", taqat:"الطاقات",
-  rules:"القوانين", ranks:"الرتب", updates:"التحديثات", meetings:"الاجتماعات", admin:"الإدارة"
+  home:"الرئيسية", events:"الفعاليات", links:"الروابط", voice:"الصوت",
+  taqat:"الطاقات", rules:"القوانين", ranks:"الرتب", updates:"التحديثات",
+  meetings:"الاجتماعات", admin:"الإدارة"
 };
 
 function buildMenu(){
@@ -455,6 +488,7 @@ function navigate(pageId){
   if(pageId==="ranks") loadRanks();
   if(pageId==="links") loadLinks();
   if(pageId==="taqat") loadTaqat();
+  if(pageId==="events") loadEvents();
   $("navMenu").classList.remove("open");
 }
 document.querySelectorAll("#toorDock button[data-page]").forEach(btn=>{
@@ -463,7 +497,6 @@ document.querySelectorAll("#toorDock button[data-page]").forEach(btn=>{
 
 function showMessage(id,msg,type=""){ const el=$(id); if(!el) return; el.textContent=msg; el.className="status "+type; }
 
-/* الثلج */
 (function(){
   const canvas=$("snow"), ctx=canvas.getContext("2d");
   let w=0,h=0,flakes=[];
@@ -492,7 +525,7 @@ function showMessage(id,msg,type=""){ const el=$(id); if(!el) return; el.textCon
 
 setTimeout(()=>{ if(window.skipSplash) skipSplash(); }, 1800);
 
-/* الألوان الكاملة (تتغير كل شيء) */
+/* ====== الألوان ====== */
 function applyTheme(theme){
   const palettes = {
     "default": { accent:"#8bc8e9", accent2:"#d9f4ff", heroA:"rgba(24,52,80,.92)", heroB:"rgba(8,14,26,.96)", supBg:"rgba(8,16,30,.97)", supBorder:"rgba(190,225,255,.35)", supHead:"rgba(169,234,255,.12)", supIcon:"#061320", text1:"#f6fbff", text2:"#9fb2c8", card:"linear-gradient(150deg,rgba(255,255,255,.09),rgba(255,255,255,.03))", bg:"radial-gradient(1200px 800px at 10% 5%,#123a5e 0,transparent 45%),radial-gradient(1000px 700px at 90% 95%,#17305a 0,transparent 50%),linear-gradient(155deg,#03060e,#07101f 45%,#050912)" },
@@ -556,7 +589,7 @@ $("settingsForm").addEventListener("submit", async e=>{
   loadSettings();
 });
 
-/* الزوار */
+/* ====== الزوار ====== */
 async function trackVisit(){
   let vid = localStorage.getItem("visitor_id");
   const isNew = !vid;
@@ -606,19 +639,19 @@ window.giveRole = async (discordId, name)=>{
 };
 
 async function loadStats(){
-  const [v,a,vi,u] = await Promise.all([
+  const [v,a,vi,ev] = await Promise.all([
     db.from("site_visits").select("*",{count:"exact",head:true}),
     db.from("admin_users").select("*",{count:"exact",head:true}),
     db.from("violations").select("*",{count:"exact",head:true}),
-    db.from("updates").select("*",{count:"exact",head:true})
+    db.from("events").select("*",{count:"exact",head:true})
   ]);
   $("statVisitors").textContent = v.count ?? 0;
   $("statAdmins").textContent = a.count ?? 0;
   $("statViolations").textContent = vi.count ?? 0;
-  $("statUpdates").textContent = u.count ?? 0;
+  $("statEvents").textContent = ev.count ?? 0;
 }
 
-/* الإشعارات */
+/* ====== الإشعارات ====== */
 function showToast(text){
   const box=$("notifBox");
   const t=document.createElement("div"); t.className="notif-toast"; t.textContent=text;
@@ -641,7 +674,7 @@ async function markNotificationsRead(){
   const dot=$("notifDot"); if(dot) dot.hidden=true;
 }
 
-/* الدعم الخاص */
+/* ====== الدعم ====== */
 let supportOpen=false;
 function getDiscordUser(){ const s=localStorage.getItem("discordUser"); return s?JSON.parse(s):null; }
 
@@ -684,7 +717,7 @@ $("sendSupport").onclick=async ()=>{
 };
 
 async function loadSupport(){
-  const list=$("supportList"); list.replaceChildren();
+  const list=$("supportList"); if(!list) return; list.replaceChildren();
   const {data}=await db.from("support_messages").select("*").order("created_at",{ascending:false}).limit(100);
   if(!data || !data.length){ list.innerHTML="<p class='small'>لا توجد رسائل.</p>"; return; }
   const byUser={};
@@ -708,11 +741,17 @@ async function loadSupport(){
       });
       loadSupport();
     };
-    card.append(inp, btn); list.append(card);
+    const delAll=document.createElement("button"); delAll.className="btn small danger"; delAll.textContent="🗑️ حذف الشكوى كاملة";
+    delAll.onclick=async ()=>{
+      if(!confirm("حذف كل رسائل هذا العضو؟")) return;
+      await db.from("support_messages").delete().eq("discord_id", uid);
+      loadSupport();
+    };
+    card.append(inp, btn, delAll); list.append(card);
   });
 }
 
-/* التابات */
+/* ====== التابات ====== */
 document.querySelectorAll(".tab-btn").forEach(btn=>{
   btn.addEventListener("click", ()=>{
     document.querySelectorAll(".tab-btn").forEach(b=>b.classList.remove("active"));
@@ -720,6 +759,8 @@ document.querySelectorAll(".tab-btn").forEach(btn=>{
     const tab=btn.dataset.tab;
     document.querySelectorAll(".admin-pane").forEach(p=>p.classList.toggle("active", p.dataset.pane===tab));
     if(tab==="overview") loadStats();
+    if(tab==="hero") loadHeroForm();
+    if(tab==="events") loadEventsAdmin();
     if(tab==="visitors") loadVisitors();
     if(tab==="admins") loadAdmins();
     if(tab==="rules") loadRulesAdmin();
@@ -756,12 +797,12 @@ $("ruleForm").addEventListener("submit", async e=>{
   showMessage("ruleMsg","تم الإضافة ✅","ok");
 });
 async function loadRulesAdmin(){
-  const list=$("rulesAdminList"); list.innerHTML="";
+  const list=$("rulesAdminList"); if(!list) return; list.innerHTML="";
   const {data} = await db.from("site_rules").select("*").order("sort_order",{ascending:true});
   (data||[]).forEach(r=>{
     const d=document.createElement("div"); d.className="item";
-    d.innerHTML=`<b>${r.title}</b> - ${r.description}`;
-    const b=document.createElement("button"); b.className="btn small danger"; b.textContent="حذف";
+    d.innerHTML=`<b>${r.title}</b> - ${r.description||""}`;
+    const b=document.createElement("button"); b.className="btn small danger"; b.textContent="🗑️ حذف";
     b.onclick=async ()=>{ await db.from("site_rules").delete().eq("id",r.id); loadRulesAdmin(); loadRules(); };
     d.append(b); list.append(d);
   });
@@ -784,12 +825,12 @@ $("voiceForm").addEventListener("submit", async e=>{
   showMessage("voiceMsg","تم الإضافة ✅","ok");
 });
 async function loadVoicesAdmin(){
-  const list=$("voicesAdminList"); list.innerHTML="";
+  const list=$("voicesAdminList"); if(!list) return; list.innerHTML="";
   const {data} = await db.from("site_voices").select("*").order("sort_order",{ascending:true});
   (data||[]).forEach(v=>{
     const d=document.createElement("div"); d.className="item";
     d.innerHTML=`<b>${v.title}</b> - ${v.url}`;
-    const b=document.createElement("button"); b.className="btn small danger"; b.textContent="حذف";
+    const b=document.createElement("button"); b.className="btn small danger"; b.textContent="🗑️ حذف";
     b.onclick=async ()=>{ await db.from("site_voices").delete().eq("id",v.id); loadVoicesAdmin(); loadVoices(); };
     d.append(b); list.append(d);
   });
@@ -812,12 +853,12 @@ $("rankForm").addEventListener("submit", async e=>{
   showMessage("rankMsg","تم الإضافة ✅","ok");
 });
 async function loadRanksAdmin(){
-  const list=$("ranksAdminList"); list.innerHTML="";
+  const list=$("ranksAdminList"); if(!list) return; list.innerHTML="";
   const {data} = await db.from("site_ranks").select("*").order("sort_order",{ascending:true});
   (data||[]).forEach(r=>{
     const d=document.createElement("div"); d.className="item";
-    d.innerHTML=`<b>${r.name}</b> - ${r.description}`;
-    const b=document.createElement("button"); b.className="btn small danger"; b.textContent="حذف";
+    d.innerHTML=`<b>${r.name}</b> - ${r.description||""}`;
+    const b=document.createElement("button"); b.className="btn small danger"; b.textContent="🗑️ حذف";
     b.onclick=async ()=>{ await db.from("site_ranks").delete().eq("id",r.id); loadRanksAdmin(); loadRanks(); };
     d.append(b); list.append(d);
   });
@@ -840,12 +881,12 @@ $("linkForm").addEventListener("submit", async e=>{
   showMessage("linkMsg","تم الإضافة ✅","ok");
 });
 async function loadLinksAdmin(){
-  const list=$("linksAdminList"); list.innerHTML="";
+  const list=$("linksAdminList"); if(!list) return; list.innerHTML="";
   const {data} = await db.from("site_links").select("*").order("sort_order",{ascending:true});
   (data||[]).forEach(l=>{
     const d=document.createElement("div"); d.className="item";
     d.innerHTML=`<b>${l.title}</b> - ${l.url}`;
-    const b=document.createElement("button"); b.className="btn small danger"; b.textContent="حذف";
+    const b=document.createElement("button"); b.className="btn small danger"; b.textContent="🗑️ حذف";
     b.onclick=async ()=>{ await db.from("site_links").delete().eq("id",l.id); loadLinksAdmin(); loadLinks(); };
     d.append(b); list.append(d);
   });
@@ -868,12 +909,12 @@ $("taqatForm").addEventListener("submit", async e=>{
   showMessage("taqatMsg","تم الإضافة ✅","ok");
 });
 async function loadTaqatAdmin(){
-  const list=$("taqatAdminList"); list.innerHTML="";
+  const list=$("taqatAdminList"); if(!list) return; list.innerHTML="";
   const {data} = await db.from("site_taqat").select("*").order("sort_order",{ascending:true});
   (data||[]).forEach(t=>{
     const d=document.createElement("div"); d.className="item";
-    d.innerHTML=`<b>${t.title}</b> - ${t.description}`;
-    const b=document.createElement("button"); b.className="btn small danger"; b.textContent="حذف";
+    d.innerHTML=`<b>${t.title}</b> - ${t.description||""}`;
+    const b=document.createElement("button"); b.className="btn small danger"; b.textContent="🗑️ حذف";
     b.onclick=async ()=>{ await db.from("site_taqat").delete().eq("id",t.id); loadTaqatAdmin(); loadTaqat(); };
     d.append(b); list.append(d);
   });
@@ -905,7 +946,7 @@ async function loadUpdatesAdmin(){
   (data||[]).forEach(u=>{
     const d=document.createElement("div"); d.className="item";
     d.innerHTML=`<b>${u.title}</b><p class="small">${u.content||''}</p>`;
-    const b=document.createElement("button"); b.className="btn small danger"; b.textContent="حذف";
+    const b=document.createElement("button"); b.className="btn small danger"; b.textContent="🗑️ حذف";
     b.onclick=async ()=>{ await db.from("updates").delete().eq("id",u.id); loadUpdatesAdmin(); loadUpdates(); };
     d.append(b); list.append(d);
   });
@@ -944,8 +985,51 @@ async function loadMeetingsAdmin(){
   (data||[]).forEach(m=>{
     const d=document.createElement("div"); d.className="item";
     d.innerHTML=`<b>${m.title}</b><p class="small">${[m.meeting_day,m.meeting_date,m.meeting_time,m.notes].filter(Boolean).join(' · ')}</p>`;
-    const b=document.createElement("button"); b.className="btn small danger"; b.textContent="حذف";
+    const b=document.createElement("button"); b.className="btn small danger"; b.textContent="🗑️ حذف";
     b.onclick=async ()=>{ await db.from("meetings").delete().eq("id",m.id); loadMeetingsAdmin(); loadMeetings(); };
+    d.append(b); list.append(d);
+  });
+}
+
+/* ====== الفعاليات ====== */
+async function loadEvents(){
+  const list=$("eventsList"); if(!list) return; list.replaceChildren();
+  const {data}=await db.from("events").select("*").order("created_at",{ascending:false});
+  if(!data || !data.length){ list.innerHTML='<div class="card"><p>لا توجد فعاليات حالياً.</p></div>'; return; }
+  data.forEach(ev=>{
+    const card=document.createElement("div"); card.className="card"; card.style.marginBottom="12px";
+    card.innerHTML=`
+      ${ev.image_url?`<img src="${ev.image_url}" style="width:100%;border-radius:12px;margin-bottom:10px">`:""}
+      <h3>${ev.title}</h3>
+      <p class="small">${ev.description||""}</p>
+      ${ev.prize?`<span class="badge">🏆 الجائزة: ${ev.prize}</span>`:""}
+      ${ev.event_date?`<p class="small">📅 ${ev.event_date}</p>`:""}
+      ${ev.link_url?`<a class="btn primary" href="${ev.link_url}" target="_blank">🔗 رابط الفعالية</a>`:""}
+    `;
+    list.append(card);
+  });
+}
+$("eventForm").addEventListener("submit", async e=>{
+  e.preventDefault();
+  await db.from("events").insert({
+    title:$("eventTitle").value.trim(),
+    description:$("eventDesc").value.trim(),
+    prize:$("eventPrize").value.trim()||null,
+    image_url:$("eventImage").value.trim()||null,
+    link_url:$("eventLink").value.trim()||null,
+    event_date:$("eventDate").value||null
+  });
+  $("eventForm").reset(); loadEvents(); loadEventsAdmin();
+  showMessage("eventMsg","تمت الإضافة ✅","ok");
+});
+async function loadEventsAdmin(){
+  const list=$("eventsAdminList"); if(!list) return; list.innerHTML="";
+  const {data}=await db.from("events").select("*").order("created_at",{ascending:false});
+  (data||[]).forEach(ev=>{
+    const d=document.createElement("div"); d.className="item";
+    d.innerHTML=`<b>${ev.title}</b> <span class="badge">${ev.prize||"فعالية"}</span><p class="small">${ev.description||""}</p>`;
+    const b=document.createElement("button"); b.className="btn small danger"; b.textContent="🗑️ حذف";
+    b.onclick=async ()=>{ await db.from("events").delete().eq("id",ev.id); loadEventsAdmin(); loadEvents(); };
     d.append(b); list.append(d);
   });
 }
@@ -961,12 +1045,19 @@ $("addAdminForm").addEventListener("submit", async e=>{
   showMessage("addAdminMsg","تم الإضافة ✅","ok");
 });
 async function loadAdmins(){
-  const list=$("adminsList"); list.replaceChildren();
+  const list=$("adminsList"); if(!list) return; list.replaceChildren();
   const {data}=await db.from("admin_users").select("*").order("created_at",{ascending:false});
   (data||[]).forEach(a=>{
     const d=document.createElement("div"); d.className="item";
     d.innerHTML=`<b>${a.display_name||a.user_id}</b> <span class="badge">${a.role}</span> <span class="badge ${a.active?'admin':'closed'}">${a.active?'نشط':'معطل'}</span><p class="small">Discord: ${a.discord_id||'—'}</p>`;
-    list.append(d);
+    const acts=document.createElement("div"); acts.className="item-actions";
+    const rem=document.createElement("button"); rem.className="btn small danger"; rem.textContent="🚫 إزالة الرتبة";
+    rem.onclick=async ()=>{
+      if(!confirm("إزالة الرتبة من هذا الشخص؟")) return;
+      await db.from("admin_users").delete().eq("user_id",a.user_id);
+      loadAdmins();
+    };
+    acts.append(rem); d.append(acts); list.append(d);
   });
 }
 
@@ -982,12 +1073,14 @@ $("violationForm").addEventListener("submit", async e=>{
   showMessage("violationMessage","تم الحفظ ✅","ok");
 });
 async function loadViolations(){
-  const list=$("violationsList"); list.replaceChildren();
+  const list=$("violationsList"); if(!list) return; list.replaceChildren();
   const {data}=await db.from("violations").select("*").order("created_at",{ascending:false});
   (data||[]).forEach(v=>{
     const d=document.createElement("div"); d.className="item";
     d.innerHTML=`<b>${v.subject}</b> — ${v.violation_type} <span class="badge ${v.status==='closed'?'closed':''}">${v.status==='closed'?'مغلق':'مفتوح'}</span><p class="small">${v.details||''}</p>`;
-    list.append(d);
+    const b=document.createElement("button"); b.className="btn small danger"; b.textContent="🗑️ حذف";
+    b.onclick=async ()=>{ await db.from("violations").delete().eq("id",v.id); loadViolations(); };
+    d.append(b); list.append(d);
   });
 }
 
@@ -1017,17 +1110,83 @@ async function loadCustomSections(){
     $("pagesContainer").appendChild(section);
   });
   buildMenu();
-  const list=$("sectionsList"); list.innerHTML="";
+  const list=$("sectionsList"); if(!list) return; list.innerHTML="";
   (data||[]).forEach(s=>{
     const d=document.createElement("div"); d.className="item";
     d.innerHTML=`<b>${s.icon} ${s.title}</b><p class="small">${s.page_id}</p>`;
-    const b=document.createElement("button"); b.className="btn small danger"; b.textContent="حذف";
+    const b=document.createElement("button"); b.className="btn small danger"; b.textContent="🗑️ حذف";
     b.onclick=async ()=>{ await db.from("custom_sections").delete().eq("id",s.id); loadCustomSections(); };
     d.append(b); list.append(d);
   });
 }
 
-/* ====== دخول ديسكورد ====== */
+/* ====== الواجهة الرئيسية ====== */
+async function loadHeroForm(){
+  const {data} = await db.from("site_settings").select("*");
+  if(!data) return;
+  const map = {};
+  data.forEach(s=>map[s.key]=s.value);
+  if($("hTitle")) $("hTitle").value = map.hero_title||"";
+  if($("hSubtitle")) $("hSubtitle").value = map.hero_subtitle||"";
+  if($("hDesc")) $("hDesc").value = map.hero_desc||"";
+  if($("hBtn1Text")) $("hBtn1Text").value = map.hero_btn1_text||"دخول السيرفر";
+  if($("hBtn1Url")) $("hBtn1Url").value = map.hero_btn1_url||"";
+  if($("hBtn2Text")) $("hBtn2Text").value = map.hero_btn2_text||"";
+  if($("hBtn2Url")) $("hBtn2Url").value = map.hero_btn2_url||"";
+  if($("hLogo")) $("hLogo").value = map.site_logo||"";
+  if($("hStyle")) $("hStyle").value = map.hero_style||"glass";
+  if($("hGlass")) $("hGlass").value = map.glass_mode||"on";
+  if($("hSkipIcon")) $("hSkipIcon").value = map.skip_icon||"⏭";
+  if($("hSkipText")) $("hSkipText").value = map.skip_text||"تخطي";
+}
+
+$("heroForm").addEventListener("submit", async e=>{
+  e.preventDefault();
+  const settings = {
+    hero_title: $("hTitle").value.trim(),
+    hero_subtitle: $("hSubtitle").value.trim(),
+    hero_desc: $("hDesc").value.trim(),
+    hero_btn1_text: $("hBtn1Text").value.trim(),
+    hero_btn1_url: $("hBtn1Url").value.trim(),
+    hero_btn2_text: $("hBtn2Text").value.trim(),
+    hero_btn2_url: $("hBtn2Url").value.trim(),
+    site_logo: $("hLogo").value.trim(),
+    hero_style: $("hStyle").value,
+    glass_mode: $("hGlass").value,
+    skip_icon: $("hSkipIcon").value.trim()||"⏭",
+    skip_text: $("hSkipText").value.trim()||"تخطي"
+  };
+  for(const k in settings) await db.from("site_settings").upsert({key:k, value:settings[k]});
+  showMessage("heroMsg","تم الحفظ ✅","ok");
+  loadSettings(); applyHeroCustom();
+});
+
+async function applyHeroCustom(){
+  const {data} = await db.from("site_settings").select("*");
+  if(!data) return;
+  const m = {};
+  data.forEach(s=>m[s.key]=s.value);
+
+  // الأزرار
+  const b1=$("serverInviteBtn"), b2=$("heroBtn2");
+  if(b1){ if(m.hero_btn1_text) b1.textContent=m.hero_btn1_text; if(m.hero_btn1_url) b1.href=m.hero_btn1_url; }
+  if(b2){ if(m.hero_btn2_text) b2.textContent=m.hero_btn2_text; if(m.hero_btn2_url) b2.href=m.hero_btn2_url; }
+
+  // نمط الصندوق
+  const hero=$("heroBox");
+  if(hero){
+    if(m.hero_style==="glass") hero.style.background="rgba(255,255,255,.06)";
+    else hero.style.background="var(--hero-bg)";
+  }
+
+  // زر التخطي
+  const sk=$("skipSplash");
+  if(sk){
+    sk.innerHTML=`<span class="icon">${m.skip_icon||"⏭"}</span> ${m.skip_text||"تخطي"}`;
+  }
+}
+
+/* ====== تسجيل دخول ديسكورد ====== */
 const DISCORD_CLIENT_ID="1567172148303372408";
 const DISCORD_REDIRECT="https://rex34x.github.io/Toor/";
 const discordLoginURL=`https://discord.com/api/oauth2/authorize?client_id=${DISCORD_CLIENT_ID}&redirect_uri=${encodeURIComponent(DISCORD_REDIRECT)}&response_type=code&scope=identify`;
@@ -1080,7 +1239,7 @@ async function loadAll(){
   await loadStats(); await loadVisitors(); await loadAdmins(); await loadRulesAdmin();
   await loadVoicesAdmin(); await loadRanksAdmin(); await loadLinksAdmin(); await loadTaqatAdmin();
   await loadViolations(); await loadMeetingsAdmin(); await loadUpdatesAdmin(); await loadSupport();
-  await loadCustomSections(); await loadSettings();
+  await loadEventsAdmin(); await loadCustomSections(); await loadSettings(); await applyHeroCustom();
 }
 
 $("logoutBtn").addEventListener("click", ()=>{
@@ -1090,11 +1249,12 @@ $("logoutBtn").addEventListener("click", ()=>{
 });
 $("notifBell").addEventListener("click", ()=>{ navigate("admin"); markNotificationsRead(); });
 
-/* التهيئة */
+/* ====== التهيئة ====== */
 buildMenu();
 loadSettings();
 loadRules(); loadVoices(); loadRanks(); loadLinks(); loadTaqat();
-loadUpdates(); loadMeetings(); trackVisit(); loadCustomSections();
+loadUpdates(); loadMeetings(); loadEvents();
+trackVisit(); loadCustomSections(); applyHeroCustom();
 
 setInterval(async ()=>{
   if(state.admin){
