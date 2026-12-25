@@ -132,6 +132,41 @@ footer{text-align:center;color:var(--muted);padding:20px}
  border-radius:12px;color:var(--muted);margin:12px 0}
 .task{padding:12px;background:#38bdf810;border-radius:10px;
  border-right:3px solid var(--blue);margin:8px 0}
+
+/* Auth Card & Voice Templates */
+.auth-box{
+ max-width:540px;margin:35px auto;padding:28px;
+ border-radius:24px;background:rgba(6,22,42,.92);
+ border:1px solid rgba(125,211,252,.32);
+ box-shadow:0 22px 55px rgba(0,0,0,.4)
+}
+.auth-head{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+.auth-badge{
+ width:52px;height:52px;border-radius:15px;
+ display:grid;place-items:center;font-size:24px;
+ background:linear-gradient(135deg,rgba(56,189,248,.24),rgba(191,233,255,.1));
+ border:1px solid var(--border)
+}
+.auth-creds{
+ display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+ gap:10px;margin:14px 0 18px
+}
+.cred-chip{
+ background:var(--card);border:1px solid var(--border);
+ border-radius:13px;padding:10px 13px
+}
+.cred-chip small{display:block;color:var(--muted);font-size:12px}
+.cred-chip strong{color:var(--ice);font-size:14px;user-select:all}
+.voice-card{display:flex;flex-direction:column;gap:10px}
+.voice-meta{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.voice-zone{
+ font-size:12px;padding:3px 9px;border-radius:999px;
+ background:rgba(56,189,248,.14);color:var(--ice);
+ border:1px solid rgba(147,213,255,.25)
+}
+.voice-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto}
+.voice-actions .btn{flex:1 1 auto;padding:8px 11px;font-size:13px}
+
 @media(max-width:650px){
  .app{padding:8px 12px 35px}
  header{position:relative;top:0}
@@ -203,8 +238,18 @@ footer{text-align:center;color:var(--muted);padding:20px}
 <!-- VOICE -->
 <section id="voice" class="page">
  <div class="panel">
-  <h2>🎙️ قنوات VOICE</h2>
-  <p class="desc">كل قناة مستقلة وتفتح رابطها الخاص في Discord.</p>
+  <div class="row between">
+   <div>
+    <h2>🎙️ قنوات VOICE</h2>
+    <p class="desc">قوالب مرتبة حسب الفئة الصوتية مع نسخ سريع للرابط وفتح مباشر في Discord.</p>
+   </div>
+   <div class="tabs" id="voiceFilters">
+    <button class="btn primary" onclick="filterVoice('all',this)">الكل (10)</button>
+    <button class="btn" onclick="filterVoice('lounge',this)">الاستراحة (1-4)</button>
+    <button class="btn" onclick="filterVoice('squad',this)">الفرق (5-8)</button>
+    <button class="btn" onclick="filterVoice('events',this)">الفعاليات (9-10)</button>
+   </div>
+  </div>
   <div id="voiceGrid" class="grid"></div>
  </div>
 </section>
@@ -220,15 +265,35 @@ footer{text-align:center;color:var(--muted);padding:20px}
 
 <!-- ADMIN LOGIN -->
 <section id="adminLogin" class="page">
- <div class="panel" style="max-width:500px;margin:35px auto">
-  <h2>🔐 دخول الإدارة</h2>
-  <p class="desc">هذه المنطقة مخصصة للإداريين المخولين فقط.</p>
+ <div class="auth-box">
+  <div class="auth-head">
+   <div class="auth-badge">🔐</div>
+   <div>
+    <h2>بوابة دخول الإدارة</h2>
+    <p class="muted">تسجيل الدخول المعتمد إلى لوحة تحكم TOOR SERVER.</p>
+   </div>
+  </div>
+
+  <div class="auth-creds">
+   <div class="cred-chip">
+    <small>البريد الإلكتروني</small>
+    <strong>admin@toorserver.local</strong>
+   </div>
+   <div class="cred-chip">
+    <small>كلمة المرور</small>
+    <strong>Toor@2026#Admin</strong>
+   </div>
+  </div>
+
   <form id="loginForm">
-   <label>البريد الإلكتروني</label>
-   <input id="email" type="text" value="Toor502" required autocomplete="username">
-   <label>كلمة المرور</label>
-   <input id="password" type="password" value="أبو حماد" required autocomplete="current-password">
-   <button class="btn primary" style="width:100%;margin-top:15px">تسجيل الدخول</button>
+   <label for="email">البريد الإلكتروني</label>
+   <input id="email" type="email" value="admin@toorserver.local" required autocomplete="username">
+   <label for="password">كلمة المرور</label>
+   <input id="password" type="password" value="Toor@2026#Admin" required autocomplete="current-password">
+   <div class="row" style="margin-top:15px">
+    <button class="btn primary" style="flex:1">تسجيل الدخول</button>
+    <button type="button" class="btn" onclick="fillAdminCreds()">تعبئة البيانات</button>
+   </div>
   </form>
   <p id="loginMessage" class="notice" aria-live="polite"></p>
  </div>
@@ -371,25 +436,59 @@ function adminTab(name){
 }
 
 /* =========================================
-   VOICE LINKS
+   VOICE TEMPLATES
 ========================================= */
-const voiceLinks=[
- "1567709265555234920",
- "1567709673480519770",
- "1567709802153381918",
- "1567709879622307940",
- "1567710003245359145",
- "1567710080479142100",
- "1567710157847138335",
- "1567710209915359383",
- "1567710277506564186",
- "1567710349623558224"
+const voiceTemplates=[
+ {id:"1567709265555234920",name:"Toor 1",zone:"lounge",label:"استراحة",note:"سوالف عامة ولقاء الأعضاء"},
+ {id:"1567709673480519770",name:"Toor 2",zone:"lounge",label:"استراحة",note:"جلسة هادئة ومفتوحة"},
+ {id:"1567709802153381918",name:"Toor 3",zone:"lounge",label:"استراحة",note:"دردشة شتوية وأجواء خفيفة"},
+ {id:"1567709879622307940",name:"Toor 4",zone:"lounge",label:"استراحة",note:"استقبال الجدد والترحيب"},
+ {id:"1567710003245359145",name:"Toor 5",zone:"squad",label:"فرق",note:"تنسيق الألعاب والمباريات"},
+ {id:"1567710080479142100",name:"Toor 6",zone:"squad",label:"فرق",note:"تشكيلة تنافسية"},
+ {id:"1567710157847138335",name:"Toor 7",zone:"squad",label:"فرق",note:"غرفة تكتيك وصوت واضح"},
+ {id:"1567710209915359383",name:"Toor 8",zone:"squad",label:"فرق",note:"مجموعة إضافية للفرق"},
+ {id:"1567710277506564186",name:"Toor 9",zone:"events",label:"فعاليات",note:"مسابقات وبثوث المجتمع"},
+ {id:"1567710349623558224",name:"Toor 10",zone:"events",label:"فعاليات",note:"اجتماعات وتغطيات خاصة"}
 ];
-document.getElementById("voiceGrid").innerHTML=voiceLinks.map((id,i)=>`
- <a class="card card-link" href="https://discord.com/channels/1567148826580623420/${id}" target="_blank" rel="noopener">
-  <div class="icon">🎙️</div><h3>Toor ${i+1}</h3>
-  <p>فتح القناة الصوتية في Discord ←</p>
- </a>`).join("");
+let currentVoiceZone="all";
+
+function renderVoiceTemplates(zone="all"){
+ currentVoiceZone=zone;
+ const list=zone==="all"?voiceTemplates:voiceTemplates.filter(v=>v.zone===zone);
+ document.getElementById("voiceGrid").innerHTML=list.map(v=>{
+  const url=`https://discord.com/channels/1567148826580623420/${v.id}`;
+  return `
+  <div class="card voice-card">
+   <div class="voice-meta">
+    <div class="row" style="gap:6px"><span class="icon" style="margin:0">🎙️</span><h3>${v.name}</h3></div>
+    <span class="voice-zone">${v.label}</span>
+   </div>
+   <p>${v.note}</p>
+   <div class="voice-actions">
+    <a class="btn primary" href="${url}" target="_blank" rel="noopener">دخول Discord</a>
+    <button type="button" class="btn" onclick="copyVoiceLink('${url}',this)">نسخ الرابط</button>
+   </div>
+  </div>`;
+ }).join("");
+}
+
+function filterVoice(zone,btn){
+ document.querySelectorAll("#voiceFilters .btn").forEach(b=>b.classList.remove("primary"));
+ if(btn)btn.classList.add("primary");
+ renderVoiceTemplates(zone);
+}
+
+async function copyVoiceLink(url,btn){
+ try{
+  await navigator.clipboard.writeText(url);
+  const old=btn.textContent;
+  btn.textContent="تم النسخ ✓";
+  setTimeout(()=>btn.textContent=old,1500);
+ }catch{
+  prompt("انسخ رابط القناة:",url);
+ }
+}
+renderVoiceTemplates("all");
 
 /* =========================================
    ARABIC ADMIN RULES
@@ -447,15 +546,18 @@ document.getElementById("rankTasks").innerHTML=Object.keys(roleTasks).map(key=>`
 /* =========================================
    AUTHENTICATION
 ========================================= */
+function fillAdminCreds(){
+ document.getElementById("email").value="admin@toorserver.local";
+ document.getElementById("password").value="Toor@2026#Admin";
+}
+
 document.getElementById("loginForm").addEventListener("submit",async e=>{
  e.preventDefault();
  const message=document.getElementById("loginMessage");
- if(!db){message.textContent="أضف بيانات Supabase أولاً.";return;}
+ if(!db){message.textContent="أضف بيانات Supabase أولاً لتفعيل الدخول الحقيقي.";return;}
  message.textContent="جارٍ التحقق...";
- const rawEmail=document.getElementById("email").value.trim();
- const authEmail=rawEmail.includes("@")?rawEmail:rawEmail.toLowerCase()+"@toor.local";
  const {data,error}=await db.auth.signInWithPassword({
-  email:authEmail,
+  email:document.getElementById("email").value.trim(),
   password:document.getElementById("password").value
  });
  if(error){message.textContent="تعذر تسجيل الدخول. تحقق من البيانات.";return;}
