@@ -3,307 +3,96 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#050811">
-<title>TOOR SERVER — 4K EDITION</title>
+<title>TOOR SERVER</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
 <style>
-:root{
-  --bg-0:#04070f;
-  --bg-1:#070d18;
-  --bg-2:#0a1426;
-  --line:rgba(190,225,255,.16);
-  --line-strong:rgba(190,225,255,.35);
-  --ice:#a9eaff;
-  --ice-2:#6fc8ff;
-  --gold:#e7c987;
-  --white:#f6fbff;
-  --muted:#9fb2c8;
-  --green:#6ee0a8;
-  --red:#ff9aa5;
-  --glass:rgba(255,255,255,.06);
-  --glass-2:rgba(255,255,255,.10);
-  --radius:22px;
-  --shadow-lg:0 30px 90px rgba(0,0,0,.65);
-  --shadow-glow:0 0 40px rgba(120,210,255,.18);
-}
-
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--line:rgba(190,225,255,.16);--line-strong:rgba(190,225,255,.35);--ice:#a9eaff;--gold:#e7c987;--white:#f6fbff;--muted:#9fb2c8;--green:#6ee0a8;--red:#ff9aa5;--glass:rgba(255,255,255,.06);--radius:22px}
+*{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{
-  margin:0;min-height:100vh;color:var(--white);
-  font-family:"Tahoma","Segoe UI",Arial,sans-serif;
-  background:
-    radial-gradient(1200px 800px at 10% 5%,#123a5e 0%,transparent 45%),
-    radial-gradient(1000px 700px at 90% 95%,#17305a 0%,transparent 50%),
-    linear-gradient(155deg,#03060e 0%,#07101f 45%,#050912 100%);
-  background-attachment:fixed;
-  overflow-x:hidden;
-  -webkit-font-smoothing:antialiased;
-}
-
+body{margin:0;min-height:100vh;color:var(--white);font-family:Tahoma,Arial,sans-serif;background:radial-gradient(1200px 800px at 10% 5%,#123a5e 0,transparent 45%),radial-gradient(1000px 700px at 90% 95%,#17305a 0,transparent 50%),linear-gradient(155deg,#03060e,#07101f 45%,#050912);background-attachment:fixed}
 button,input,select,textarea{font:inherit;color:inherit}
 button,a{cursor:pointer}
 a{text-decoration:none;color:inherit}
-img{max-width:100%;display:block}
-
-#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
-
-/* ===== شاشة البداية ===== */
-#splash{
-  position:fixed;inset:0;z-index:200;
-  display:grid;place-items:center;text-align:center;
-  background:radial-gradient(circle at center,#0b1a30 0%,#04070f 70%);
-  transition:opacity .8s ease,visibility .8s;
-}
+#snow{position:fixed;inset:0;z-index:0;pointer-events:none}
+#splash{position:fixed;inset:0;z-index:200;display:grid;place-items:center;text-align:center;background:radial-gradient(circle at center,#0b1a30,#04070f 70%);transition:opacity .8s}
 #splash.hide{opacity:0;visibility:hidden}
-#splash h1{
-  font-size:clamp(50px,10vw,110px);letter-spacing:14px;
-  color:var(--ice);margin:6px 0;
-  text-shadow:0 0 30px #74cfff,0 0 70px #3d9be0;
-}
-#splash p{color:var(--muted);letter-spacing:2px;font-size:14px}
-.snowman{font-size:80px;display:block;animation:bob 2.2s ease-in-out infinite}
+#splash h1{font-size:clamp(50px,10vw,110px);letter-spacing:14px;color:var(--ice);text-shadow:0 0 30px #74cfff}
+.snowman{font-size:80px;display:block;animation:bob 2.2s infinite}
 @keyframes bob{50%{transform:translateY(-14px)}}
-
-/* ===== الهيدر ===== */
-header{
-  position:relative;z-index:5;
-  margin-top:26px;padding:18px 5%;
-  display:flex;align-items:center;justify-content:space-between;
-  border-bottom:1px solid var(--line);
-  background:rgba(6,12,22,.6);
-  backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
-}
-.brand{display:flex;flex-direction:column;gap:2px}
-.logo{
-  font-weight:900;font-size:26px;letter-spacing:7px;color:var(--ice);
-  text-shadow:0 0 24px rgba(169,234,255,.55);
-}
-.brand small{font-size:11px;letter-spacing:3px;color:var(--muted)}
-.header-pill{
-  padding:8px 14px;border-radius:999px;font-size:12px;letter-spacing:2px;
-  background:var(--glass);border:1px solid var(--line);color:var(--muted);
-}
-
-/* ===== شريط الأقسام الزجاجي ===== */
-#toorDock{
-  position:fixed;z-index:80;top:20px;left:50%;
-  transform:translateX(-50%);
-  display:flex;align-items:center;gap:8px;
-  padding:10px 14px;border-radius:999px;
-  background:rgba(255,255,255,.07);
-  border:1px solid var(--line-strong);
-  backdrop-filter:blur(26px) saturate(170%);
-  -webkit-backdrop-filter:blur(26px) saturate(170%);
-  box-shadow:var(--shadow-glow),inset 0 0 22px rgba(255,255,255,.06),0 18px 50px rgba(0,0,0,.55);
-  user-select:none;
-  transition:box-shadow .3s;
-}
-#toorDock button{
-  width:44px;height:44px;border-radius:50%;
-  border:1px solid rgba(255,255,255,.18);
-  background:rgba(255,255,255,.05);
-  color:#eaf8ff;font-size:18px;
-  display:grid;place-items:center;
-  transition:transform .25s,background .25s,border-color .25s,box-shadow .25s;
-}
-#toorDock button:hover,#toorDock button.active{
-  background:rgba(169,234,255,.18);
-  border-color:var(--ice);
-  box-shadow:0 0 22px rgba(169,234,255,.45);
-  transform:translateY(-3px);
-}
-#dockHandle{
-  width:26px;display:flex;flex-direction:column;align-items:center;gap:4px;
-  padding:8px 2px;cursor:grab;touch-action:none;
-}
-#dockHandle:active{cursor:grabbing}
-#dockHandle span{width:18px;height:2px;border-radius:6px;background:#d9f2ff}
-
-/* ===== الحاوية ===== */
-.container{
-  position:relative;z-index:2;max-width:1200px;
-  margin:38px auto;padding:0 18px 130px;
-}
+.topbar{position:relative;z-index:5;margin-top:20px;padding:14px 5%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);background:rgba(6,12,22,.6);backdrop-filter:blur(18px)}
+.logo{font-weight:900;font-size:24px;letter-spacing:6px;color:var(--ice)}
+.auth-area{display:flex;align-items:center;gap:8px}
+.auth-btn{padding:9px 14px;border-radius:12px;border:1px solid var(--line-strong);background:rgba(255,255,255,.05);color:#fff;font-size:13px}
+.auth-btn:hover{border-color:var(--ice)}
+.user-chip{display:flex;align-items:center;gap:6px;padding:6px 10px;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid var(--line);font-size:13px}
+.user-chip img{width:26px;height:26px;border-radius:50%}
+#toorDock{position:fixed;z-index:80;top:20px;left:50%;transform:translateX(-50%);display:flex;gap:6px;padding:8px 12px;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid var(--line-strong);backdrop-filter:blur(26px);box-shadow:0 0 40px rgba(120,210,255,.18),0 18px 50px rgba(0,0,0,.55)}
+#toorDock button{width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.05);color:#eaf8ff;font-size:17px;display:grid;place-items:center;transition:.25s}
+#toorDock button:hover,#toorDock button.active{background:rgba(169,234,255,.18);border-color:var(--ice);box-shadow:0 0 22px rgba(169,234,255,.45);transform:translateY(-3px)}
+#dockHandle{width:22px;display:flex;flex-direction:column;align-items:center;gap:4px;padding:6px 2px;cursor:grab;touch-action:none}
+#dockHandle span{width:16px;height:2px;background:#d9f2ff;border-radius:6px}
+.container{position:relative;z-index:2;max-width:1200px;margin:34px auto;padding:0 18px 130px}
 .page{display:none}
-.page.active{display:block;animation:pageEnter .55s cubic-bezier(.22,.9,.35,1)}
-@keyframes pageEnter{
-  from{opacity:0;transform:translateY(22px) scale(.985)}
-  to{opacity:1;transform:translateY(0) scale(1)}
-}
-
-h2{
-  color:var(--ice);margin-top:0;font-size:clamp(22px,3vw,30px);
-  letter-spacing:1px;font-weight:800;
-  display:flex;align-items:center;gap:10px;
-}
-h3{color:var(--gold);margin-top:0;font-size:19px;letter-spacing:.5px}
-p{line-height:1.95}
-.small{font-size:13.5px;color:var(--muted);line-height:1.9}
-
-/* ===== Hero ===== */
-.hero{
-  min-height:520px;display:grid;place-items:center;text-align:center;
-  padding:40px 22px;border-radius:34px;
-  border:1px solid var(--line-strong);
-  background:
-    radial-gradient(circle at 50% 0%,rgba(105,200,255,.18) 0%,transparent 55%),
-    linear-gradient(140deg,rgba(24,52,80,.92),rgba(8,14,26,.96));
-  box-shadow:var(--shadow-lg),inset 0 0 60px rgba(120,200,255,.06);
-  overflow:hidden;position:relative;
-}
-.hero::before{
-  content:"✦   ❄   ✧   ❄   ✦   ❄   ✧   ❄   ✦";
-  position:absolute;top:24px;left:0;width:100%;
-  color:rgba(217,244,255,.45);letter-spacing:22px;font-size:20px;
-  white-space:nowrap;
-}
-.hero::after{
-  content:"";position:absolute;inset:-40% -20% auto -20%;height:70%;
-  background:radial-gradient(ellipse at center,rgba(140,220,255,.18),transparent 60%);
-  filter:blur(30px);pointer-events:none;
-}
-.hero h1{
-  font-size:clamp(58px,11vw,120px);letter-spacing:12px;margin:10px 0;
-  color:#f0fbff;font-weight:900;
-  text-shadow:0 0 22px rgba(169,234,255,.75),0 0 70px rgba(91,183,255,.55);
-  animation:glow 4.5s ease-in-out infinite;
-}
-@keyframes glow{
-  50%{text-shadow:0 0 40px rgba(169,234,255,1),0 0 90px rgba(91,183,255,.75)}
-}
-.hero h2{justify-content:center;color:#e9f8ff;font-size:clamp(18px,2.5vw,24px)}
-.hero p{color:#c2d5e7;font-size:16px;max-width:600px;margin:8px auto 0}
-
-/* ===== البطاقات ===== */
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
-.card{
-  position:relative;overflow:hidden;padding:22px;border-radius:var(--radius);
-  background:linear-gradient(150deg,rgba(255,255,255,.09),rgba(255,255,255,.03));
-  border:1px solid var(--line);
-  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
-  box-shadow:0 16px 44px rgba(0,0,0,.32);
-  transition:transform .35s cubic-bezier(.22,.9,.35,1),border-color .3s,box-shadow .3s;
-}
-.card::before{
-  content:"";position:absolute;top:0;right:0;width:120px;height:120px;
-  background:radial-gradient(circle at top right,rgba(169,234,255,.14),transparent 70%);
-  pointer-events:none;
-}
-.card::after{
-  content:"";position:absolute;top:0;left:-130%;width:70%;height:100%;
-  background:linear-gradient(100deg,transparent,rgba(255,255,255,.10),transparent);
-  transform:skewX(-22deg);transition:left .8s ease;pointer-events:none;
-}
-.card:hover::after{left:150%}
-.card:hover{
-  transform:translateY(-6px);
-  border-color:rgba(169,234,255,.55);
-  box-shadow:0 20px 55px rgba(53,190,255,.18),0 0 0 1px rgba(169,234,255,.22);
-}
-
-/* ===== أزرار ===== */
-.actions{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:22px}
-.btn{
-  display:inline-flex;align-items:center;justify-content:center;gap:8px;
-  border:1px solid var(--line-strong);
-  background:rgba(255,255,255,.05);
-  color:var(--white);
-  padding:12px 20px;border-radius:14px;
-  font-size:14.5px;letter-spacing:.4px;
-  transition:transform .2s,border-color .2s,background .2s,box-shadow .2s;
-}
-.btn:hover{
-  border-color:var(--ice);
-  background:rgba(169,234,255,.10);
-  box-shadow:0 0 22px rgba(169,234,255,.30);
-  transform:translateY(-2px);
-}
-.btn.primary{
-  background:linear-gradient(120deg,#d9f4ff,#8bc8e9);
-  color:#061320;border:0;font-weight:800;
-  box-shadow:0 10px 30px rgba(139,200,233,.35);
-}
-.btn.primary:hover{box-shadow:0 14px 40px rgba(139,200,233,.55)}
+.page.active{display:block;animation:fade .5s ease}
+@keyframes fade{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+h2{color:var(--ice);font-size:clamp(22px,3vw,30px);font-weight:800;margin-top:0}
+h3{color:var(--gold);font-size:19px;margin-top:0}
+p{line-height:1.9}
+.small{font-size:13px;color:var(--muted)}
+.hero{min-height:480px;display:grid;place-items:center;text-align:center;padding:38px 22px;border-radius:34px;border:1px solid var(--line-strong);background:radial-gradient(circle at 50% 0,rgba(105,200,255,.18),transparent 55%),linear-gradient(140deg,rgba(24,52,80,.92),rgba(8,14,26,.96));box-shadow:0 30px 90px rgba(0,0,0,.65);overflow:hidden;position:relative}
+.hero h1{font-size:clamp(56px,11vw,116px);letter-spacing:12px;margin:10px 0;color:#f0fbff;font-weight:900;text-shadow:0 0 22px rgba(169,234,255,.75),0 0 70px rgba(91,183,255,.55)}
+.hero h2{justify-content:center;color:#e9f8ff}
+.hero p{color:#c2d5e7}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.card{position:relative;overflow:hidden;padding:20px;border-radius:var(--radius);background:linear-gradient(150deg,rgba(255,255,255,.09),rgba(255,255,255,.03));border:1px solid var(--line);backdrop-filter:blur(16px);box-shadow:0 16px 44px rgba(0,0,0,.32);transition:.35s}
+.card:hover{transform:translateY(-4px);border-color:rgba(169,234,255,.55)}
+.actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:20px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid var(--line-strong);background:rgba(255,255,255,.05);color:var(--white);padding:11px 18px;border-radius:13px;font-size:14px;transition:.2s}
+.btn:hover{border-color:var(--ice);background:rgba(169,234,255,.10);transform:translateY(-2px)}
+.btn.primary{background:linear-gradient(120deg,#d9f4ff,#8bc8e9);color:#061320;border:0;font-weight:800}
 .btn.danger{color:#ffabb4;border-color:rgba(160,70,90,.7);background:rgba(160,70,90,.08)}
-.btn:disabled{opacity:.5;cursor:not-allowed;transform:none;box-shadow:none}
-
-/* ===== النماذج ===== */
-.field{display:grid;gap:7px;margin:14px 0}
-.field label{font-size:13px;color:var(--muted);letter-spacing:.5px}
-input,select,textarea{
-  width:100%;padding:13px 14px;border-radius:12px;
-  border:1px solid var(--line);color:var(--white);
-  background:rgba(6,14,26,.85);
-  transition:border-color .2s,box-shadow .2s;
-}
-input:focus,select:focus,textarea:focus{
-  border-color:var(--ice);
-  box-shadow:0 0 0 3px rgba(169,234,255,.14);
-  outline:none;
-}
-textarea{min-height:100px;resize:vertical}
+.btn.small{padding:8px 12px;font-size:12px}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.field{display:grid;gap:6px;margin:12px 0}
+.field label{font-size:12.5px;color:var(--muted)}
+input,select,textarea{width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--line);color:var(--white);background:rgba(6,14,26,.85);outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--ice);box-shadow:0 0 0 3px rgba(169,234,255,.14)}
+textarea{min-height:90px;resize:vertical}
 select option{background:#0e1a2c}
-
-.status{
-  padding:13px 15px;border-radius:12px;
-  background:rgba(255,255,255,.05);
-  border:1px solid var(--line);
-  color:var(--muted);margin:14px 0;line-height:1.8;font-size:14px;
-}
+.status{padding:12px 14px;border-radius:12px;background:rgba(255,255,255,.05);border:1px solid var(--line);color:var(--muted);margin:12px 0;font-size:13.5px}
 .status.error{color:var(--red);border-color:rgba(255,120,140,.35);background:rgba(255,120,140,.06)}
 .status.ok{color:var(--green);border-color:rgba(110,224,168,.35);background:rgba(110,224,168,.06)}
-
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.tab-btn{padding:10px 16px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:#fff;font-size:13.5px}
+.tab-btn.active{background:rgba(169,234,255,.18);border-color:var(--ice);font-weight:bold}
+.admin-pane{display:none}
+.admin-pane.active{display:block}
 .item{padding:14px 0;border-bottom:1px solid var(--line);line-height:1.9}
 .item:last-child{border-bottom:0}
-hr{border:0;border-top:1px solid var(--line);margin:24px 0}
-
-/* ===== Footer ===== */
-footer{
-  position:relative;z-index:2;text-align:center;
-  padding:28px;color:var(--muted);font-size:12.5px;letter-spacing:2px;
-  border-top:1px solid var(--line);
-  background:rgba(6,12,22,.5);
-}
-
-/* ===== موبايل ===== */
+.item-actions{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+.badge{display:inline-block;padding:3px 8px;border-radius:8px;font-size:11px;background:rgba(169,234,255,.15);border:1px solid rgba(169,234,255,.4);color:var(--ice)}
+.badge.admin{background:rgba(110,224,168,.15);border-color:rgba(110,224,168,.4);color:var(--green)}
+.badge.member{background:rgba(255,255,255,.06);border-color:var(--line);color:var(--muted)}
+.badge.closed{background:rgba(255,150,160,.15);border-color:rgba(255,150,160,.4);color:var(--red)}
 @media(max-width:760px){
-  #toorDock{
-    top:auto;bottom:16px;left:50%;transform:translateX(-50%);
-    max-width:calc(100vw - 12px);gap:4px;padding:8px 10px;
-  }
-  #toorDock button{width:36px;height:36px;font-size:15px}
-  #dockHandle{width:18px}
-  header{margin-top:14px;padding:14px 4%}
-  .logo{font-size:20px;letter-spacing:5px}
-  .header-pill{display:none}
-  .container{padding-bottom:110px;margin-top:26px}
-  .hero{min-height:420px;border-radius:26px}
-  .card{padding:18px;border-radius:18px}
-}
-@media(prefers-reduced-motion:reduce){
-  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+#toorDock{top:auto;bottom:14px;max-width:calc(100vw - 12px);padding:6px 8px;gap:3px}
+#toorDock button{width:34px;height:34px;font-size:14px}
+#dockHandle{width:14px}
+.topbar{margin-top:10px;padding:12px 4%}
+.logo{font-size:18px;letter-spacing:4px}
+.auth-btn{padding:7px 10px;font-size:11.5px}
+.container{padding-bottom:110px;margin-top:20px}
+.hero{min-height:400px;border-radius:26px}
+.card{padding:16px}
 }
 </style>
 </head>
 <body>
-
 <canvas id="snow"></canvas>
+<div id="splash"><div><span class="snowman">☃</span><h1>TOOR</h1><p>WELCOME TO TOOR SERVER</p></div></div>
 
-<div id="splash">
-  <div>
-    <span class="snowman">☃</span>
-    <h1>TOOR</h1>
-    <p>WELCOME TO TOOR SERVER</p>
-  </div>
-</div>
-
-<!-- شريط الأقسام -->
 <div id="toorDock">
-  <div id="dockHandle" title="اسحب لتحريك الشريط">
-    <span></span><span></span><span></span>
-  </div>
+  <div id="dockHandle"><span></span><span></span><span></span></div>
   <button data-page="home" title="الرئيسية">⌂</button>
   <button data-page="links" title="الروابط">↗</button>
   <button data-page="voice" title="الصوت">♫</button>
@@ -314,17 +103,16 @@ footer{
   <button data-page="admin" title="الإدارة">⚙</button>
 </div>
 
-<header>
-  <div class="brand">
-    <div class="logo">TOOR SERVER</div>
-    <small>COMMUNITY · RESPECT · UNITY</small>
+<header class="topbar">
+  <div class="logo">TOOR SERVER</div>
+  <div class="auth-area" id="authArea">
+    <a class="auth-btn" id="discordLoginBtn" href="#">دخول ديسكورد</a>
+    <button class="auth-btn" id="adminLoginShortcut">دخول الإدارة</button>
   </div>
-  <div class="header-pill">4K EDITION</div>
 </header>
 
 <main class="container">
 
-<!-- ===== الرئيسية ===== -->
 <section id="home" class="page active">
   <div class="hero">
     <div>
@@ -333,12 +121,11 @@ footer{
       <h2>أهلاً بك في TOOR SERVER</h2>
       <p>مجتمع يجمعنا الاحترام والتعاون والانضباط.</p>
       <div class="actions">
-        <a class="btn primary" target="_blank" rel="noopener" href="https://discord.gg/6wTUZDdzu6">دخول السيرفر</a>
-        <a class="btn" target="_blank" rel="noopener" href="https://www.tiktok.com/@toor_b?_r=1&_t=ZS-9CVeVLWzg8s">حساب TikTok</a>
+        <a class="btn primary" id="serverInviteBtn" target="_blank" rel="noopener">دخول السيرفر</a>
+        <a class="btn" target="_blank" rel="noopener" href="https://www.tiktok.com/@toor_b">حساب TikTok</a>
       </div>
     </div>
   </div>
-
   <div class="grid" style="margin-top:22px">
     <div class="card"><h3>✦ الاحترام</h3><p>نحافظ على الاحترام المتبادل بين جميع الأعضاء.</p></div>
     <div class="card"><h3>❄ التعاون</h3><p>نعمل كفريق واحد ونساعد بعضنا.</p></div>
@@ -346,75 +133,60 @@ footer{
   </div>
 </section>
 
-<!-- ===== الروابط ===== -->
 <section id="links" class="page">
   <h2>↗ روابط السيرفر</h2>
   <div class="grid">
-    <div class="card"><h3>Discord</h3><p>رابط الانضمام إلى مجتمع TOOR.</p><a class="btn primary" target="_blank" rel="noopener" href="https://discord.gg/6wTUZDdzu6">فتح Discord</a></div>
-    <div class="card"><h3>TikTok</h3><p>تابع حساب TOOR على تيك توك.</p><a class="btn" target="_blank" rel="noopener" href="https://www.tiktok.com/@toor_b?_r=1&_t=ZS-9CVeVLWzg8s">فتح الحساب</a></div>
+    <div class="card"><h3>Discord</h3><p>رابط الانضمام إلى مجتمع TOOR.</p><a class="btn primary" id="discordLink" target="_blank" rel="noopener">فتح Discord</a></div>
+    <div class="card"><h3>TikTok</h3><p>تابع حساب TOOR على تيك توك.</p><a class="btn" target="_blank" rel="noopener" href="https://www.tiktok.com/@toor_b">فتح الحساب</a></div>
     <div class="card"><h3>قناة الطاقات</h3><p>قناة التنبيهات والمخالفات.</p><a class="btn" target="_blank" rel="noopener" href="https://discord.com/channels/1567148826580623420/1567160812408148018">فتح القناة</a></div>
   </div>
 </section>
 
-<!-- ===== الصوت ===== -->
 <section id="voice" class="page">
   <h2>♫ قنوات الصوت</h2>
   <p class="small">كل قناة لها رابط مستقل.</p>
   <div class="grid" id="voiceGrid"></div>
 </section>
 
-<!-- ===== الطاقات ===== -->
 <section id="taqat" class="page">
   <h2>✧ الطاقات والتنبيهات</h2>
-  <div class="card">
-    <h3>قناة الطاقات</h3>
-    <p>تُستخدم لمتابعة التنبيهات والمخالفات والإعلانات الإدارية.</p>
-    <a class="btn primary" target="_blank" rel="noopener" href="https://discord.com/channels/1567148826580623420/1567160812408148018">الانتقال إلى القناة</a>
-  </div>
-  <div class="card" style="margin-top:16px">
-    <h3>تنويه</h3>
-    <p>سجلات المخالفات التفصيلية خاصة بالإدارة ولا تظهر للأعضاء.</p>
-  </div>
+  <div class="card"><h3>قناة الطاقات</h3><p>تُستخدم لمتابعة التنبيهات والمخالفات.</p><a class="btn primary" target="_blank" rel="noopener" href="https://discord.com/channels/1567148826580623420/1567160812408148018">الانتقال إلى القناة</a></div>
+  <div class="card" style="margin-top:16px"><h3>تنويه</h3><p>سجلات المخالفات التفصيلية خاصة بالإدارة.</p></div>
 </section>
 
-<!-- ===== القوانين ===== -->
 <section id="rules" class="page">
   <h2>⚖ القوانين الإدارية</h2>
   <div class="card">
     <div class="item"><b>1. احترام الأعضاء:</b> يمنع التقليل من أي عضو أو استخدام ألفاظ مسيئة.</div>
     <div class="item"><b>2. عدم استغلال الرتبة:</b> يمنع استخدام الصلاحيات لتحقيق مصالح شخصية.</div>
     <div class="item"><b>3. العدل:</b> تطبق القوانين على الجميع دون تمييز.</div>
-    <div class="item"><b>4. سرية المعلومات:</b> يمنع نشر المعلومات الإدارية أو البيانات الخاصة.</div>
+    <div class="item"><b>4. سرية المعلومات:</b> يمنع نشر المعلومات الإدارية.</div>
     <div class="item"><b>5. التدرج الإداري:</b> ترفع المشكلات للمسؤول المختص.</div>
     <div class="item"><b>6. القرارات:</b> يجب أن تكون القرارات واضحة وموثقة.</div>
     <div class="item"><b>7. النشاط:</b> يلتزم الإداري بمتابعة مهامه.</div>
     <div class="item"><b>8. منع التهديد:</b> يمنع التهديد أو إساءة استخدام النفوذ.</div>
-    <div class="item"><b>9. عدم انتحال الصفة:</b> يمنع ادعاء رتبة أو صلاحية غير ممنوحة.</div>
+    <div class="item"><b>9. عدم انتحال الصفة:</b> يمنع ادعاء رتبة غير ممنوحة.</div>
     <div class="item"><b>10. الاعتراض:</b> يمكن رفع الاعتراض للمسؤول الأعلى باحترام.</div>
-    <div class="item"><b>11. توثيق الإجراءات:</b> تسجل الإجراءات الإدارية المهمة مع أسبابها.</div>
+    <div class="item"><b>11. توثيق الإجراءات:</b> تسجل الإجراءات الإدارية المهمة.</div>
     <div class="item"><b>12. حماية المجتمع:</b> الأولوية لسلامة الأعضاء وبيئة السيرفر.</div>
   </div>
 </section>
 
-<!-- ===== الرتب ===== -->
 <section id="ranks" class="page">
   <h2>♛ الرتب والمهام</h2>
   <p class="small">الرتب الفعلية في السيرفر:</p>
-
   <h3 style="margin-top:22px">👑 الرتب القيادية</h3>
   <div class="grid">
-    <div class="card"><h3>So</h3><p>المالك — اعتماد القرارات الكبرى، تعيين الإداريين، ومراجعة الصلاحيات (1 عضو).</p></div>
+    <div class="card"><h3>So</h3><p>المالك — اعتماد القرارات الكبرى (1 عضو).</p></div>
   </div>
-
   <h3 style="margin-top:26px">🛡️ الرتب الإدارية</h3>
   <div class="grid">
-    <div class="card"><h3>Admin</h3><p>الإدارة العامة — الإشراف على السيرفر وتنفيذ القوانين.</p></div>
+    <div class="card"><h3>Admin</h3><p>الإدارة العامة.</p></div>
     <div class="card"><h3>c</h3><p>رتبة إدارية (1 عضو).</p></div>
     <div class="card"><h3>e</h3><p>رتبة إدارية (5 أعضاء).</p></div>
     <div class="card"><h3>z</h3><p>رتبة إدارية/خاصة (1 عضو).</p></div>
     <div class="card"><h3>x</h3><p>رتبة إدارية/خاصة (1 عضو).</p></div>
   </div>
-
   <h3 style="margin-top:26px">⭐ رتب أخرى</h3>
   <div class="grid">
     <div class="card"><h3>System</h3><p>رتبة النظام (1 عضو).</p></div>
@@ -432,474 +204,697 @@ footer{
   </div>
 </section>
 
-<!-- ===== الاجتماعات ===== -->
 <section id="meetings" class="page">
   <h2>◷ الاجتماعات</h2>
-  <div class="card">
-    <p>أيام الاجتماعات المعتمدة: <b>الأحد والثلاثاء والخميس</b>.</p>
-    <p class="small">تُحفظ الاجتماعات في قاعدة البيانات لتظهر للأعضاء الإداريين على الأجهزة المختلفة.</p>
-  </div>
+  <div class="card"><p>أيام الاجتماعات المعتمدة: <b>الأحد والثلاثاء والخميس</b>.</p></div>
   <div class="card" style="margin-top:16px">
-    <div id="meetingFormNotice" class="status">سجّل الدخول بحساب إداري لإدارة الاجتماعات.</div>
+    <div id="meetingFormNotice" class="status">سجّل الدخول كإداري لإدارة الاجتماعات.</div>
     <form id="meetingForm" hidden>
-      <div class="field"><label for="meetingTitle">عنوان الاجتماع</label><input id="meetingTitle" required maxlength="120"></div>
-      <div class="field"><label for="meetingDay">اليوم</label>
-        <select id="meetingDay"><option>الأحد</option><option>الثلاثاء</option><option>الخميس</option></select>
-      </div>
-      <div class="field"><label for="meetingDate">التاريخ</label><input id="meetingDate" type="date" required></div>
-      <div class="field"><label for="meetingTime">الوقت</label><input id="meetingTime" type="time" required></div>
-      <div class="field"><label for="meetingNotes">ملاحظات</label><textarea id="meetingNotes" maxlength="1000"></textarea></div>
+      <div class="field"><label>عنوان الاجتماع</label><input id="meetingTitle" required maxlength="120"></div>
+      <div class="field"><label>اليوم</label><select id="meetingDay"><option>الأحد</option><option>الثلاثاء</option><option>الخميس</option></select></div>
+      <div class="field"><label>التاريخ</label><input id="meetingDate" type="date" required></div>
+      <div class="field"><label>الوقت</label><input id="meetingTime" type="time" required></div>
+      <div class="field"><label>ملاحظات</label><textarea id="meetingNotes"></textarea></div>
       <button class="btn primary" type="submit">حفظ الاجتماع</button>
     </form>
     <div id="meetingsList"></div>
   </div>
 </section>
 
-<!-- ===== الإدارة ===== -->
 <section id="admin" class="page">
   <h2>⚙ لوحة الإدارة</h2>
-  <div id="configNotice" class="status error" hidden>
-    لم يتم إعداد Supabase بشكل صحيح.
-  </div>
+  <div id="configNotice" class="status error" hidden>لم يتم إعداد Supabase.</div>
 
   <div id="loginPanel" class="card">
     <h3>تسجيل دخول الإدارة</h3>
     <form id="loginForm">
-      <div class="field"><label for="email">البريد الإلكتروني</label><input id="email" type="email" autocomplete="username" required></div>
-      <div class="field"><label for="password">كلمة المرور</label><input id="password" type="password" autocomplete="current-password" required></div>
+      <div class="field"><label>البريد الإلكتروني</label><input id="email" type="email" required autocomplete="username"></div>
+      <div class="field"><label>كلمة المرور</label><input id="password" type="password" required autocomplete="current-password"></div>
       <button class="btn primary" type="submit">تسجيل الدخول</button>
     </form>
-    <div id="loginMessage" class="status">الدخول للحسابات المضافة إلى قائمة الإدارة فقط.</div>
+    <div id="loginMessage" class="status">الدخول للحسابات المضافة للإدارة فقط.</div>
   </div>
 
   <div id="adminPanel" hidden>
     <div class="card">
-      <h3>مرحباً بك في لوحة الإدارة</h3>
+      <h3>👋 مرحباً بك</h3>
       <p id="adminIdentity" class="small"></p>
-      <button id="logoutBtn" class="btn danger">تسجيل الخروج</button>
+      <button id="logoutBtn" class="btn danger small">تسجيل الخروج</button>
     </div>
 
-    <div class="card" style="margin-top:16px">
-      <h3>إضافة مخالفة أو إجراء إداري</h3>
-      <form id="violationForm">
-        <div class="field"><label for="subject">اسم العضو أو الإداري</label><input id="subject" required maxlength="100"></div>
-        <div class="field"><label for="category">نوع السجل</label>
-          <select id="category"><option value="member">مخالفة عضو</option><option value="admin">ملاحظة / مخالفة إدارية</option></select>
-        </div>
-        <div class="field"><label for="violationType">نوع المخالفة</label>
-          <select id="violationType">
-            <option>إساءة لفظية</option>
-            <option>إزعاج متكرر</option>
-            <option>مخالفة القوانين</option>
-            <option>نشر روابط غير مصرح بها</option>
-            <option>إثارة النزاعات</option>
-            <option>إساءة استخدام القنوات</option>
-            <option>استغلال الصلاحيات</option>
-            <option>تجاوز التسلسل الإداري</option>
-            <option>إهمال المهام</option>
-            <option>إفشاء معلومات إدارية</option>
-            <option>سوء التعامل مع الأعضاء</option>
-            <option>عدم الالتزام بالتوجيهات</option>
-            <option>أخرى</option>
-          </select>
-        </div>
-        <div class="field"><label for="action">الإجراء المسجل</label>
-          <select id="action">
-            <option>تنبيه</option>
-            <option>إنذار</option>
-            <option>إنذار نهائي</option>
-            <option>منع مؤقت من الفعاليات</option>
-            <option>تجميد صلاحيات مؤقت</option>
-            <option>سحب رتبة — بعد اعتماد المسؤول</option>
-            <option>إحالة إلى المالك</option>
-            <option>تسجيل إجراء انضباطي داخل Discord — يتطلب بوتاً</option>
-          </select>
-        </div>
-        <div class="field"><label for="details">التفاصيل</label><textarea id="details" maxlength="1500"></textarea></div>
-        <button class="btn primary" type="submit">حفظ السجل</button>
-      </form>
-      <div id="violationMessage" class="status" aria-live="polite"></div>
+    <div class="tabs" style="margin-top:16px">
+      <button class="tab-btn active" data-tab="overview">نظرة عامة</button>
+      <button class="tab-btn" data-tab="admins">الإداريين</button>
+      <button class="tab-btn" data-tab="violations">المخالفات</button>
+      <button class="tab-btn" data-tab="meetings">الاجتماعات</button>
+      <button class="tab-btn" data-tab="announce">التنبيهات</button>
+      <button class="tab-btn" data-tab="invites">الدعوات</button>
+      <button class="tab-btn" data-tab="settings">إعدادات السيرفر</button>
+      <button class="tab-btn" data-tab="logs">سجل الإجراءات</button>
     </div>
 
-    <div class="card" style="margin-top:16px">
-      <h3>سجلات المخالفات</h3>
-      <button id="refreshViolations" class="btn">تحديث السجلات</button>
-      <div id="violationsList"></div>
+    <div class="admin-pane active" data-pane="overview">
+      <div class="card">
+        <h3>📊 إحصائيات</h3>
+        <div id="statsArea" class="grid">
+          <div class="card"><b>الإداريين</b><p id="statAdmins">0</p></div>
+          <div class="card"><b>المخالفات</b><p id="statViolations">0</p></div>
+          <div class="card"><b>الاجتماعات</b><p id="statMeetings">0</p></div>
+          <div class="card"><b>التنبيهات</b><p id="statAnnounce">0</p></div>
+        </div>
+      </div>
     </div>
+
+    <div class="admin-pane" data-pane="admins">
+      <div class="card">
+        <h3>➕ إضافة إداري</h3>
+        <form id="addAdminForm">
+          <div class="field"><label>Discord ID</label><input id="newAdminDiscordId" placeholder="123456789012345678" required></div>
+          <div class="field"><label>الاسم الظاهر</label><input id="newAdminName" required></div>
+          <div class="field"><label>الصلاحية</label>
+            <select id="newAdminRole">
+              <option value="owner">مالك (owner)</option>
+              <option value="upper">عليا (upper)</option>
+              <option value="middle">وسط (middle)</option>
+              <option value="viewer">للاطلاع فقط (viewer)</option>
+            </select>
+          </div>
+          <button class="btn primary" type="submit">إضافة</button>
+        </form>
+        <div id="addAdminMsg" class="status"></div>
+      </div>
+      <div class="card" style="margin-top:16px">
+        <h3>👥 الإداريين الحاليين</h3>
+        <button class="btn small" id="refreshAdmins">تحديث</button>
+        <div id="adminsList"></div>
+      </div>
+    </div>
+
+    <div class="admin-pane" data-pane="violations">
+      <div class="card">
+        <h3>➕ إضافة مخالفة</h3>
+        <form id="violationForm">
+          <div class="field"><label>اسم العضو/الإداري</label><input id="subject" required></div>
+          <div class="field"><label>نوع السجل</label>
+            <select id="category"><option value="member">عضو</option><option value="admin">إداري</option></select>
+          </div>
+          <div class="field"><label>نوع المخالفة</label>
+            <select id="violationType">
+              <option>إساءة لفظية</option>
+              <option>إزعاج متكرر</option>
+              <option>مخالفة القوانين</option>
+              <option>نشر روابط غير مصرح بها</option>
+              <option>استغلال الصلاحيات</option>
+              <option>إهمال المهام</option>
+              <option>أخرى</option>
+            </select>
+          </div>
+          <div class="field"><label>الإجراء</label>
+            <select id="actionTaken">
+              <option>تنبيه</option>
+              <option>إنذار</option>
+              <option>إنذار نهائي</option>
+              <option>إحالة للمالك</option>
+              <option>سحب رتبة</option>
+            </select>
+          </div>
+          <div class="field"><label>تفاصيل</label><textarea id="details"></textarea></div>
+          <button class="btn primary" type="submit">حفظ</button>
+        </form>
+        <div id="violationMessage" class="status"></div>
+      </div>
+      <div class="card" style="margin-top:16px">
+        <h3>📋 السجلات</h3>
+        <button class="btn small" id="refreshViolations">تحديث</button>
+        <div id="violationsList"></div>
+      </div>
+    </div>
+
+    <div class="admin-pane" data-pane="meetings">
+      <div class="card">
+        <h3>📅 الاجتماعات</h3>
+        <button class="btn small" id="refreshMeetings">تحديث</button>
+        <div id="meetingsListAdmin"></div>
+      </div>
+    </div>
+
+    <div class="admin-pane" data-pane="announce">
+      <div class="card">
+        <h3>📢 إضافة تنبيه</h3>
+        <form id="announceForm">
+          <div class="field"><label>العنوان</label><input id="announceTitle" required></div>
+          <div class="field"><label>النص</label><textarea id="announceContent" required></textarea></div>
+          <div class="field"><label>رقم روم Discord (اختياري)</label><input id="announceChannel" placeholder="1234567890"></div>
+          <button class="btn primary" type="submit">إرسال</button>
+        </form>
+        <div id="announceMsg" class="status"></div>
+      </div>
+      <div class="card" style="margin-top:16px">
+        <h3>📋 التنبيهات السابقة</h3>
+        <div id="announceList"></div>
+      </div>
+    </div>
+
+    <div class="admin-pane" data-pane="invites">
+      <div class="card">
+        <h3>🎟️ إضافة دعوة</h3>
+        <form id="inviteForm">
+          <div class="field"><label>كود الدعوة / الرابط</label><input id="inviteCode" required></div>
+          <button class="btn primary" type="submit">إضافة</button>
+        </form>
+        <div id="inviteMsg" class="status"></div>
+      </div>
+      <div class="card" style="margin-top:16px">
+        <h3>📋 الدعوات</h3>
+        <div id="invitesList"></div>
+      </div>
+    </div>
+
+    <div class="admin-pane" data-pane="settings">
+      <div class="card">
+        <h3>⚙️ إعدادات السيرفر</h3>
+        <form id="settingsForm">
+          <div class="field"><label>اسم السيرفر</label><input id="settingServerName"></div>
+          <div class="field"><label>رابط الدعوة</label><input id="settingInvite"></div>
+          <button class="btn primary" type="submit">حفظ</button>
+        </form>
+        <div id="settingsMsg" class="status"></div>
+      </div>
+    </div>
+
+    <div class="admin-pane" data-pane="logs">
+      <div class="card">
+        <h3>📜 سجل الإجراءات</h3>
+        <button class="btn small" id="refreshLogs">تحديث</button>
+        <div id="logsList"></div>
+      </div>
+    </div>
+
   </div>
 </section>
 
 </main>
-<footer>TOOR SERVER · COMMUNITY · RESPECT · UNITY</footer>
+<footer style="text-align:center;padding:24px;color:var(--muted);font-size:12px;letter-spacing:2px">TOOR SERVER · COMMUNITY · RESPECT · UNITY</footer>
 
 <script>
-/* ==========================================
-   إعدادات Supabase (مضبوطة على مشروعك)
-========================================== */
 const SUPABASE_URL = "https://hffuizqmgrdzlfnyzcej.supabase.co";
 const SUPABASE_ANON_KEY = "sb_publishable_CIi85a8DH3RDBnDYn_0KIg_QztCm_Ye";
-
 let db = null;
-try {
-  db = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
-} catch (err) {
-  console.error("Supabase init error:", err);
-}
+try { db = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY); } catch (e) { console.error(e); }
 
 const $ = id => document.getElementById(id);
 const state = { user: null, admin: null };
 
-/* ==========================================
-   التنقل
-========================================== */
+/* ====== التنقل ====== */
 function navigate(pageId){
   document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
   document.querySelectorAll("#toorDock button").forEach(b=>b.classList.toggle("active",b.dataset.page===pageId));
-  const page=$(pageId);
-  if(page)page.classList.add("active");
+  const page=$(pageId); if(page) page.classList.add("active");
   window.scrollTo({top:0,behavior:"smooth"});
-  if(pageId==="meetings")loadMeetings();
-  if(pageId==="admin"&&state.admin)loadViolations();
+  if(pageId==="meetings") loadMeetings();
 }
-
-document.querySelectorAll("[data-page]").forEach(button=>{
-  button.addEventListener("click",()=>navigate(button.dataset.page));
+document.querySelectorAll("[data-page]").forEach(btn=>{
+  btn.addEventListener("click",()=>navigate(btn.dataset.page));
 });
+$("adminLoginShortcut").addEventListener("click", ()=>navigate("admin"));
 
-/* ==========================================
-   سحب الشريط
-========================================== */
-const dock=$("toorDock");
-const handle=$("dockHandle");
-let dragging=false,startX=0,startY=0,originX=0,originY=0;
-
-handle.addEventListener("pointerdown",e=>{
-  dragging=true;
-  const rect=dock.getBoundingClientRect();
-  dock.style.transform="none";
-  dock.style.left=rect.left+"px";
-  dock.style.top=rect.top+"px";
-  dock.style.bottom="auto";
-  startX=e.clientX; startY=e.clientY;
-  originX=rect.left; originY=rect.top;
-  handle.setPointerCapture(e.pointerId);
-});
-handle.addEventListener("pointermove",e=>{
-  if(!dragging)return;
-  const maxX=window.innerWidth-dock.offsetWidth;
-  const maxY=window.innerHeight-dock.offsetHeight;
-  const x=Math.max(0,Math.min(maxX,originX+e.clientX-startX));
-  const y=Math.max(0,Math.min(maxY,originY+e.clientY-startY));
-  dock.style.left=x+"px";
-  dock.style.top=y+"px";
-});
-function stopDrag(){dragging=false}
-handle.addEventListener("pointerup",stopDrag);
-handle.addEventListener("pointercancel",stopDrag);
-
-/* ==========================================
-   قنوات الصوت
-========================================== */
-const voiceLinks=[
- "https://discord.com/channels/1567148826580623420/1567709265555234920",
- "https://discord.com/channels/1567148826580623420/1567709673480519770",
- "https://discord.com/channels/1567148826580623420/1567709802153381918",
- "https://discord.com/channels/1567148826580623420/1567709879622307940",
- "https://discord.com/channels/1567148826580623420/1567710003245359145",
- "https://discord.com/channels/1567148826580623420/1567710080479142100",
- "https://discord.com/channels/1567148826580623420/1567710157847138335",
- "https://discord.com/channels/1567148826580623420/1567710209915359383",
- "https://discord.com/channels/1567148826580623420/1567710277506564186",
- "https://discord.com/channels/1567148826580623420/1567710349623558224"
-];
-
-voiceLinks.forEach((url,i)=>{
-  const card=document.createElement("div");
-  card.className="card";
-  const title=document.createElement("h3");
-  title.textContent="قناة صوتية "+(i+1);
-  const description=document.createElement("p");
-  description.textContent="الانتقال إلى القناة الصوتية رقم "+(i+1);
-  const link=document.createElement("a");
-  link.className="btn";
-  link.href=url; link.target="_blank"; link.rel="noopener";
-  link.textContent="فتح القناة";
-  card.append(title,description,link);
-  $("voiceGrid").append(card);
-});
-
-/* ==========================================
-   الثلج
-========================================== */
+/* ====== الثلج ====== */
 (function(){
-  const canvas=$("snow");
-  const ctx=canvas.getContext("2d");
-  const reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const canvas=$("snow"), ctx=canvas.getContext("2d");
   let w=0,h=0,flakes=[];
-
   function resize(){
     const ratio=Math.min(devicePixelRatio||1,2);
     w=innerWidth;h=innerHeight;
     canvas.width=w*ratio; canvas.height=h*ratio;
     canvas.style.width=w+"px"; canvas.style.height=h+"px";
     ctx.setTransform(ratio,0,0,ratio,0,0);
-    flakes=Array.from({length:Math.min(100,Math.floor(w/12))},()=>({
-      x:Math.random()*w, y:Math.random()*h,
-      r:Math.random()*2+0.7,
-      speed:Math.random()*.8+.3,
-      drift:(Math.random()-.5)*.5
+    flakes=Array.from({length:Math.min(90,Math.floor(w/14))},()=>({
+      x:Math.random()*w,y:Math.random()*h,r:Math.random()*2+.7,
+      speed:Math.random()*.8+.3, drift:(Math.random()-.5)*.5
     }));
   }
-
   function draw(){
     ctx.clearRect(0,0,w,h);
     ctx.fillStyle="rgba(235,249,255,.7)";
     flakes.forEach(f=>{
-      ctx.beginPath();
-      ctx.arc(f.x,f.y,f.r,0,Math.PI*2);
-      ctx.fill();
+      ctx.beginPath(); ctx.arc(f.x,f.y,f.r,0,Math.PI*2); ctx.fill();
       f.y+=f.speed; f.x+=f.drift;
-      if(f.y>h){f.y=-5;f.x=Math.random()*w}
-      if(f.x<0||f.x>w)f.drift*=-1;
+      if(f.y>h){f.y=-5; f.x=Math.random()*w}
+      if(f.x<0||f.x>w) f.drift*=-1;
     });
-    if(!reduced)requestAnimationFrame(draw);
+    requestAnimationFrame(draw);
   }
-
-  resize();
-  addEventListener("resize",resize);
-  draw();
+  resize(); addEventListener("resize",resize); draw();
 })();
 
-/* شاشة البداية */
-setTimeout(()=>{
-  const s=$("splash");
-  if(s)s.classList.add("hide");
-  setTimeout(()=>{ if(s) s.remove(); },900);
-},1800);
+setTimeout(()=>{ const s=$("splash"); if(s){ s.classList.add("hide"); setTimeout(()=>s.remove(),700);} }, 1800);
 
-/* ==========================================
-   رسائل الحالة
-========================================== */
-function showMessage(id,message,type=""){
-  const el=$(id);
-  if(!el)return;
-  el.textContent=message;
-  el.className="status "+type;
+/* ====== قنوات الصوت ====== */
+const voiceLinks=[
+"https://discord.com/channels/1567148826580623420/1567709265555234920",
+"https://discord.com/channels/1567148826580623420/1567709673480519770",
+"https://discord.com/channels/1567148826580623420/1567709802153381918",
+"https://discord.com/channels/1567148826580623420/1567709879622307940",
+"https://discord.com/channels/1567148826580623420/1567710003245359145",
+"https://discord.com/channels/1567148826580623420/1567710080479142100",
+"https://discord.com/channels/1567148826580623420/1567710157847138335",
+"https://discord.com/channels/1567148826580623420/1567710209915359383",
+"https://discord.com/channels/1567148826580623420/1567710277506564186",
+"https://discord.com/channels/1567148826580623420/1567710349623558224"
+];
+voiceLinks.forEach((url,i)=>{
+  const card=document.createElement("div"); card.className="card";
+  const t=document.createElement("h3"); t.textContent="قناة صوتية "+(i+1);
+  const d=document.createElement("p"); d.textContent="الانتقال إلى القناة الصوتية رقم "+(i+1);
+  const l=document.createElement("a"); l.className="btn"; l.href=url; l.target="_blank"; l.rel="noopener"; l.textContent="فتح القناة";
+  card.append(t,d,l); $("voiceGrid").append(card);
+});
+
+function showMessage(id,msg,type=""){
+  const el=$(id); if(!el) return;
+  el.textContent=msg; el.className="status "+type;
 }
 
-/* ==========================================
-   Supabase Auth
-========================================== */
+/* ====== Auth ====== */
 function canManage(){
   return state.admin && ["owner","upper","middle"].includes(state.admin.role);
 }
 
 async function verifyAdmin(user){
-  const {data,error}=await db
-    .from("admin_users")
-    .select("user_id,display_name,role,active")
-    .eq("user_id",user.id)
-    .maybeSingle();
-
-  if(error)throw error;
-  if(!data||!data.active){
-    throw new Error("هذا الحساب غير مضاف للإدارة أو تم تعطيله.");
-  }
-
-  state.user=user;
-  state.admin=data;
-
+  const {data,error}=await db.from("admin_users")
+    .select("*").eq("user_id",user.id).maybeSingle();
+  if(error) throw error;
+  if(!data || !data.active) throw new Error("هذا الحساب غير مضاف للإدارة أو تم تعطيله.");
+  state.user=user; state.admin=data;
   $("loginPanel").hidden=true;
   $("adminPanel").hidden=false;
   $("adminIdentity").textContent=(data.display_name||user.email)+" — الصلاحية: "+data.role;
-
   $("meetingForm").hidden=!canManage();
-  $("meetingFormNotice").textContent=canManage()
-    ?"يمكنك إدارة الاجتماعات."
-    :"صلاحيتك تسمح بالاطلاع على الاجتماعات فقط.";
-
-  await loadMeetings();
-  await loadViolations();
+  $("meetingFormNotice").textContent=canManage()?"يمكنك إدارة الاجتماعات.":"صلاحيتك للاطلاع فقط.";
+  await loadAll();
 }
 
-$("loginForm").addEventListener("submit",async e=>{
+$("loginForm").addEventListener("submit", async e=>{
   e.preventDefault();
-  if(!db)return;
+  if(!db) return;
   showMessage("loginMessage","جارٍ تسجيل الدخول...");
-
-  const email=$("email").value.trim();
-  const password=$("password").value;
-
-  const {data,error}=await db.auth.signInWithPassword({email,password});
-  if(error){
-    showMessage("loginMessage","تعذر تسجيل الدخول. تحقق من البريد وكلمة المرور.","error");
-    return;
-  }
-
-  try{
-    await verifyAdmin(data.user);
-    showMessage("loginMessage","تم تسجيل الدخول بنجاح.","ok");
-    navigate("admin");
-  }catch(err){
-    await db.auth.signOut();
-    state.user=null; state.admin=null;
-    showMessage("loginMessage",err.message,"error");
-  }
+  const {data,error}=await db.auth.signInWithPassword({
+    email: $("email").value.trim(),
+    password: $("password").value
+  });
+  if(error){ showMessage("loginMessage","تعذر تسجيل الدخول. تحقق من البيانات.","error"); return; }
+  try { await verifyAdmin(data.user); showMessage("loginMessage","تم تسجيل الدخول.","ok"); }
+  catch(err){ await db.auth.signOut(); showMessage("loginMessage",err.message,"error"); }
 });
 
-$("logoutBtn").addEventListener("click",async()=>{
-  if(db)await db.auth.signOut();
+$("logoutBtn").addEventListener("click", async ()=>{
+  if(db) await db.auth.signOut();
   state.user=null; state.admin=null;
-  $("adminPanel").hidden=true;
-  $("loginPanel").hidden=false;
-  $("meetingForm").hidden=true;
+  $("adminPanel").hidden=true; $("loginPanel").hidden=false; $("meetingForm").hidden=true;
   showMessage("loginMessage","تم تسجيل الخروج.");
 });
 
 async function restoreSession(){
-  if(!db)return;
+  if(!db) return;
   const {data}=await db.auth.getSession();
   if(data.session){
-    try{ await verifyAdmin(data.session.user); }
-    catch(err){
-      await db.auth.signOut();
-      showMessage("loginMessage",err.message,"error");
-    }
+    try { await verifyAdmin(data.session.user); }
+    catch(err){ await db.auth.signOut(); }
   }
 }
+if(db) restoreSession();
 
-if(db){
-  restoreSession();
-  db.auth.onAuthStateChange((event)=>{
-    if(event==="SIGNED_OUT"){
-      state.user=null; state.admin=null;
-      $("adminPanel").hidden=true;
-      $("loginPanel").hidden=false;
-    }
+/* ====== التابات ====== */
+document.querySelectorAll(".tab-btn").forEach(btn=>{
+  btn.addEventListener("click", ()=>{
+    document.querySelectorAll(".tab-btn").forEach(b=>b.classList.remove("active"));
+    btn.classList.add("active");
+    const tab=btn.dataset.tab;
+    document.querySelectorAll(".admin-pane").forEach(p=>{
+      p.classList.toggle("active", p.dataset.pane===tab);
+    });
+    if(tab==="overview") loadStats();
+    if(tab==="admins") loadAdmins();
+    if(tab==="violations") loadViolations();
+    if(tab==="meetings") loadMeetingsAdmin();
+    if(tab==="announce") loadAnnouncements();
+    if(tab==="invites") loadInvites();
+    if(tab==="settings") loadSettings();
+    if(tab==="logs") loadLogs();
   });
+});
+
+async function loadAll(){
+  await loadStats();
+  await loadAdmins();
+  await loadViolations();
+  await loadMeetingsAdmin();
+  await loadAnnouncements();
+  await loadInvites();
+  await loadSettings();
+  await loadLogs();
 }
 
-/* ==========================================
-   الاجتماعات
-========================================== */
-async function loadMeetings(){
-  const list=$("meetingsList");
-  list.replaceChildren();
-  if(!db){ list.textContent="قاعدة البيانات غير مهيأة بعد."; return; }
+async function loadStats(){
+  if(!db || !state.admin) return;
+  const [a,v,m,n] = await Promise.all([
+    db.from("admin_users").select("user_id",{count:"exact",head:true}),
+    db.from("violations").select("id",{count:"exact",head:true}),
+    db.from("meetings").select("id",{count:"exact",head:true}),
+    db.from("announcements").select("id",{count:"exact",head:true})
+  ]);
+  $("statAdmins").textContent = a.count ?? 0;
+  $("statViolations").textContent = v.count ?? 0;
+  $("statMeetings").textContent = m.count ?? 0;
+  $("statAnnounce").textContent = n.count ?? 0;
+}
 
-  const {data,error}=await db.from("meetings").select("*").order("meeting_date",{ascending:true});
-  if(error){ list.textContent="تعذر تحميل الاجتماعات. تحقق من إعدادات قاعدة البيانات."; return; }
-  if(!data.length){ list.textContent="لا توجد اجتماعات مسجلة حالياً."; return; }
-
-  data.forEach(m=>{
-    const div=document.createElement("div");
-    div.className="item";
-    const title=document.createElement("b");
-    title.textContent=m.title;
-    const info=document.createElement("p");
-    info.textContent=[m.meeting_day,m.meeting_date,m.meeting_time,m.notes].filter(Boolean).join(" · ");
-    div.append(title,info);
+async function loadAdmins(){
+  const list=$("adminsList"); list.replaceChildren();
+  const {data,error}=await db.from("admin_users").select("*").order("created_at",{ascending:false});
+  if(error){ list.textContent="تعذر التحميل."; return; }
+  if(!data || !data.length){ list.textContent="لا يوجد إداريون."; return; }
+  data.forEach(a=>{
+    const div=document.createElement("div"); div.className="item";
+    div.innerHTML = `
+      <b>${a.display_name || a.user_id}</b>
+      <span class="badge ${a.role === 'viewer' ? 'member' : 'admin'}">${a.role}</span>
+      <span class="badge ${a.active ? 'admin' : 'closed'}">${a.active ? 'نشط' : 'معطل'}</span>
+      <p class="small">Discord ID: ${a.discord_id || '—'}</p>
+    `;
+    if(canManage()){
+      const btns=document.createElement("div"); btns.className="item-actions";
+      if(a.active){
+        const d=document.createElement("button"); d.className="btn small danger"; d.textContent="تعطيل";
+        d.onclick=()=>toggleAdmin(a.user_id,false); btns.append(d);
+      } else {
+        const e=document.createElement("button"); e.className="btn small"; e.textContent="تفعيل";
+        e.onclick=()=>toggleAdmin(a.user_id,true); btns.append(e);
+      }
+      const x=document.createElement("button"); x.className="btn small danger"; x.textContent="حذف";
+      x.onclick=()=>{ if(confirm("تأكيد الحذف؟")) deleteAdmin(a.user_id); };
+      btns.append(x); div.append(btns);
+    }
     list.append(div);
   });
 }
+async function toggleAdmin(uid,active){
+  if(!canManage()) return;
+  await db.from("admin_users").update({active}).eq("user_id",uid);
+  await logAction("تعديل إداري", uid, active?"تفعيل":"تعطيل");
+  loadAdmins();
+}
+async function deleteAdmin(uid){
+  if(!canManage()) return;
+  await db.from("admin_users").delete().eq("user_id",uid);
+  await logAction("حذف إداري", uid, "");
+  loadAdmins();
+}
+$("refreshAdmins").addEventListener("click", loadAdmins);
 
-$("meetingForm").addEventListener("submit",async e=>{
+$("addAdminForm").addEventListener("submit", async e=>{
   e.preventDefault();
-  if(!db||!canManage())return;
+  if(!canManage()){ showMessage("addAdminMsg","ليست لديك صلاحية.","error"); return; }
+  showMessage("addAdminMsg","جاري الإضافة...");
+  const discordId=$("newAdminDiscordId").value.trim();
+  const name=$("newAdminName").value.trim();
+  const role=$("newAdminRole").value;
+  const {error}=await db.from("admin_users").insert({
+    user_id: crypto.randomUUID(), display_name:name, role:role, active:true, discord_id:discordId
+  });
+  if(error){ showMessage("addAdminMsg","تعذر الإضافة: "+error.message,"error"); return; }
+  showMessage("addAdminMsg","تمت الإضافة ✅","ok");
+  $("addAdminForm").reset();
+  await logAction("إضافة إداري", name, role);
+  loadAdmins();
+});
 
-  const payload={
+$("violationForm").addEventListener("submit", async e=>{
+  e.preventDefault();
+  if(!canManage()){ showMessage("violationMessage","ليست لديك صلاحية.","error"); return; }
+  const {error}=await db.from("violations").insert({
+    subject:$("subject").value.trim(),
+    category:$("category").value,
+    violation_type:$("violationType").value,
+    action_taken:$("actionTaken").value,
+    details:$("details").value.trim(),
+    created_by:state.user.id, status:"open"
+  });
+  if(error){ showMessage("violationMessage","تعذر الحفظ.","error"); return; }
+  showMessage("violationMessage","تم الحفظ ✅","ok");
+  $("violationForm").reset();
+  await logAction("إضافة مخالفة", $("subject").value, $("violationType").value);
+  loadViolations();
+});
+
+$("refreshViolations").addEventListener("click", loadViolations);
+
+async function loadViolations(){
+  const list=$("violationsList"); list.replaceChildren();
+  const {data,error}=await db.from("violations").select("*").order("created_at",{ascending:false});
+  if(error){ list.textContent="تعذر التحميل."; return; }
+  if(!data.length){ list.textContent="لا توجد سجلات."; return; }
+  data.forEach(v=>{
+    const box=document.createElement("div"); box.className="item";
+    box.innerHTML = `
+      <b>${v.subject}</b> — ${v.violation_type}
+      <span class="badge ${v.category === 'admin' ? 'admin' : 'member'}">${v.category === 'admin' ? 'إداري' : 'عضو'}</span>
+      <span class="badge ${v.status === 'closed' ? 'closed' : ''}">${v.status === 'closed' ? 'مغلق' : 'مفتوح'}</span>
+      <p class="small">الإجراء: ${v.action_taken || '—'} ${v.details ? ' · ' + v.details : ''}</p>
+    `;
+    if(canManage()){
+      const acts=document.createElement("div"); acts.className="item-actions";
+      const tog=document.createElement("button"); tog.className="btn small";
+      tog.textContent=v.status==="closed"?"إعادة فتح":"إغلاق";
+      tog.onclick=async ()=>{
+        await db.from("violations").update({status: v.status==="closed"?"open":"closed"}).eq("id",v.id);
+        loadViolations();
+      };
+      const del=document.createElement("button"); del.className="btn small danger"; del.textContent="حذف";
+      del.onclick=async ()=>{
+        if(confirm("تأكيد الحذف؟")){
+          await db.from("violations").delete().eq("id",v.id);
+          await logAction("حذف مخالفة", v.subject, v.violation_type);
+          loadViolations();
+        }
+      };
+      acts.append(tog, del); box.append(acts);
+    }
+    list.append(box);
+  });
+}
+
+async function loadMeetings(){
+  const list=$("meetingsList"); list.replaceChildren();
+  if(!db){ list.textContent="غير مهيأ."; return; }
+  const {data,error}=await db.from("meetings").select("*").order("meeting_date",{ascending:true});
+  if(error){ list.textContent="تعذر التحميل."; return; }
+  if(!data.length){ list.textContent="لا توجد اجتماعات."; return; }
+  data.forEach(m=>{
+    const div=document.createElement("div"); div.className="item";
+    div.innerHTML = `<b>${m.title}</b><p class="small">${[m.meeting_day,m.meeting_date,m.meeting_time,m.notes].filter(Boolean).join(' · ')}</p>`;
+    list.append(div);
+  });
+}
+async function loadMeetingsAdmin(){
+  const list=$("meetingsListAdmin"); list.replaceChildren();
+  const {data,error}=await db.from("meetings").select("*").order("meeting_date",{ascending:true});
+  if(error){ list.textContent="تعذر التحميل."; return; }
+  if(!data.length){ list.textContent="لا توجد اجتماعات."; return; }
+  data.forEach(m=>{
+    const div=document.createElement("div"); div.className="item";
+    div.innerHTML = `<b>${m.title}</b><p class="small">${[m.meeting_day,m.meeting_date,m.meeting_time,m.notes].filter(Boolean).join(' · ')}</p>`;
+    if(canManage()){
+      const b=document.createElement("button"); b.className="btn small danger"; b.textContent="حذف";
+      b.onclick=async ()=>{
+        await db.from("meetings").delete().eq("id",m.id);
+        await logAction("حذف اجتماع", m.title, "");
+        loadMeetingsAdmin();
+      };
+      div.append(b);
+    }
+    list.append(div);
+  });
+}
+$("refreshMeetings").addEventListener("click", loadMeetingsAdmin);
+
+$("meetingForm").addEventListener("submit", async e=>{
+  e.preventDefault();
+  if(!canManage()) return;
+  const {error}=await db.from("meetings").insert({
     title:$("meetingTitle").value.trim(),
     meeting_day:$("meetingDay").value,
     meeting_date:$("meetingDate").value,
     meeting_time:$("meetingTime").value,
     notes:$("meetingNotes").value.trim(),
     created_by:state.user.id
-  };
-
-  const {error}=await db.from("meetings").insert(payload);
-  if(error){
-    showMessage("meetingFormNotice","تعذر حفظ الاجتماع. تحقق من الصلاحيات.","error");
-    return;
-  }
+  });
+  if(error){ showMessage("meetingFormNotice","تعذر الحفظ.","error"); return; }
   $("meetingForm").reset();
-  showMessage("meetingFormNotice","تم حفظ الاجتماع بنجاح.","ok");
+  showMessage("meetingFormNotice","تم حفظ الاجتماع ✅","ok");
+  await logAction("إضافة اجتماع", $("meetingTitle").value, "");
   loadMeetings();
+  loadMeetingsAdmin();
 });
 
-/* ==========================================
-   المخالفات
-========================================== */
-$("violationForm").addEventListener("submit",async e=>{
+$("announceForm").addEventListener("submit", async e=>{
   e.preventDefault();
-  if(!db||!canManage()){
-    showMessage("violationMessage","ليست لديك صلاحية إضافة السجلات.","error");
-    return;
-  }
-
-  const payload={
-    subject:$("subject").value.trim(),
-    category:$("category").value,
-    violation_type:$("violationType").value,
-    action_taken:$("action").value,
-    details:$("details").value.trim(),
-    created_by:state.user.id,
-    status:"open"
-  };
-
-  const {error}=await db.from("violations").insert(payload);
-  if(error){
-    showMessage("violationMessage","تعذر حفظ السجل. تحقق من الصلاحيات.","error");
-    return;
-  }
-  $("violationForm").reset();
-  showMessage("violationMessage","تم حفظ السجل بنجاح.","ok");
-  loadViolations();
+  if(!canManage()){ showMessage("announceMsg","ليست لديك صلاحية.","error"); return; }
+  const {error}=await db.from("announcements").insert({
+    title:$("announceTitle").value.trim(),
+    content:$("announceContent").value.trim(),
+    target_channel:$("announceChannel").value.trim() || null,
+    send_discord:true, created_by:state.user.id
+  });
+  if(error){ showMessage("announceMsg","تعذر الحفظ.","error"); return; }
+  showMessage("announceMsg","تم حفظ التنبيه ✅","ok");
+  $("announceForm").reset();
+  await logAction("إضافة تنبيه", $("announceTitle").value, "");
+  loadAnnouncements();
 });
-
-$("refreshViolations").addEventListener("click",loadViolations);
-
-async function loadViolations(){
-  const list=$("violationsList");
-  list.replaceChildren();
-  if(!db||!state.admin)return;
-
-  const {data,error}=await db.from("violations").select("*").order("created_at",{ascending:false});
-  if(error){ list.textContent="تعذر تحميل السجلات. تحقق من سياسات قاعدة البيانات."; return; }
-  if(!data.length){ list.textContent="لا توجد سجلات حالياً."; return; }
-
-  data.forEach(v=>{
-    const box=document.createElement("div");
-    box.className="item";
-    const heading=document.createElement("b");
-    heading.textContent=v.subject+" — "+v.violation_type;
-    const details=document.createElement("p");
-    details.textContent=
-      "التصنيف: "+(v.category==="admin"?"إداري":"عضو")+
-      " | الإجراء: "+v.action_taken+
-      " | الحالة: "+(v.status==="closed"?"مغلق":"مفتوح")+
-      (v.details?" | التفاصيل: "+v.details:"");
-    box.append(heading,details);
-
+async function loadAnnouncements(){
+  const list=$("announceList"); list.replaceChildren();
+  const {data,error}=await db.from("announcements").select("*").order("created_at",{ascending:false});
+  if(error){ list.textContent="تعذر التحميل."; return; }
+  if(!data.length){ list.textContent="لا توجد تنبيهات."; return; }
+  data.forEach(a=>{
+    const div=document.createElement("div"); div.className="item";
+    div.innerHTML = `<b>${a.title}</b><p class="small">${a.content || ''}</p>`;
     if(canManage()){
-      const close=document.createElement("button");
-      close.className="btn";
-      close.textContent=v.status==="closed"?"إعادة فتح السجل":"إغلاق السجل";
-      close.addEventListener("click",()=>updateViolation(v.id,v.status==="closed"?"open":"closed"));
-      box.append(close);
+      const b=document.createElement("button"); b.className="btn small danger"; b.textContent="حذف";
+      b.onclick=async ()=>{
+        await db.from("announcements").delete().eq("id",a.id);
+        await logAction("حذف تنبيه", a.title, "");
+        loadAnnouncements();
+      };
+      div.append(b);
     }
-    list.append(box);
+    list.append(div);
   });
 }
 
-async function updateViolation(id,status){
-  if(!canManage())return;
-  const {error}=await db.from("violations").update({status}).eq("id",id);
-  if(error){
-    showMessage("violationMessage","تعذر تحديث السجل. تحقق من الصلاحيات.","error");
-    return;
-  }
-  loadViolations();
+$("inviteForm").addEventListener("submit", async e=>{
+  e.preventDefault();
+  if(!canManage()){ showMessage("inviteMsg","ليست لديك صلاحية.","error"); return; }
+  const {error}=await db.from("invites").insert({
+    code:$("inviteCode").value.trim(),
+    created_by:state.user.id
+  });
+  if(error){ showMessage("inviteMsg","تعذر الإضافة.","error"); return; }
+  showMessage("inviteMsg","تمت الإضافة ✅","ok");
+  $("inviteForm").reset();
+  await logAction("إضافة دعوة", $("inviteCode").value, "");
+  loadInvites();
+});
+async function loadInvites(){
+  const list=$("invitesList"); list.replaceChildren();
+  const {data,error}=await db.from("invites").select("*").order("created_at",{ascending:false});
+  if(error){ list.textContent="تعذر التحميل."; return; }
+  if(!data.length){ list.textContent="لا توجد دعوات."; return; }
+  data.forEach(i=>{
+    const div=document.createElement("div"); div.className="item";
+    div.innerHTML = `<b>${i.code}</b>`;
+    if(canManage()){
+      const b=document.createElement("button"); b.className="btn small danger"; b.textContent="حذف";
+      b.onclick=async ()=>{
+        await db.from("invites").delete().eq("id",i.id);
+        await logAction("حذف دعوة", i.code, "");
+        loadInvites();
+      };
+      div.append(b);
+    }
+    list.append(div);
+  });
 }
+
+async function loadSettings(){
+  const {data}=await db.from("site_settings").select("*");
+  if(data){
+    data.forEach(s=>{
+      if(s.key==="discord_server_name") $("settingServerName").value=s.value||"";
+      if(s.key==="discord_invite"){
+        $("settingInvite").value=s.value||"";
+        const link=s.value || "https://discord.gg/6wTUZDdzu6";
+        $("serverInviteBtn").href=link;
+        $("discordLink").href=link;
+      }
+    });
+  }
+}
+$("settingsForm").addEventListener("submit", async e=>{
+  e.preventDefault();
+  if(!canManage()) return;
+  await db.from("site_settings").upsert({key:"discord_server_name", value:$("settingServerName").value.trim()});
+  await db.from("site_settings").upsert({key:"discord_invite", value:$("settingInvite").value.trim()});
+  showMessage("settingsMsg","تم الحفظ ✅","ok");
+  await logAction("تعديل إعدادات", "", "");
+  loadSettings();
+});
+
+async function logAction(action, target, details){
+  try {
+    await db.from("action_logs").insert({
+      actor: state.user ? state.user.id : null,
+      action, target, details
+    });
+  } catch(e){ console.error(e); }
+}
+async function loadLogs(){
+  const list=$("logsList"); list.replaceChildren();
+  const {data,error}=await db.from("action_logs").select("*").order("created_at",{ascending:false}).limit(50);
+  if(error){ list.textContent="تعذر التحميل."; return; }
+  if(!data.length){ list.textContent="لا توجد سجلات."; return; }
+  data.forEach(l=>{
+    const div=document.createElement("div"); div.className="item";
+    div.innerHTML = `<b>${l.action}</b> ${l.target ? '— '+l.target : ''}<p class="small">${l.details || ''}</p>`;
+    list.append(div);
+  });
+}
+$("refreshLogs").addEventListener("click", loadLogs);
+
+/* ====== تسجيل دخول ديسكورد (OAuth2) ====== */
+const DISCORD_CLIENT_ID = "1586092601541398622";
+const DISCORD_REDIRECT = "https://rex34x.github.io/Toor/";
+$("discordLoginBtn").href =
+  `https://discord.com/api/oauth2/authorize?client_id=${DISCORD_CLIENT_ID}&redirect_uri=${encodeURIComponent(DISCORD_REDIRECT)}&response_type=code&scope=identify`;
+
+const urlParams = new URLSearchParams(window.location.search);
+const code = urlParams.get("code");
+if (code) {
+  (async () => {
+    const res = await fetch("https://hffuizqmgrdzlfnyzcej.supabase.co/functions/v1/discord-auth", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "apikey": SUPABASE_ANON_KEY,
+        "Authorization": "Bearer " + SUPABASE_ANON_KEY
+      },
+      body: JSON.stringify({ code })
+    });
+    const user = await res.json();
+    if (user.id) {
+      localStorage.setItem("discordUser", JSON.stringify(user));
+      window.history.replaceState({}, document.title, window.location.pathname);
+      showDiscordUser(user);
+    } else {
+      alert("فشل تسجيل الدخول بديسكورد");
+    }
+  })();
+}
+
+function showDiscordUser(user){
+  const area = document.getElementById("authArea");
+  area.innerHTML = `
+    <div class="user-chip">
+      ${user.avatar ? `<img src="${user.avatar}" alt="">` : ""}
+      <span>${user.global_name || user.username}</span>
+    </div>
+    <button class="auth-btn" onclick="localStorage.removeItem('discordUser'); location.reload();">خروج</button>
+  `;
+}
+
+const savedDiscord = localStorage.getItem("discordUser");
+if (savedDiscord) showDiscordUser(JSON.parse(savedDiscord));
 </script>
 </body>
 </html>
