@@ -9,7 +9,15 @@
 :root{--line:rgba(190,225,255,.16);--line-strong:rgba(190,225,255,.35);--ice:#a9eaff;--gold:#e7c987;--white:#f6fbff;--muted:#9fb2c8;--green:#6ee0a8;--red:#ff9aa5;--glass:rgba(255,255,255,.06);--radius:22px}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;min-height:100vh;color:var(--white);font-family:Tahoma,Arial,sans-serif;background:radial-gradient(1200px 800px at 10% 5%,#123a5e 0,transparent 45%),radial-gradient(1000px 700px at 90% 95%,#17305a 0,transparent 50%),linear-gradient(155deg,#03060e,#07101f 45%,#050912);background-attachment:fixed}
+body{margin:0;min-height:100vh;color:var(--white);font-family:Tahoma,Arial,sans-serif;background:radial-gradient(1200px 800px at 10% 5%,#123a5e 0,transparent 45%),radial-gradient(1000px 700px at 90% 95%,#17305a 0,transparent 50%),linear-gradient(155deg,#03060e,#07101f 45%,#050912);background-attachment:fixed;transition:background .5s ease}
+/* ====== الألوان ====== */
+body.theme-dark{background:linear-gradient(155deg,#000,#0a0a0a 50%,#000)}
+body.theme-snow{background:linear-gradient(155deg,#dbeaf7,#eef5fc 50%,#cfe3f5);color:#1a2a3a}
+body.theme-snow .card,body.theme-snow .hero{background:rgba(255,255,255,.7);color:#1a2a3a}
+body.theme-snow .small,body.theme-snow p,body.theme-snow h2,body.theme-snow h3{color:#1a2a3a}
+body.theme-snow input,body.theme-snow select,body.theme-snow textarea{background:#fff;color:#1a2a3a}
+body.theme-purple{background:linear-gradient(155deg,#1a0b2e,#2a1452 50%,#1a0b2e)}
+body.theme-red{background:linear-gradient(155deg,#2b0a0a,#4a1111 50%,#2b0a0a)}
 button,input,select,textarea{font:inherit;color:inherit}
 button,a{cursor:pointer}
 a{text-decoration:none;color:inherit}
@@ -52,7 +60,6 @@ p{line-height:1.9}
 .btn.primary{background:linear-gradient(120deg,#d9f4ff,#8bc8e9);color:#061320;border:0;font-weight:800}
 .btn.danger{color:#ffabb4;border-color:rgba(160,70,90,.7);background:rgba(160,70,90,.08)}
 .btn.small{padding:8px 12px;font-size:12px}
-.btn:disabled{opacity:.5;cursor:not-allowed}
 .field{display:grid;gap:6px;margin:12px 0}
 .field label{font-size:12.5px;color:var(--muted)}
 input,select,textarea{width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--line);color:var(--white);background:rgba(6,14,26,.85);outline:none}
@@ -107,8 +114,7 @@ select option{background:#0e1a2c}
 <header class="topbar">
   <div class="logo" id="topLogo">TOOR SERVER</div>
   <div class="auth-area" id="authArea">
-    <a class="auth-btn" id="discordLoginBtn" href="#">دخول ديسكورد</a>
-    <button class="auth-btn" id="adminLoginShortcut">دخول الإدارة</button>
+    <a class="auth-btn" id="discordLoginBtn" href="#">تسجيل الدخول بديسكورد</a>
   </div>
 </header>
 
@@ -214,35 +220,16 @@ select option{background:#0e1a2c}
 <section id="meetings" class="page">
   <h2>◷ الاجتماعات</h2>
   <div class="card"><p>أيام الاجتماعات المعتمدة: <b>الأحد والثلاثاء والخميس</b>.</p></div>
-  <div class="card" style="margin-top:16px">
-    <div id="meetingFormNotice" class="status">سجّل الدخول كإداري لإدارة الاجتماعات.</div>
-    <form id="meetingForm" hidden>
-      <div class="field"><label>عنوان الاجتماع</label><input id="meetingTitle" required maxlength="120"></div>
-      <div class="field"><label>اليوم</label><select id="meetingDay"><option>الأحد</option><option>الثلاثاء</option><option>الخميس</option></select></div>
-      <div class="field"><label>التاريخ</label><input id="meetingDate" type="date" required></div>
-      <div class="field"><label>الوقت</label><input id="meetingTime" type="time" required></div>
-      <div class="field"><label>ملاحظات</label><textarea id="meetingNotes"></textarea></div>
-      <button class="btn primary" type="submit">حفظ الاجتماع</button>
-    </form>
-    <div id="meetingsList"></div>
-  </div>
+  <div id="meetingsList" style="margin-top:16px"></div>
 </section>
 
 <section id="admin" class="page">
   <h2>⚙ لوحة الإدارة</h2>
-  <div id="configNotice" class="status error" hidden>لم يتم إعداد Supabase.</div>
 
   <div id="loginPanel" class="card">
     <h3>تسجيل دخول الإدارة</h3>
-    <p class="small">سجّل دخولك بحساب ديسكورد، ولو كنت إدارياً ستفتح لك اللوحة تلقائياً.</p>
+    <p class="small">سجّل دخولك بحساب ديسكورد للإدارة.</p>
     <a class="btn primary" id="discordLoginAdminBtn" href="#">دخول بديسكورد</a>
-    <hr style="border-color:var(--line);opacity:.4;margin:16px 0">
-    <form id="loginForm">
-      <div class="field"><label>البريد الإلكتروني (احتياطي)</label><input id="email" type="email" required autocomplete="username"></div>
-      <div class="field"><label>كلمة المرور</label><input id="password" type="password" required autocomplete="current-password"></div>
-      <button class="btn" type="submit">تسجيل الدخول الاحتياطي</button>
-    </form>
-    <div id="loginMessage" class="status">الدخول للحسابات المضافة للإدارة فقط.</div>
   </div>
 
   <div id="adminPanel" hidden>
@@ -254,12 +241,9 @@ select option{background:#0e1a2c}
 
     <div class="tabs" style="margin-top:16px">
       <button class="tab-btn active" data-tab="overview">نظرة عامة</button>
-      <button class="tab-btn" data-tab="admins">الإداريين</button>
       <button class="tab-btn" data-tab="violations">المخالفات</button>
       <button class="tab-btn" data-tab="meetings">الاجتماعات</button>
       <button class="tab-btn" data-tab="updates">التحديثات</button>
-      <button class="tab-btn" data-tab="announce">التنبيهات</button>
-      <button class="tab-btn" data-tab="invites">الدعوات</button>
       <button class="tab-btn" data-tab="settings">إعدادات الموقع</button>
       <button class="tab-btn" data-tab="logs">سجل الإجراءات</button>
     </div>
@@ -267,37 +251,11 @@ select option{background:#0e1a2c}
     <div class="admin-pane active" data-pane="overview">
       <div class="card">
         <h3>📊 إحصائيات</h3>
-        <div id="statsArea" class="grid">
-          <div class="card"><b>الإداريين</b><p id="statAdmins">0</p></div>
+        <div class="grid">
           <div class="card"><b>المخالفات</b><p id="statViolations">0</p></div>
           <div class="card"><b>الاجتماعات</b><p id="statMeetings">0</p></div>
           <div class="card"><b>التحديثات</b><p id="statUpdates">0</p></div>
         </div>
-      </div>
-    </div>
-
-    <div class="admin-pane" data-pane="admins">
-      <div class="card">
-        <h3>➕ إضافة إداري</h3>
-        <form id="addAdminForm">
-          <div class="field"><label>Discord ID</label><input id="newAdminDiscordId" placeholder="123456789012345678" required></div>
-          <div class="field"><label>الاسم الظاهر</label><input id="newAdminName" required></div>
-          <div class="field"><label>الصلاحية</label>
-            <select id="newAdminRole">
-              <option value="owner">مالك (owner)</option>
-              <option value="upper">عليا (upper)</option>
-              <option value="middle">وسط (middle)</option>
-              <option value="viewer">للاطلاع فقط (viewer)</option>
-            </select>
-          </div>
-          <button class="btn primary" type="submit">إضافة</button>
-        </form>
-        <div id="addAdminMsg" class="status"></div>
-      </div>
-      <div class="card" style="margin-top:16px">
-        <h3>👥 الإداريين الحاليين</h3>
-        <button class="btn small" id="refreshAdmins">تحديث</button>
-        <div id="adminsList"></div>
       </div>
     </div>
 
@@ -314,9 +272,6 @@ select option{background:#0e1a2c}
               <option>إساءة لفظية</option>
               <option>إزعاج متكرر</option>
               <option>مخالفة القوانين</option>
-              <option>نشر روابط غير مصرح بها</option>
-              <option>استغلال الصلاحيات</option>
-              <option>إهمال المهام</option>
               <option>أخرى</option>
             </select>
           </div>
@@ -325,7 +280,6 @@ select option{background:#0e1a2c}
               <option>تنبيه</option>
               <option>إنذار</option>
               <option>إنذار نهائي</option>
-              <option>إحالة للمالك</option>
               <option>سحب رتبة</option>
             </select>
           </div>
@@ -336,22 +290,32 @@ select option{background:#0e1a2c}
       </div>
       <div class="card" style="margin-top:16px">
         <h3>📋 السجلات</h3>
-        <button class="btn small" id="refreshViolations">تحديث</button>
         <div id="violationsList"></div>
       </div>
     </div>
 
     <div class="admin-pane" data-pane="meetings">
       <div class="card">
-        <h3>📅 الاجتماعات</h3>
-        <button class="btn small" id="refreshMeetings">تحديث</button>
+        <h3>➕ إضافة اجتماع</h3>
+        <form id="meetingForm">
+          <div class="field"><label>عنوان الاجتماع</label><input id="meetingTitle" required></div>
+          <div class="field"><label>اليوم</label><select id="meetingDay"><option>الأحد</option><option>الثلاثاء</option><option>الخميس</option></select></div>
+          <div class="field"><label>التاريخ</label><input id="meetingDate" type="date" required></div>
+          <div class="field"><label>الوقت</label><input id="meetingTime" type="time" required></div>
+          <div class="field"><label>ملاحظات</label><textarea id="meetingNotes"></textarea></div>
+          <button class="btn primary" type="submit">حفظ الاجتماع</button>
+        </form>
+        <div id="meetingFormNotice" class="status"></div>
+      </div>
+      <div class="card" style="margin-top:16px">
+        <h3>📅 الاجتماعات الحالية</h3>
         <div id="meetingsListAdmin"></div>
       </div>
     </div>
 
     <div class="admin-pane" data-pane="updates">
       <div class="card">
-        <h3>➕ إضافة تحديث جديد</h3>
+        <h3>➕ إضافة تحديث</h3>
         <form id="updateForm">
           <div class="field"><label>عنوان التحديث</label><input id="updateTitle" required></div>
           <div class="field"><label>النسخة (اختياري)</label><input id="updateVersion" placeholder="v1.0"></div>
@@ -362,40 +326,8 @@ select option{background:#0e1a2c}
         <div id="updateMsg" class="status"></div>
       </div>
       <div class="card" style="margin-top:16px">
-        <h3>📋 التحديثات السابقة</h3>
+        <h3>📋 التحديثات الحالية</h3>
         <div id="updatesAdminList"></div>
-      </div>
-    </div>
-
-    <div class="admin-pane" data-pane="announce">
-      <div class="card">
-        <h3>📢 إضافة تنبيه</h3>
-        <form id="announceForm">
-          <div class="field"><label>العنوان</label><input id="announceTitle" required></div>
-          <div class="field"><label>النص</label><textarea id="announceContent" required></textarea></div>
-          <div class="field"><label>رقم روم Discord (اختياري)</label><input id="announceChannel" placeholder="1234567890"></div>
-          <button class="btn primary" type="submit">إرسال</button>
-        </form>
-        <div id="announceMsg" class="status"></div>
-      </div>
-      <div class="card" style="margin-top:16px">
-        <h3>📋 التنبيهات السابقة</h3>
-        <div id="announceList"></div>
-      </div>
-    </div>
-
-    <div class="admin-pane" data-pane="invites">
-      <div class="card">
-        <h3>🎟️ إضافة دعوة</h3>
-        <form id="inviteForm">
-          <div class="field"><label>كود الدعوة / الرابط</label><input id="inviteCode" required></div>
-          <button class="btn primary" type="submit">إضافة</button>
-        </form>
-        <div id="inviteMsg" class="status"></div>
-      </div>
-      <div class="card" style="margin-top:16px">
-        <h3>📋 الدعوات</h3>
-        <div id="invitesList"></div>
       </div>
     </div>
 
@@ -403,14 +335,13 @@ select option{background:#0e1a2c}
       <div class="card">
         <h3>⚙️ إعدادات الموقع</h3>
         <form id="settingsForm">
-          <div class="field"><label>اسم السيرفر (يظهر فوق)</label><input id="settingServerName"></div>
+          <div class="field"><label>اسم السيرفر</label><input id="settingServerName"></div>
           <div class="field"><label>رابط الدعوة</label><input id="settingInvite"></div>
-          <div class="field"><label>عنوان الترحيب الرئيسي (Hero Title)</label><input id="settingHeroTitle"></div>
+          <div class="field"><label>عنوان الترحيب</label><input id="settingHeroTitle"></div>
           <div class="field"><label>الترحيب الفرعي</label><input id="settingHeroSubtitle"></div>
           <div class="field"><label>وصف الترحيب</label><textarea id="settingHeroDesc"></textarea></div>
-          <div class="field"><label>رابط صورة الشعار</label><input id="settingLogo" placeholder="https://..."></div>
-          <hr style="border-color:var(--line);opacity:.4;margin:16px 0">
-          <div class="field"><label>🎨 لون خلفية الموقع</label>
+          <div class="field"><label>رابط صورة الشعار</label><input id="settingLogo"></div>
+          <div class="field"><label>🎨 لون الخلفية</label>
             <select id="settingTheme">
               <option value="default">الأصلي (الأزرق الثلجي)</option>
               <option value="dark">أسود (Dark)</option>
@@ -428,11 +359,9 @@ select option{background:#0e1a2c}
     <div class="admin-pane" data-pane="logs">
       <div class="card">
         <h3>📜 سجل الإجراءات</h3>
-        <button class="btn small" id="refreshLogs">تحديث</button>
         <div id="logsList"></div>
       </div>
     </div>
-
   </div>
 </section>
 
@@ -456,22 +385,9 @@ function navigate(pageId){
   if(pageId==="meetings") loadMeetings();
   if(pageId==="updates") loadUpdates();
 }
+document.querySelectorAll("[data-page]").forEach(btn=>btn.addEventListener("click",()=>navigate(btn.dataset.page)));
 
-document.querySelectorAll("[data-page]").forEach(btn=>{
-  btn.addEventListener("click",()=>navigate(btn.dataset.page));
-});
-
-$("adminLoginShortcut").addEventListener("click", ()=>{
-  const saved = localStorage.getItem("discordUser");
-  if (saved) {
-    const user = JSON.parse(saved);
-    showDiscordUser(user);
-    navigate("admin");
-  } else {
-    document.getElementById("discordLoginBtn").click();
-  }
-});
-
+/* ====== الثلج ====== */
 (function(){
   const canvas=$("snow"), ctx=canvas.getContext("2d");
   let w=0,h=0,flakes=[];
@@ -502,6 +418,7 @@ $("adminLoginShortcut").addEventListener("click", ()=>{
 
 setTimeout(()=>{ const s=$("splash"); if(s){ s.classList.add("hide"); setTimeout(()=>s.remove(),700);} }, 1800);
 
+/* ====== قنوات الصوت ====== */
 const voiceLinks=[
 "https://discord.com/channels/1567148826580623420/1567709265555234920",
 "https://discord.com/channels/1567148826580623420/1567709673480519770",
@@ -543,55 +460,47 @@ async function loadSettings(){
   const {data} = await db.from("site_settings").select("*");
   if(!data) return;
   data.forEach(s=>{
-    if(s.key==="discord_server_name"){
-      $("topLogo").textContent = s.value || "TOOR SERVER";
-    }
-    if(s.key==="discord_invite"){
-      $("serverInviteBtn").href = s.value || "https://discord.gg/6wTUZDdzu6";
-      $("discordLink").href = s.value || "https://discord.gg/6wTUZDdzu6";
-      $("settingInvite").value = s.value || "";
-    }
-    if(s.key==="hero_title") { $("heroTitle").textContent = s.value || "TOOR"; $("settingHeroTitle").value = s.value || ""; }
-    if(s.key==="hero_subtitle") { $("heroSubtitle").textContent = s.value || ""; $("settingHeroSubtitle").value = s.value || ""; }
-    if(s.key==="hero_desc") { $("heroDesc").textContent = s.value || ""; $("settingHeroDesc").value = s.value || ""; }
-    if(s.key==="site_logo") {
-      if(s.value && s.value.trim()){
-        $("siteLogo").innerHTML = `<img src="${s.value}" style="max-height:90px;border-radius:14px">`;
-      }
+    if(s.key==="discord_server_name"){ $("topLogo").textContent = s.value || "TOOR SERVER"; $("settingServerName").value = s.value || ""; }
+    if(s.key==="discord_invite"){ $("serverInviteBtn").href = s.value || "https://discord.gg/6wTUZDdzu6"; $("discordLink").href = s.value || "https://discord.gg/6wTUZDdzu6"; $("settingInvite").value = s.value || ""; }
+    if(s.key==="hero_title"){ $("heroTitle").textContent = s.value || "TOOR"; $("settingHeroTitle").value = s.value || ""; }
+    if(s.key==="hero_subtitle"){ $("heroSubtitle").textContent = s.value || ""; $("settingHeroSubtitle").value = s.value || ""; }
+    if(s.key==="hero_desc"){ $("heroDesc").textContent = s.value || ""; $("settingHeroDesc").value = s.value || ""; }
+    if(s.key==="site_logo"){
+      if(s.value && s.value.trim()) $("siteLogo").innerHTML = `<img src="${s.value}" style="max-height:90px;border-radius:14px">`;
       $("settingLogo").value = s.value || "";
     }
-    if(s.key==="site_theme") {
-      applyTheme(s.value || "default");
-      $("settingTheme").value = s.value || "default";
-    }
+    if(s.key==="site_theme"){ applyTheme(s.value || "default"); $("settingTheme").value = s.value || "default"; }
   });
 }
 
 $("settingsForm").addEventListener("submit", async e=>{
   e.preventDefault();
-  if(!canManage()) return;
-  await db.from("site_settings").upsert({key:"discord_server_name", value:$("settingServerName").value.trim()});
-  await db.from("site_settings").upsert({key:"discord_invite", value:$("settingInvite").value.trim()});
-  await db.from("site_settings").upsert({key:"hero_title", value:$("settingHeroTitle").value.trim()});
-  await db.from("site_settings").upsert({key:"hero_subtitle", value:$("settingHeroSubtitle").value.trim()});
-  await db.from("site_settings").upsert({key:"hero_desc", value:$("settingHeroDesc").value.trim()});
-  await db.from("site_settings").upsert({key:"site_logo", value:$("settingLogo").value.trim()});
-  await db.from("site_settings").upsert({key:"site_theme", value:$("settingTheme").value});
-  applyTheme($("settingTheme").value);
+  const settings = {
+    discord_server_name: $("settingServerName").value.trim(),
+    discord_invite: $("settingInvite").value.trim(),
+    hero_title: $("settingHeroTitle").value.trim(),
+    hero_subtitle: $("settingHeroSubtitle").value.trim(),
+    hero_desc: $("settingHeroDesc").value.trim(),
+    site_logo: $("settingLogo").value.trim(),
+    site_theme: $("settingTheme").value
+  };
+  for(const key in settings){
+    await db.from("site_settings").upsert({key, value: settings[key]});
+  }
+  applyTheme(settings.site_theme);
   showMessage("settingsMsg","تم الحفظ ✅","ok");
-  await logAction("تعديل إعدادات الموقع", "", "");
+  await logAction("تعديل إعدادات", "", "");
   loadSettings();
 });
 
+/* ====== الإحصائيات ====== */
 async function loadStats(){
   if(!db || !state.admin) return;
-  const [a,v,m,n] = await Promise.all([
-    db.from("admin_users").select("user_id",{count:"exact",head:true}),
+  const [v,m,n] = await Promise.all([
     db.from("violations").select("id",{count:"exact",head:true}),
     db.from("meetings").select("id",{count:"exact",head:true}),
     db.from("updates").select("id",{count:"exact",head:true})
   ]);
-  $("statAdmins").textContent = a.count ?? 0;
   $("statViolations").textContent = v.count ?? 0;
   $("statMeetings").textContent = m.count ?? 0;
   $("statUpdates").textContent = n.count ?? 0;
@@ -601,16 +510,10 @@ async function loadStats(){
 async function loadUpdates(){
   const list=$("updatesList"); if(!list) return;
   list.replaceChildren();
-  if(!db) return;
   const {data,error} = await db.from("updates").select("*").order("created_at",{ascending:false});
-  if(error || !data || !data.length){
-    list.innerHTML = '<div class="card"><p>لا توجد تحديثات حالياً.</p></div>';
-    return;
-  }
+  if(error || !data || !data.length){ list.innerHTML = '<div class="card"><p>لا توجد تحديثات حالياً.</p></div>'; return; }
   data.forEach(u=>{
-    const card = document.createElement("div");
-    card.className = "card";
-    card.style.marginTop = "14px";
+    const card = document.createElement("div"); card.className = "card"; card.style.marginTop = "14px";
     card.innerHTML = `
       ${u.version ? `<span class="badge">${u.version}</span>` : ""}
       <h3 style="margin-top:8px">${u.title}</h3>
@@ -621,25 +524,21 @@ async function loadUpdates(){
     list.append(card);
   });
 }
-
 $("updateForm").addEventListener("submit", async e=>{
   e.preventDefault();
-  if(!canManage()){ showMessage("updateMsg","ليست لديك صلاحية.","error"); return; }
   const {error}=await db.from("updates").insert({
     title:$("updateTitle").value.trim(),
     version:$("updateVersion").value.trim() || null,
     content:$("updateContent").value.trim(),
     image_url:$("updateImage").value.trim() || null,
-    created_by: state.user?.id || null
+    created_by: null
   });
   if(error){ showMessage("updateMsg","تعذر الحفظ.","error"); return; }
   showMessage("updateMsg","تم الحفظ ✅","ok");
   $("updateForm").reset();
   await logAction("إضافة تحديث", $("updateTitle").value, "");
-  loadUpdates();
-  loadUpdatesAdmin();
+  loadUpdates(); loadUpdatesAdmin();
 });
-
 async function loadUpdatesAdmin(){
   const list=$("updatesAdminList"); if(!list) return;
   list.replaceChildren();
@@ -648,361 +547,129 @@ async function loadUpdatesAdmin(){
   data.forEach(u=>{
     const div=document.createElement("div"); div.className="item";
     div.innerHTML = `<b>${u.title}</b> ${u.version ? `<span class="badge">${u.version}</span>` : ""}<p class="small">${u.content || ''}</p>`;
-    if(canManage()){
-      const b=document.createElement("button"); b.className="btn small danger"; b.textContent="حذف";
-      b.onclick=async ()=>{
-        await db.from("updates").delete().eq("id",u.id);
-        await logAction("حذف تحديث", u.title, "");
-        loadUpdates(); loadUpdatesAdmin();
-      };
-      div.append(b);
-    }
-    list.append(div);
+    const b=document.createElement("button"); b.className="btn small danger"; b.textContent="حذف";
+    b.onclick=async ()=>{
+      await db.from("updates").delete().eq("id",u.id);
+      await logAction("حذف تحديث", u.title, "");
+      loadUpdates(); loadUpdatesAdmin();
+    };
+    div.append(b); list.append(div);
   });
 }
 
+/* ====== التابات ====== */
 document.querySelectorAll(".tab-btn").forEach(btn=>{
   btn.addEventListener("click", ()=>{
     document.querySelectorAll(".tab-btn").forEach(b=>b.classList.remove("active"));
     btn.classList.add("active");
     const tab=btn.dataset.tab;
-    document.querySelectorAll(".admin-pane").forEach(p=>{
-      p.classList.toggle("active", p.dataset.pane===tab);
-    });
+    document.querySelectorAll(".admin-pane").forEach(p=>p.classList.toggle("active", p.dataset.pane===tab));
     if(tab==="overview") loadStats();
-    if(tab==="admins") loadAdmins();
     if(tab==="violations") loadViolations();
     if(tab==="meetings") loadMeetingsAdmin();
     if(tab==="updates") loadUpdatesAdmin();
-    if(tab==="announce") loadAnnouncements();
-    if(tab==="invites") loadInvites();
     if(tab==="settings") loadSettings();
     if(tab==="logs") loadLogs();
   });
 });
 
-async function verifyAdmin(user){
-  const {data,error}=await db.from("admin_users").select("*").eq("user_id",user.id).maybeSingle();
-  if(error) throw error;
-  if(!data || !data.active) throw new Error("هذا الحساب غير مضاف للإدارة أو تم تعطيله.");
-  state.user=user; state.admin=data;
-  $("loginPanel").hidden=true;
-  $("adminPanel").hidden=false;
-  $("adminIdentity").textContent=(data.display_name||user.email)+" — الصلاحية: "+data.role;
-  $("meetingForm").hidden=!canManage();
-  $("meetingFormNotice").textContent=canManage()?"يمكنك إدارة الاجتماعات.":"صلاحيتك للاطلاع فقط.";
-  await loadAll();
-}
-
-$("loginForm").addEventListener("submit", async e=>{
-  e.preventDefault();
-  if(!db) return;
-  showMessage("loginMessage","جارٍ تسجيل الدخول...");
-  const {data,error}=await db.auth.signInWithPassword({
-    email: $("email").value.trim(),
-    password: $("password").value
-  });
-  if(error){ showMessage("loginMessage","تعذر تسجيل الدخول. تحقق من البيانات.","error"); return; }
-  try { await verifyAdmin(data.user); showMessage("loginMessage","تم تسجيل الدخول.","ok"); }
-  catch(err){ await db.auth.signOut(); showMessage("loginMessage",err.message,"error"); }
-});
-
-$("logoutBtn").addEventListener("click", async ()=>{
-  if(db) await db.auth.signOut();
-  localStorage.removeItem("discordUser");
-  state.user=null; state.admin=null;
-  $("adminPanel").hidden=true; $("loginPanel").hidden=false; $("meetingForm").hidden=true;
-  showMessage("loginMessage","تم تسجيل الخروج.");
-  location.reload();
-});
-
-async function restoreSession(){
-  if(!db) return;
-  const {data}=await db.auth.getSession();
-  if(data.session){
-    try { await verifyAdmin(data.session.user); }
-    catch(err){ await db.auth.signOut(); }
-  }
-}
-if(db) restoreSession();
-
 async function loadAll(){
   await loadStats();
-  await loadAdmins();
   await loadViolations();
   await loadMeetingsAdmin();
   await loadUpdatesAdmin();
-  await loadAnnouncements();
-  await loadInvites();
   await loadSettings();
   await loadLogs();
 }
 
-async function loadAdmins(){
-  const list=$("adminsList"); list.replaceChildren();
-  const {data,error}=await db.from("admin_users").select("*").order("created_at",{ascending:false});
-  if(error){ list.textContent="تعذر التحميل."; return; }
-  if(!data || !data.length){ list.textContent="لا يوجد إداريون."; return; }
-  data.forEach(a=>{
-    const div=document.createElement("div"); div.className="item";
-    div.innerHTML = `
-      <b>${a.display_name || a.user_id}</b>
-      <span class="badge ${a.role === 'viewer' ? 'member' : 'admin'}">${a.role}</span>
-      <span class="badge ${a.active ? 'admin' : 'closed'}">${a.active ? 'نشط' : 'معطل'}</span>
-      <p class="small">Discord ID: ${a.discord_id || '—'}</p>
-    `;
-    if(canManage()){
-      const btns=document.createElement("div"); btns.className="item-actions";
-      if(a.active){
-        const d=document.createElement("button"); d.className="btn small danger"; d.textContent="تعطيل";
-        d.onclick=()=>toggleAdmin(a.user_id,false); btns.append(d);
-      } else {
-        const e=document.createElement("button"); e.className="btn small"; e.textContent="تفعيل";
-        e.onclick=()=>toggleAdmin(a.user_id,true); btns.append(e);
-      }
-      const x=document.createElement("button"); x.className="btn small danger"; x.textContent="حذف";
-      x.onclick=()=>{ if(confirm("تأكيد الحذف؟")) deleteAdmin(a.user_id); };
-      btns.append(x); div.append(btns);
-    }
-    list.append(div);
-  });
-}
-async function toggleAdmin(uid,active){
-  if(!canManage()) return;
-  await db.from("admin_users").update({active}).eq("user_id",uid);
-  await logAction("تعديل إداري", uid, active?"تفعيل":"تعطيل");
-  loadAdmins();
-}
-async function deleteAdmin(uid){
-  if(!canManage()) return;
-  await db.from("admin_users").delete().eq("user_id",uid);
-  await logAction("حذف إداري", uid, "");
-  loadAdmins();
-}
-$("refreshAdmins").addEventListener("click", loadAdmins);
-
-$("addAdminForm").addEventListener("submit", async e=>{
-  e.preventDefault();
-  if(!canManage()){ showMessage("addAdminMsg","ليست لديك صلاحية.","error"); return; }
-  showMessage("addAdminMsg","جاري الإضافة...");
-  const discordId=$("newAdminDiscordId").value.trim();
-  const name=$("newAdminName").value.trim();
-  const role=$("newAdminRole").value;
-  const {error}=await db.from("admin_users").insert({
-    user_id: crypto.randomUUID(), display_name:name, role:role, active:true, discord_id:discordId
-  });
-  if(error){ showMessage("addAdminMsg","تعذر الإضافة: "+error.message,"error"); return; }
-  showMessage("addAdminMsg","تمت الإضافة ✅","ok");
-  $("addAdminForm").reset();
-  await logAction("إضافة إداري", name, role);
-  loadAdmins();
-});
-
+/* ====== المخالفات ====== */
 $("violationForm").addEventListener("submit", async e=>{
   e.preventDefault();
-  if(!canManage()){ showMessage("violationMessage","ليست لديك صلاحية.","error"); return; }
   const {error}=await db.from("violations").insert({
-    subject:$("subject").value.trim(),
-    category:$("category").value,
-    violation_type:$("violationType").value,
-    action_taken:$("actionTaken").value,
-    details:$("details").value.trim(),
-    created_by:state.user?.id || null, status:"open"
+    subject:$("subject").value.trim(), category:$("category").value,
+    violation_type:$("violationType").value, action_taken:$("actionTaken").value,
+    details:$("details").value.trim(), created_by:null, status:"open"
   });
   if(error){ showMessage("violationMessage","تعذر الحفظ.","error"); return; }
   showMessage("violationMessage","تم الحفظ ✅","ok");
   $("violationForm").reset();
-  await logAction("إضافة مخالفة", $("subject").value, $("violationType").value);
+  await logAction("إضافة مخالفة", $("subject").value, "");
   loadViolations();
 });
-
-$("refreshViolations").addEventListener("click", loadViolations);
-
 async function loadViolations(){
   const list=$("violationsList"); list.replaceChildren();
   const {data,error}=await db.from("violations").select("*").order("created_at",{ascending:false});
-  if(error){ list.textContent="تعذر التحميل."; return; }
-  if(!data.length){ list.textContent="لا توجد سجلات."; return; }
+  if(error || !data.length){ list.textContent="لا توجد سجلات."; return; }
   data.forEach(v=>{
     const box=document.createElement("div"); box.className="item";
-    box.innerHTML = `
-      <b>${v.subject}</b> — ${v.violation_type}
-      <span class="badge ${v.category === 'admin' ? 'admin' : 'member'}">${v.category === 'admin' ? 'إداري' : 'عضو'}</span>
-      <span class="badge ${v.status === 'closed' ? 'closed' : ''}">${v.status === 'closed' ? 'مغلق' : 'مفتوح'}</span>
-      <p class="small">الإجراء: ${v.action_taken || '—'} ${v.details ? ' · ' + v.details : ''}</p>
-    `;
-    if(canManage()){
-      const acts=document.createElement("div"); acts.className="item-actions";
-      const tog=document.createElement("button"); tog.className="btn small";
-      tog.textContent=v.status==="closed"?"إعادة فتح":"إغلاق";
-      tog.onclick=async ()=>{
-        await db.from("violations").update({status: v.status==="closed"?"open":"closed"}).eq("id",v.id);
-        loadViolations();
-      };
-      const del=document.createElement("button"); del.className="btn small danger"; del.textContent="حذف";
-      del.onclick=async ()=>{
-        if(confirm("تأكيد الحذف؟")){
-          await db.from("violations").delete().eq("id",v.id);
-          await logAction("حذف مخالفة", v.subject, v.violation_type);
-          loadViolations();
-        }
-      };
-      acts.append(tog, del); box.append(acts);
-    }
-    list.append(box);
+    box.innerHTML = `<b>${v.subject}</b> — ${v.violation_type} <span class="badge ${v.status === 'closed' ? 'closed' : ''}">${v.status === 'closed' ? 'مغلق' : 'مفتوح'}</span><p class="small">الإجراء: ${v.action_taken || '—'} ${v.details ? ' · ' + v.details : ''}</p>`;
+    const acts=document.createElement("div"); acts.className="item-actions";
+    const tog=document.createElement("button"); tog.className="btn small"; tog.textContent=v.status==="closed"?"إعادة فتح":"إغلاق";
+    tog.onclick=async ()=>{ await db.from("violations").update({status: v.status==="closed"?"open":"closed"}).eq("id",v.id); loadViolations(); };
+    const del=document.createElement("button"); del.className="btn small danger"; del.textContent="حذف";
+    del.onclick=async ()=>{ if(confirm("تأكيد الحذف؟")){ await db.from("violations").delete().eq("id",v.id); loadViolations(); } };
+    acts.append(tog, del); box.append(acts); list.append(box);
   });
 }
 
+/* ====== الاجتماعات ====== */
 async function loadMeetings(){
-  const list=$("meetingsList"); list.replaceChildren();
-  if(!db){ list.textContent="غير مهيأ."; return; }
+  const list=$("meetingsList"); if(!list) return;
+  list.replaceChildren();
   const {data,error}=await db.from("meetings").select("*").order("meeting_date",{ascending:true});
-  if(error){ list.textContent="تعذر التحميل."; return; }
-  if(!data.length){ list.textContent="لا توجد اجتماعات."; return; }
+  if(error || !data.length){ list.innerHTML='<div class="card"><p>لا توجد اجتماعات.</p></div>'; return; }
   data.forEach(m=>{
-    const div=document.createElement("div"); div.className="item";
+    const div=document.createElement("div"); div.className="item card";
     div.innerHTML = `<b>${m.title}</b><p class="small">${[m.meeting_day,m.meeting_date,m.meeting_time,m.notes].filter(Boolean).join(' · ')}</p>`;
     list.append(div);
   });
 }
 async function loadMeetingsAdmin(){
-  const list=$("meetingsListAdmin"); list.replaceChildren();
+  const list=$("meetingsListAdmin"); if(!list) return;
+  list.replaceChildren();
   const {data,error}=await db.from("meetings").select("*").order("meeting_date",{ascending:true});
-  if(error){ list.textContent="تعذر التحميل."; return; }
-  if(!data.length){ list.textContent="لا توجد اجتماعات."; return; }
+  if(error || !data.length){ list.textContent="لا توجد اجتماعات."; return; }
   data.forEach(m=>{
     const div=document.createElement("div"); div.className="item";
     div.innerHTML = `<b>${m.title}</b><p class="small">${[m.meeting_day,m.meeting_date,m.meeting_time,m.notes].filter(Boolean).join(' · ')}</p>`;
-    if(canManage()){
-      const b=document.createElement("button"); b.className="btn small danger"; b.textContent="حذف";
-      b.onclick=async ()=>{
-        await db.from("meetings").delete().eq("id",m.id);
-        await logAction("حذف اجتماع", m.title, "");
-        loadMeetingsAdmin();
-      };
-      div.append(b);
-    }
-    list.append(div);
+    const b=document.createElement("button"); b.className="btn small danger"; b.textContent="حذف";
+    b.onclick=async ()=>{ await db.from("meetings").delete().eq("id",m.id); await logAction("حذف اجتماع", m.title, ""); loadMeetingsAdmin(); loadMeetings(); };
+    div.append(b); list.append(div);
   });
 }
-$("refreshMeetings").addEventListener("click", loadMeetingsAdmin);
-
 $("meetingForm").addEventListener("submit", async e=>{
   e.preventDefault();
-  if(!canManage()) return;
   const {error}=await db.from("meetings").insert({
-    title:$("meetingTitle").value.trim(),
-    meeting_day:$("meetingDay").value,
-    meeting_date:$("meetingDate").value,
-    meeting_time:$("meetingTime").value,
-    notes:$("meetingNotes").value.trim(),
-    created_by:state.user?.id || null
+    title:$("meetingTitle").value.trim(), meeting_day:$("meetingDay").value,
+    meeting_date:$("meetingDate").value, meeting_time:$("meetingTime").value,
+    notes:$("meetingNotes").value.trim(), created_by:null
   });
   if(error){ showMessage("meetingFormNotice","تعذر الحفظ.","error"); return; }
   $("meetingForm").reset();
   showMessage("meetingFormNotice","تم حفظ الاجتماع ✅","ok");
   await logAction("إضافة اجتماع", $("meetingTitle").value, "");
-  loadMeetings();
-  loadMeetingsAdmin();
+  loadMeetingsAdmin(); loadMeetings();
 });
 
-$("announceForm").addEventListener("submit", async e=>{
-  e.preventDefault();
-  if(!canManage()){ showMessage("announceMsg","ليست لديك صلاحية.","error"); return; }
-  const {error}=await db.from("announcements").insert({
-    title:$("announceTitle").value.trim(),
-    content:$("announceContent").value.trim(),
-    target_channel:$("announceChannel").value.trim() || null,
-    send_discord:true, created_by:state.user?.id || null
-  });
-  if(error){ showMessage("announceMsg","تعذر الحفظ.","error"); return; }
-  showMessage("announceMsg","تم حفظ التنبيه ✅","ok");
-  $("announceForm").reset();
-  await logAction("إضافة تنبيه", $("announceTitle").value, "");
-  loadAnnouncements();
-});
-async function loadAnnouncements(){
-  const list=$("announceList"); list.replaceChildren();
-  const {data,error}=await db.from("announcements").select("*").order("created_at",{ascending:false});
-  if(error){ list.textContent="تعذر التحميل."; return; }
-  if(!data.length){ list.textContent="لا توجد تنبيهات."; return; }
-  data.forEach(a=>{
-    const div=document.createElement("div"); div.className="item";
-    div.innerHTML = `<b>${a.title}</b><p class="small">${a.content || ''}</p>`;
-    if(canManage()){
-      const b=document.createElement("button"); b.className="btn small danger"; b.textContent="حذف";
-      b.onclick=async ()=>{
-        await db.from("announcements").delete().eq("id",a.id);
-        await logAction("حذف تنبيه", a.title, "");
-        loadAnnouncements();
-      };
-      div.append(b);
-    }
-    list.append(div);
-  });
-}
-
-$("inviteForm").addEventListener("submit", async e=>{
-  e.preventDefault();
-  if(!canManage()){ showMessage("inviteMsg","ليست لديك صلاحية.","error"); return; }
-  const {error}=await db.from("invites").insert({
-    code:$("inviteCode").value.trim(),
-    created_by:state.user?.id || null
-  });
-  if(error){ showMessage("inviteMsg","تعذر الإضافة.","error"); return; }
-  showMessage("inviteMsg","تمت الإضافة ✅","ok");
-  $("inviteForm").reset();
-  await logAction("إضافة دعوة", $("inviteCode").value, "");
-  loadInvites();
-});
-async function loadInvites(){
-  const list=$("invitesList"); list.replaceChildren();
-  const {data,error}=await db.from("invites").select("*").order("created_at",{ascending:false});
-  if(error){ list.textContent="تعذر التحميل."; return; }
-  if(!data.length){ list.textContent="لا توجد دعوات."; return; }
-  data.forEach(i=>{
-    const div=document.createElement("div"); div.className="item";
-    div.innerHTML = `<b>${i.code}</b>`;
-    if(canManage()){
-      const b=document.createElement("button"); b.className="btn small danger"; b.textContent="حذف";
-      b.onclick=async ()=>{
-        await db.from("invites").delete().eq("id",i.id);
-        await logAction("حذف دعوة", i.code, "");
-        loadInvites();
-      };
-      div.append(b);
-    }
-    list.append(div);
-  });
-}
-
+/* ====== السجل ====== */
 async function logAction(action, target, details){
-  try {
-    await db.from("action_logs").insert({
-      actor: state.user ? state.user.id : null,
-      action, target, details
-    });
-  } catch(e){ console.error(e); }
+  try { await db.from("action_logs").insert({ actor:null, action, target, details }); } catch(e){ console.error(e); }
 }
 async function loadLogs(){
   const list=$("logsList"); list.replaceChildren();
   const {data,error}=await db.from("action_logs").select("*").order("created_at",{ascending:false}).limit(50);
-  if(error){ list.textContent="تعذر التحميل."; return; }
-  if(!data.length){ list.textContent="لا توجد سجلات."; return; }
+  if(error || !data.length){ list.textContent="لا توجد سجلات."; return; }
   data.forEach(l=>{
     const div=document.createElement("div"); div.className="item";
     div.innerHTML = `<b>${l.action}</b> ${l.target ? '— '+l.target : ''}<p class="small">${l.details || ''}</p>`;
     list.append(div);
   });
 }
-$("refreshLogs").addEventListener("click", loadLogs);
 
 /* ====== تسجيل دخول ديسكورد ====== */
 const DISCORD_CLIENT_ID = "1567172148303372408";
 const DISCORD_REDIRECT = "https://rex34x.github.io/Toor/";
-const discordLoginURL =
-  `https://discord.com/api/oauth2/authorize?client_id=${DISCORD_CLIENT_ID}&redirect_uri=${encodeURIComponent(DISCORD_REDIRECT)}&response_type=code&scope=identify`;
-
+const discordLoginURL = `https://discord.com/api/oauth2/authorize?client_id=${DISCORD_CLIENT_ID}&redirect_uri=${encodeURIComponent(DISCORD_REDIRECT)}&response_type=code&scope=identify`;
 $("discordLoginBtn").href = discordLoginURL;
 $("discordLoginAdminBtn").href = discordLoginURL;
 
@@ -1012,11 +679,7 @@ if (code) {
   (async () => {
     const res = await fetch("https://hffuizqmgrdzlfnyzcej.supabase.co/functions/v1/discord-auth", {
       method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        "apikey": SUPABASE_ANON_KEY,
-        "Authorization": "Bearer " + SUPABASE_ANON_KEY
-      },
+      headers: { "Content-Type": "application/json", "apikey": SUPABASE_ANON_KEY, "Authorization": "Bearer " + SUPABASE_ANON_KEY },
       body: JSON.stringify({ code })
     });
     const user = await res.json();
@@ -1024,53 +687,35 @@ if (code) {
       localStorage.setItem("discordUser", JSON.stringify(user));
       window.history.replaceState({}, document.title, window.location.pathname);
       await showDiscordUser(user);
-    } else {
-      alert("فشل تسجيل الدخول بديسكورد");
-    }
+    } else { alert("فشل تسجيل الدخول بديسكورد"); }
   })();
 }
 
 async function showDiscordUser(user) {
   const area = document.getElementById("authArea");
   area.innerHTML = `
-    <div class="user-chip">
-      ${user.avatar ? `<img src="${user.avatar}" alt="">` : ""}
-      <span>${user.global_name || user.username}</span>
-    </div>
+    <div class="user-chip">${user.avatar ? `<img src="${user.avatar}" alt="">` : ""}<span>${user.global_name || user.username}</span></div>
     <button class="auth-btn" onclick="localStorage.removeItem('discordUser'); location.reload();">خروج</button>
   `;
 
   const ADMIN_ROLE_IDS = {
-    "1582762009005522996": "owner",   // So
-    "1567712564589367346": "middle", // e
-    "1567714916796862686": "middle", // .
+    "1582762009005522996": "owner",
+    "1567712564589367346": "middle",
+    "1567714916796862686": "middle",
   };
 
-  try {
-    const adminRoles = (user.roles || []).filter(r => r in ADMIN_ROLE_IDS);
-    if (adminRoles.length > 0) {
-      const highestRole = ADMIN_ROLE_IDS[adminRoles[0]];
-      state.admin = {
-        display_name: user.global_name || user.username,
-        role: highestRole,
-        active: true,
-        user_id: null,
-      };
-      state.user = { id: null, email: "discord:" + user.id };
+  const adminRoles = (user.roles || []).filter(r => r in ADMIN_ROLE_IDS);
+  if (adminRoles.length > 0) {
+    const highestRole = ADMIN_ROLE_IDS[adminRoles[0]];
+    state.admin = { display_name: user.global_name || user.username, role: highestRole, active: true, user_id: null };
+    state.user = { id: null, email: "discord:" + user.id };
 
-      document.getElementById("loginPanel").hidden = true;
-      document.getElementById("adminPanel").hidden = false;
-      document.getElementById("adminIdentity").textContent =
-        state.admin.display_name + " — الصلاحية: " + state.admin.role;
+    document.getElementById("loginPanel").hidden = true;
+    document.getElementById("adminPanel").hidden = false;
+    document.getElementById("adminIdentity").textContent = state.admin.display_name + " — الصلاحية: " + state.admin.role;
 
-      document.getElementById("meetingForm").hidden = !canManage();
-      document.getElementById("meetingFormNotice").textContent =
-        canManage() ? "يمكنك إدارة الاجتماعات." : "صلاحيتك للاطلاع فقط.";
-
-      await loadAll();
-    }
-  } catch (err) {
-    console.error("admin check error:", err);
+    await loadAll();
+    navigate("admin");
   }
 }
 
