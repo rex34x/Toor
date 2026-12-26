@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>TOOR SERVER</title>
+<title>TOOR SERVER — FANTASY EDITION</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 :root{
@@ -15,22 +15,22 @@
   --muted:#9fb2c8;
   --green:#6ee0a8;
   --red:#ff9aa5;
-  --radius:22px;
+  --radius:24px;
   --accent:#8bc8e9;
   --accent-2:#d9f4ff;
-  --hero-bg:rgba(255,255,255,.06);
+  --hero-bg:rgba(255,255,255,.05);
   --hero-border:rgba(255,255,255,.18);
-  --support-bg:rgba(8,16,30,.75);
+  --support-bg:rgba(8,16,30,.6);
   --support-border:rgba(190,225,255,.35);
   --support-header-bg:rgba(169,234,255,.12);
   --support-icon:#061320;
   --text-primary:#f6fbff;
   --text-secondary:#9fb2c8;
   --card-bg:rgba(255,255,255,.05);
-  --bg-grad:radial-gradient(1200px 800px at 10% 5%,#123a5e 0,transparent 45%),radial-gradient(1000px 700px at 90% 95%,#17305a 0,transparent 50%),linear-gradient(155deg,#03060e,#07101f 45%,#050912);
-  --glass-bg:rgba(255,255,255,.06);
+  --bg-grad:radial-gradient(1400px 900px at 10% 0%,#1a4a75 0,transparent 45%),radial-gradient(1200px 800px at 95% 100%,#1d3a72 0,transparent 50%),linear-gradient(155deg,#03060e,#07101f 45%,#050912);
+  --glass-bg:rgba(255,255,255,.05);
   --glass-border:rgba(255,255,255,.18);
-  --glass-blur:22px;
+  --glass-blur:24px;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -38,7 +38,8 @@ body{
   margin:0;min-height:100vh;color:var(--text-primary);
   font-family:Tahoma,Arial,sans-serif;
   background:var(--bg-grad);
-  background-attachment:fixed;transition:background .5s ease,color .3s ease;
+  background-attachment:fixed;transition:background .6s ease,color .4s ease;
+  overflow-x:hidden;
 }
 body.bg-image{background-size:cover;background-position:center;background-attachment:fixed}
 body.no-animations *{animation:none!important;transition:none!important}
@@ -48,121 +49,278 @@ a{text-decoration:none;color:inherit}
 #snow{position:fixed;inset:0;z-index:0;pointer-events:none}
 #splash{position:fixed;inset:0;z-index:200;display:grid;place-items:center;text-align:center;background:radial-gradient(circle at center,#0b1a30,#04070f 70%);transition:opacity .6s}
 #splash.hide{opacity:0;visibility:hidden}
-#splash h1{font-size:clamp(50px,10vw,110px);letter-spacing:14px;color:var(--ice);text-shadow:0 0 30px #74cfff}
-.snowman{font-size:80px;display:block;animation:bob 2.2s infinite}
-@keyframes bob{50%{transform:translateY(-14px)}}
-#skipSplash{position:fixed;top:18px;left:18px;z-index:250;padding:12px 20px;border-radius:16px;background:linear-gradient(135deg,var(--accent),var(--accent-2));border:1px solid var(--line-strong);color:#061320;font-size:14px;font-weight:bold;cursor:pointer;display:flex;align-items:center;gap:8px;box-shadow:0 8px 30px rgba(139,200,233,.4);backdrop-filter:blur(10px);transition:.3s}
-#skipSplash:hover{transform:scale(1.05);box-shadow:0 12px 40px rgba(139,200,233,.6)}
-#skipSplash .icon{width:26px;height:26px;border-radius:8px;background:rgba(255,255,255,.35);display:grid;place-items:center;font-size:14px}
+#splash h1{font-size:clamp(60px,12vw,130px);letter-spacing:16px;color:var(--ice);text-shadow:0 0 40px #74cfff,0 0 100px #5bb7ff;font-weight:900}
+.snowman{font-size:90px;display:block;animation:bob 2.4s infinite;filter:drop-shadow(0 0 20px rgba(140,220,255,.6))}
+@keyframes bob{50%{transform:translateY(-16px)}}
+#skipSplash{position:fixed;top:20px;left:20px;z-index:250;padding:14px 24px;border-radius:18px;background:linear-gradient(135deg,var(--accent),var(--accent-2));border:1px solid var(--line-strong);color:#061320;font-size:15px;font-weight:bold;cursor:pointer;display:flex;align-items:center;gap:10px;box-shadow:0 10px 40px rgba(139,200,233,.5);backdrop-filter:blur(12px);transition:.3s}
+#skipSplash:hover{transform:scale(1.06);box-shadow:0 14px 50px rgba(139,200,233,.7)}
+#skipSplash .icon{width:28px;height:28px;border-radius:10px;background:rgba(255,255,255,.35);display:grid;place-items:center;font-size:15px}
 #maintenanceScreen{position:fixed;inset:0;z-index:500;background:linear-gradient(135deg,#2b0a0a,#4a1111);color:#fff;display:none;place-items:center;text-align:center;padding:40px}
 #maintenanceScreen.show{display:grid}
 #maintenanceScreen h1{font-size:48px;color:#ff9aa5}
 #maintenanceScreen p{font-size:18px;max-width:600px}
-.topbar{position:relative;z-index:5;margin-top:20px;padding:14px 5%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);background:rgba(6,12,22,.35);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
-.logo{font-weight:900;font-size:24px;letter-spacing:6px;color:var(--ice)}
-.auth-area{display:flex;align-items:center;gap:8px;position:relative}
-.auth-btn{padding:9px 14px;border-radius:12px;border:1px solid var(--line-strong);background:rgba(255,255,255,.05);color:#fff;font-size:13px;transition:.3s;backdrop-filter:blur(10px)}
-.auth-btn:hover{border-color:var(--ice)}
-.user-chip{display:flex;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.08);color:var(--text-primary);border:1px solid var(--line-strong);font-size:13px;font-weight:bold;cursor:pointer;backdrop-filter:blur(10px);transition:.3s}
-.user-chip:hover{border-color:var(--ice)}
-.user-chip img{width:28px;height:28px;border-radius:50%}
-.user-menu{position:absolute;top:100%;left:0;margin-top:8px;background:var(--support-bg);border:1px solid var(--support-border);border-radius:16px;padding:14px;min-width:230px;box-shadow:0 20px 60px rgba(0,0,0,.6);display:none;z-index:100;backdrop-filter:blur(var(--glass-blur));-webkit-backdrop-filter:blur(var(--glass-blur))}
+
+/* الهيدر الفخم */
+.topbar{
+  position:relative;z-index:5;margin-top:24px;padding:18px 5%;
+  display:flex;align-items:center;justify-content:space-between;
+  border-bottom:1px solid var(--line);
+  background:linear-gradient(90deg,rgba(6,12,22,.4),rgba(6,12,22,.15));
+  backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+  box-shadow:0 10px 40px rgba(0,0,0,.25);
+}
+.logo{
+  font-weight:900;font-size:26px;letter-spacing:8px;color:var(--ice);
+  text-shadow:0 0 24px rgba(169,234,255,.6);
+}
+.auth-area{display:flex;align-items:center;gap:10px;position:relative}
+.auth-btn{
+  padding:11px 18px;border-radius:14px;border:1px solid var(--line-strong);
+  background:rgba(255,255,255,.05);color:#fff;font-size:13.5px;transition:.3s;
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+}
+.auth-btn:hover{border-color:var(--ice);box-shadow:0 0 20px rgba(169,234,255,.35)}
+.user-chip{
+  display:flex;align-items:center;gap:10px;padding:7px 16px 7px 8px;
+  border-radius:999px;background:rgba(255,255,255,.08);color:var(--text-primary);
+  border:1px solid var(--line-strong);font-size:14px;font-weight:bold;
+  cursor:pointer;backdrop-filter:blur(12px);transition:.3s;
+}
+.user-chip:hover{border-color:var(--ice);box-shadow:0 0 24px rgba(169,234,255,.35)}
+.user-chip img{width:34px;height:34px;border-radius:50%;border:2px solid var(--accent);object-fit:cover}
+.user-chip .avatar-placeholder{width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.12);display:grid;place-items:center;font-size:16px}
+
+/* قائمة الحساب */
+.user-menu{
+  position:absolute;top:100%;left:0;margin-top:10px;
+  background:var(--support-bg);border:1px solid var(--support-border);
+  border-radius:18px;padding:18px;min-width:260px;box-shadow:0 25px 70px rgba(0,0,0,.65);
+  display:none;z-index:100;backdrop-filter:blur(var(--glass-blur));-webkit-backdrop-filter:blur(var(--glass-blur));
+}
 .user-menu.open{display:block;animation:fadeUp .25s ease}
-.user-menu .u-name{font-weight:bold;color:var(--ice);margin-bottom:4px}
-.user-menu .u-role{font-size:12px;color:var(--gold);margin-bottom:10px}
-.user-menu button{width:100%;padding:8px;border-radius:10px;background:rgba(255,255,255,.05);border:1px solid var(--line);color:var(--text-primary);font-size:13px;margin-top:6px}
-.user-menu button:hover{border-color:var(--ice)}
-#notifBell{position:relative;padding:9px 14px;border-radius:12px;border:1px solid var(--line-strong);background:rgba(255,255,255,.05);color:#fff;font-size:16px;cursor:pointer;backdrop-filter:blur(10px)}
-#notifBell .dot{position:absolute;top:-4px;right:-4px;background:var(--red);color:#fff;font-size:10px;padding:2px 6px;border-radius:999px;font-weight:bold}
-#toorDock{position:fixed;z-index:80;bottom:16px;left:50%;transform:translateX(-50%);display:flex;gap:6px;padding:8px 12px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid var(--line-strong);backdrop-filter:blur(26px);-webkit-backdrop-filter:blur(26px);box-shadow:0 0 40px rgba(120,210,255,.18),0 18px 50px rgba(0,0,0,.55)}
-#toorDock button{width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.04);color:#eaf8ff;font-size:17px;display:grid;place-items:center;transition:.25s}
-#toorDock button:hover,#toorDock button.active{background:rgba(169,234,255,.18);border-color:var(--ice);box-shadow:0 0 22px rgba(169,234,255,.45);transform:translateY(-3px)}
-#navMenu{position:fixed;z-index:90;bottom:76px;left:50%;transform:translateX(-50%) translateY(10px);display:none;flex-direction:column;gap:4px;padding:10px;border-radius:18px;background:var(--support-bg);border:1px solid var(--line-strong);backdrop-filter:blur(var(--glass-blur));-webkit-backdrop-filter:blur(var(--glass-blur));box-shadow:0 20px 60px rgba(0,0,0,.6);min-width:180px}
+.user-menu .u-head{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.user-menu .u-head img{width:48px;height:48px;border-radius:50%;border:2px solid var(--accent);object-fit:cover}
+.user-menu .u-head .u-name{font-weight:bold;color:var(--ice);font-size:15px}
+.user-menu .u-head .u-role{font-size:12px;color:var(--gold)}
+.user-menu button{
+  width:100%;padding:10px;border-radius:12px;background:rgba(255,255,255,.05);
+  border:1px solid var(--line);color:var(--text-primary);font-size:13.5px;margin-top:8px;
+  transition:.2s;
+}
+.user-menu button:hover{border-color:var(--ice);background:rgba(169,234,255,.10)}
+
+#notifBell{
+  position:relative;padding:11px 16px;border-radius:14px;
+  border:1px solid var(--line-strong);background:rgba(255,255,255,.05);
+  color:#fff;font-size:17px;cursor:pointer;backdrop-filter:blur(12px);
+}
+#notifBell:hover{border-color:var(--ice)}
+#notifBell .dot{
+  position:absolute;top:-4px;right:-4px;background:var(--red);color:#fff;
+  font-size:10px;padding:2px 6px;border-radius:999px;font-weight:bold;
+}
+
+/* الشريط السفلي الزجاجي (بدون أبيض) */
+#toorDock{
+  position:fixed;z-index:80;bottom:18px;left:50%;transform:translateX(-50%);
+  display:flex;gap:8px;padding:10px 16px;border-radius:999px;
+  background:rgba(8,16,30,.55);
+  border:1px solid var(--line-strong);
+  backdrop-filter:blur(28px) saturate(180%);
+  -webkit-backdrop-filter:blur(28px) saturate(180%);
+  box-shadow:0 0 45px rgba(120,210,255,.20),0 22px 60px rgba(0,0,0,.6);
+}
+#toorDock button{
+  width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.18);
+  background:rgba(255,255,255,.04);color:#eaf8ff;font-size:18px;
+  display:grid;place-items:center;transition:.25s;
+}
+#toorDock button:hover,#toorDock button.active{
+  background:rgba(169,234,255,.20);border-color:var(--ice);
+  box-shadow:0 0 24px rgba(169,234,255,.50);transform:translateY(-3px);
+}
+
+/* القائمة المنسدلة */
+#navMenu{
+  position:fixed;z-index:90;bottom:84px;left:50%;transform:translateX(-50%) translateY(10px);
+  display:none;flex-direction:column;gap:4px;padding:12px;border-radius:20px;
+  background:var(--support-bg);border:1px solid var(--line-strong);
+  backdrop-filter:blur(var(--glass-blur));-webkit-backdrop-filter:blur(var(--glass-blur));
+  box-shadow:0 25px 70px rgba(0,0,0,.65);min-width:200px;
+}
 #navMenu.open{display:flex;animation:fadeUp .25s ease}
 @keyframes fadeUp{from{opacity:0;transform:translateX(-50%) translateY(20px)}to{opacity:1;transform:translateX(-50%) translateY(0)}}
-#navMenu button{background:transparent;border:0;color:#eaf8ff;text-align:right;padding:10px 12px;border-radius:10px;font-size:14px;display:flex;align-items:center;gap:8px}
-#navMenu button:hover{background:rgba(169,234,255,.12)}
-#supportBtn{position:fixed;z-index:90;left:16px;bottom:90px;width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent-2));color:var(--support-icon);border:0;font-size:22px;box-shadow:0 8px 30px rgba(139,200,233,.5);cursor:pointer;transition:.3s}
-#supportBtn:hover{transform:scale(1.05)}
-#supportModal{position:fixed;z-index:95;left:16px;bottom:150px;width:min(340px,calc(100vw - 32px));display:none;flex-direction:column;border-radius:16px;overflow:hidden;background:var(--support-bg);border:1px solid var(--support-border);box-shadow:0 20px 60px rgba(0,0,0,.6);backdrop-filter:blur(var(--glass-blur));-webkit-backdrop-filter:blur(var(--glass-blur))}
+#navMenu button{
+  background:transparent;border:0;color:#eaf8ff;text-align:right;
+  padding:11px 14px;border-radius:11px;font-size:14px;display:flex;align-items:center;gap:8px;
+  transition:.2s;
+}
+#navMenu button:hover{background:rgba(169,234,255,.14)}
+
+/* الدعم */
+#supportBtn{
+  position:fixed;z-index:90;left:18px;bottom:96px;width:56px;height:56px;border-radius:50%;
+  background:linear-gradient(135deg,var(--accent),var(--accent-2));color:var(--support-icon);
+  border:0;font-size:24px;box-shadow:0 10px 36px rgba(139,200,233,.55);cursor:pointer;transition:.3s;
+}
+#supportBtn:hover{transform:scale(1.08)}
+#supportModal{
+  position:fixed;z-index:95;left:18px;bottom:160px;width:min(360px,calc(100vw - 36px));
+  display:none;flex-direction:column;border-radius:18px;overflow:hidden;
+  background:var(--support-bg);border:1px solid var(--support-border);
+  box-shadow:0 25px 70px rgba(0,0,0,.65);backdrop-filter:blur(var(--glass-blur));-webkit-backdrop-filter:blur(var(--glass-blur));
+}
 #supportModal.open{display:flex;animation:fadeUp .25s ease}
-#supportModal header{padding:12px;background:var(--support-header-bg);display:flex;justify-content:space-between;align-items:center}
-#supportModal header b{color:var(--ice);font-size:14px}
+#supportModal header{padding:14px;background:var(--support-header-bg);display:flex;justify-content:space-between;align-items:center}
+#supportModal header b{color:var(--ice);font-size:15px}
 #supportModal header button{background:transparent;border:0;color:#fff;font-size:18px}
-#supportModal .s-body{padding:12px;display:flex;flex-direction:column;gap:8px;max-height:360px;overflow-y:auto}
-.support-msg{padding:8px 12px;border-radius:12px;margin:4px 0;font-size:13px;line-height:1.6;max-width:85%}
-.support-msg.user{background:rgba(169,234,255,.15);border:1px solid rgba(169,234,255,.4);margin-left:auto;text-align:right}
-.support-msg.admin{background:rgba(110,224,168,.15);border:1px solid rgba(110,224,168,.4);margin-right:auto;text-align:left}
-.support-msg small{display:block;opacity:.6;font-size:10px;margin-top:3px}
+#supportModal .s-body{padding:14px;display:flex;flex-direction:column;gap:8px;max-height:360px;overflow-y:auto}
+.support-msg{padding:10px 14px;border-radius:14px;margin:4px 0;font-size:13.5px;line-height:1.7;max-width:85%}
+.support-msg.user{background:rgba(169,234,255,.18);border:1px solid rgba(169,234,255,.45);margin-left:auto;text-align:right}
+.support-msg.admin{background:rgba(110,224,168,.18);border:1px solid rgba(110,224,168,.45);margin-right:auto;text-align:left}
+.support-msg small{display:block;opacity:.65;font-size:10.5px;margin-top:3px}
 .support-thread{max-height:250px;overflow-y:auto;margin-bottom:10px}
-#sendSupport{padding:12px;border-radius:12px;background:linear-gradient(120deg,var(--accent-2),var(--accent));color:#061320;font-weight:700;border:0;width:100%;cursor:pointer;transition:.3s}
+#sendSupport{
+  padding:13px;border-radius:14px;background:linear-gradient(120deg,var(--accent-2),var(--accent));
+  color:#061320;font-weight:800;border:0;width:100%;cursor:pointer;transition:.3s;font-size:14px;
+}
 #sendSupport:hover{transform:scale(1.02)}
-.container{position:relative;z-index:2;max-width:1200px;margin:34px auto;padding:0 18px 130px}
+
+.container{position:relative;z-index:2;max-width:1200px;margin:38px auto;padding:0 18px 140px}
 .page{display:none}
-.page.active{display:block;animation:fade .45s ease}
-@keyframes fade{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
-h2{color:var(--ice);font-size:clamp(22px,3vw,30px);font-weight:800;margin-top:0}
-h3{color:var(--gold);font-size:19px;margin-top:0}
-p{line-height:1.9}
-.small{font-size:13px;color:var(--muted)}
-.hero{min-height:480px;display:grid;place-items:center;text-align:center;padding:38px 22px;border-radius:34px;border:1px solid var(--hero-border);background:var(--hero-bg);box-shadow:0 30px 90px rgba(0,0,0,.55);overflow:hidden;position:relative;backdrop-filter:blur(var(--glass-blur));-webkit-backdrop-filter:blur(var(--glass-blur))}
-.hero.solid{background:var(--hero-bg);backdrop-filter:none;-webkit-backdrop-filter:none}
-.hero h1{font-size:clamp(56px,11vw,116px);letter-spacing:12px;margin:10px 0;color:#f0fbff;font-weight:900;text-shadow:0 0 22px rgba(169,234,255,.75),0 0 70px rgba(91,183,255,.55)}
-.hero h2{justify-content:center;color:#e9f8ff}
-.hero p{color:#c2d5e7}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
-.card{position:relative;overflow:hidden;padding:20px;border-radius:var(--radius);background:var(--card-bg);border:1px solid var(--line);backdrop-filter:blur(var(--glass-blur));-webkit-backdrop-filter:blur(var(--glass-blur));box-shadow:0 16px 44px rgba(0,0,0,.32);transition:.35s}
-.card:hover{transform:translateY(-4px);border-color:rgba(169,234,255,.55)}
-.actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:20px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid var(--line-strong);background:rgba(255,255,255,.05);color:var(--text-primary);padding:11px 18px;border-radius:13px;font-size:14px;transition:.2s;backdrop-filter:blur(8px)}
-.btn:hover{border-color:var(--ice);background:rgba(169,234,255,.10);transform:translateY(-2px)}
-.btn.primary{background:linear-gradient(120deg,var(--accent-2),var(--accent));color:#061320;border:0;font-weight:800}
+.page.active{display:block;animation:fade .5s ease}
+@keyframes fade{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+h2{color:var(--ice);font-size:clamp(24px,3vw,34px);font-weight:900;margin-top:0;letter-spacing:1px}
+h3{color:var(--gold);font-size:20px;margin-top:0}
+p{line-height:1.95}
+.small{font-size:13.5px;color:var(--muted)}
+
+/* Hero فخم */
+.hero{
+  min-height:500px;display:grid;place-items:center;text-align:center;
+  padding:44px 24px;border-radius:38px;border:1px solid var(--hero-border);
+  background:var(--hero-bg);
+  box-shadow:0 35px 100px rgba(0,0,0,.6), inset 0 0 60px rgba(120,200,255,.06);
+  overflow:hidden;position:relative;
+  backdrop-filter:blur(var(--glass-blur));-webkit-backdrop-filter:blur(var(--glass-blur));
+}
+.hero.solid{background:linear-gradient(140deg,rgba(24,52,80,.92),rgba(8,14,26,.96));backdrop-filter:none}
+.hero h1{
+  font-size:clamp(60px,12vw,130px);letter-spacing:14px;margin:10px 0;
+  color:#f0fbff;font-weight:900;
+  text-shadow:0 0 26px rgba(169,234,255,.85),0 0 80px rgba(91,183,255,.65);
+}
+.hero h2{justify-content:center;color:#e9f8ff;font-size:clamp(20px,2.8vw,28px)}
+.hero p{color:#c2d5e7;font-size:17px;max-width:620px;margin:8px auto 0}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.card{
+  position:relative;overflow:hidden;padding:22px;border-radius:var(--radius);
+  background:var(--card-bg);border:1px solid var(--line);
+  backdrop-filter:blur(var(--glass-blur));-webkit-backdrop-filter:blur(var(--glass-blur));
+  box-shadow:0 18px 50px rgba(0,0,0,.35);transition:.35s;
+}
+.card:hover{transform:translateY(-5px);border-color:rgba(169,234,255,.6);box-shadow:0 22px 60px rgba(53,190,255,.20)}
+.actions{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:24px}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  border:1px solid var(--line-strong);background:rgba(255,255,255,.05);
+  color:var(--text-primary);padding:12px 20px;border-radius:14px;font-size:14.5px;
+  transition:.25s;backdrop-filter:blur(10px);
+}
+.btn:hover{border-color:var(--ice);background:rgba(169,234,255,.12);transform:translateY(-2px);box-shadow:0 8px 24px rgba(169,234,255,.20)}
+.btn.primary{
+  background:linear-gradient(120deg,var(--accent-2),var(--accent));color:#061320;
+  border:0;font-weight:800;box-shadow:0 10px 30px rgba(139,200,233,.40);
+}
 .btn.danger{color:#ffabb4;border-color:rgba(160,70,90,.7);background:rgba(160,70,90,.08)}
-.btn.small{padding:8px 12px;font-size:12px}
-.field{display:grid;gap:6px;margin:12px 0}
-.field label{font-size:12.5px;color:var(--text-secondary)}
-input,select,textarea{width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--line);color:var(--text-primary);background:rgba(6,14,26,.45);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);outline:none}
-input:focus,select:focus,textarea:focus{border-color:var(--ice);box-shadow:0 0 0 3px rgba(169,234,255,.14)}
-textarea{min-height:90px;resize:vertical}
+.btn.small{padding:9px 14px;font-size:12.5px}
+
+.field{display:grid;gap:7px;margin:14px 0}
+.field label{font-size:13px;color:var(--text-secondary);font-weight:600}
+input,select,textarea{
+  width:100%;padding:13px 15px;border-radius:14px;border:1px solid var(--line);
+  color:var(--text-primary);background:rgba(6,14,26,.55);
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);outline:none;
+  transition:.2s;
+}
+input:focus,select:focus,textarea:focus{border-color:var(--ice);box-shadow:0 0 0 4px rgba(169,234,255,.15)}
+textarea{min-height:100px;resize:vertical}
 select option{background:#0e1a2c;color:#f6fbff}
-.status{padding:12px 14px;border-radius:12px;background:rgba(255,255,255,.05);border:1px solid var(--line);color:var(--text-secondary);margin:12px 0;font-size:13.5px}
-.status.error{color:var(--red);border-color:rgba(255,120,140,.35);background:rgba(255,120,140,.06)}
-.status.ok{color:var(--green);border-color:rgba(110,224,168,.35);background:rgba(110,224,168,.06)}
-.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
-.tab-btn{padding:10px 16px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:#fff;font-size:13.5px;backdrop-filter:blur(10px)}
-.tab-btn.active{background:rgba(169,234,255,.18);border-color:var(--ice);font-weight:bold}
+
+.status{padding:13px 16px;border-radius:14px;background:rgba(255,255,255,.05);border:1px solid var(--line);color:var(--text-secondary);margin:14px 0;font-size:14px}
+.status.error{color:var(--red);border-color:rgba(255,120,140,.40);background:rgba(255,120,140,.08)}
+.status.ok{color:var(--green);border-color:rgba(110,224,168,.40);background:rgba(110,224,168,.08)}
+
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.tab-btn{
+  padding:11px 18px;border-radius:13px;border:1px solid var(--line);
+  background:rgba(255,255,255,.05);color:#fff;font-size:13.5px;transition:.2s;
+  backdrop-filter:blur(10px);
+}
+.tab-btn:hover{border-color:var(--ice)}
+.tab-btn.active{background:rgba(169,234,255,.20);border-color:var(--ice);font-weight:bold;box-shadow:0 0 18px rgba(169,234,255,.30)}
 .admin-pane{display:none}
 .admin-pane.active{display:block}
-.item{padding:14px 0;border-bottom:1px solid var(--line);line-height:1.9}
+
+.item{padding:15px 0;border-bottom:1px solid var(--line);line-height:1.9}
 .item:last-child{border-bottom:0}
-.item-actions{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
-.badge{display:inline-block;padding:3px 8px;border-radius:8px;font-size:11px;background:rgba(169,234,255,.15);border:1px solid rgba(169,234,255,.4);color:var(--ice)}
-.badge.admin{background:rgba(110,224,168,.15);border-color:rgba(110,224,168,.4);color:var(--green)}
-.badge.member{background:rgba(255,255,255,.06);border-color:var(--line);color:var(--muted)}
-.badge.closed{background:rgba(255,150,160,.15);border-color:rgba(255,150,160,.4);color:var(--red)}
-.meeting-link{display:inline-block;padding:10px 16px;border-radius:12px;background:linear-gradient(120deg,var(--accent-2),var(--accent));color:#061320;font-weight:700;margin-top:8px}
-#notifBox{position:fixed;top:72px;left:50%;transform:translateX(-50%);z-index:95;display:flex;flex-direction:column;gap:6px;width:min(340px,calc(100vw - 24px))}
-.notif-toast{padding:10px 14px;border-radius:12px;background:linear-gradient(120deg,var(--accent-2),var(--accent));color:#061320;font-weight:700;font-size:13px;box-shadow:0 8px 30px rgba(0,0,0,.4);animation:fadeUp .3s ease;cursor:pointer}
-.visitor-card{display:flex;align-items:center;gap:10px;padding:10px;border-radius:12px;background:rgba(255,255,255,.05);border:1px solid var(--line);margin-bottom:8px;backdrop-filter:blur(10px)}
-.visitor-card img{width:44px;height:44px;border-radius:50%;border:2px solid var(--accent)}
+.item-actions{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.badge{display:inline-block;padding:4px 10px;border-radius:9px;font-size:11px;font-weight:600;background:rgba(169,234,255,.18);border:1px solid rgba(169,234,255,.45);color:var(--ice)}
+.badge.admin{background:rgba(110,224,168,.18);border-color:rgba(110,224,168,.45);color:var(--green)}
+.badge.member{background:rgba(255,255,255,.08);border-color:var(--line);color:var(--muted)}
+.badge.closed{background:rgba(255,150,160,.18);border-color:rgba(255,150,160,.45);color:var(--red)}
+
+.meeting-link{
+  display:inline-block;padding:11px 18px;border-radius:14px;
+  background:linear-gradient(120deg,var(--accent-2),var(--accent));color:#061320;
+  font-weight:800;margin-top:10px;box-shadow:0 8px 24px rgba(139,200,233,.35);
+}
+
+#notifBox{position:fixed;top:80px;left:50%;transform:translateX(-50%);z-index:95;display:flex;flex-direction:column;gap:8px;width:min(360px,calc(100vw - 24px))}
+.notif-toast{
+  padding:13px 18px;border-radius:14px;
+  background:linear-gradient(120deg,var(--accent-2),var(--accent));color:#061320;
+  font-weight:800;font-size:13.5px;box-shadow:0 10px 36px rgba(0,0,0,.5);
+  animation:fadeUp .3s ease;cursor:pointer;
+}
+
+/* الزوار */
+.visitor-card{
+  display:flex;align-items:center;gap:12px;padding:12px;border-radius:14px;
+  background:rgba(255,255,255,.05);border:1px solid var(--line);margin-bottom:10px;
+  backdrop-filter:blur(10px);transition:.25s;
+}
+.visitor-card:hover{border-color:rgba(169,234,255,.5)}
+.visitor-card img{width:48px;height:48px;border-radius:50%;border:2px solid var(--accent);object-fit:cover}
+.visitor-card .avatar-placeholder{width:48px;height:48px;border-radius:50%;background:rgba(255,255,255,.12);display:grid;place-items:center;font-size:20px}
 .visitor-card .info{flex:1}
-.visitor-card .info b{display:block;font-size:14px}
-.visitor-card .info span{font-size:11px;color:var(--muted)}
-.profile-card{display:flex;align-items:center;gap:14px;padding:18px;border-radius:18px;background:rgba(255,255,255,.06);border:1px solid var(--line);margin-bottom:16px;backdrop-filter:blur(16px)}
-.profile-card img{width:64px;height:64px;border-radius:50%;border:3px solid var(--accent)}
-.profile-card .pinfo b{font-size:18px;display:block}
-.profile-card .pinfo span{font-size:12px;color:var(--muted)}
+.visitor-card .info b{display:block;font-size:14.5px}
+.visitor-card .info span{font-size:11.5px;color:var(--muted)}
+
+/* البروفايل */
+.profile-card{
+  display:flex;align-items:center;gap:16px;padding:22px;border-radius:22px;
+  background:rgba(255,255,255,.06);border:1px solid var(--line);
+  margin-bottom:18px;backdrop-filter:blur(16px);
+  box-shadow:0 18px 50px rgba(0,0,0,.3);
+}
+.profile-card img{width:80px;height:80px;border-radius:50%;border:3px solid var(--accent);object-fit:cover}
+.profile-card .avatar-placeholder{width:80px;height:80px;border-radius:50%;border:3px solid var(--accent);background:rgba(255,255,255,.12);display:grid;place-items:center;font-size:32px}
+.profile-card .pinfo b{font-size:20px;display:block;color:var(--ice)}
+.profile-card .pinfo span{font-size:13px;color:var(--gold);display:block;margin-top:4px}
+
 @media(max-width:760px){
-#toorDock{max-width:calc(100vw - 12px);padding:6px 8px;gap:3px}
-#toorDock button{width:36px;height:36px;font-size:15px}
-.topbar{margin-top:10px;padding:12px 4%}
-.logo{font-size:18px;letter-spacing:4px}
-.auth-btn{padding:7px 10px;font-size:11.5px}
-.container{padding-bottom:110px;margin-top:20px}
-.hero{min-height:400px;border-radius:26px}
-.card{padding:16px}
-#supportBtn{left:10px;bottom:82px;width:46px;height:46px;font-size:20px}
-#supportModal{left:10px;bottom:138px}
+#toorDock{max-width:calc(100vw - 16px);padding:8px 10px;gap:4px;bottom:14px}
+#toorDock button{width:38px;height:38px;font-size:16px}
+.topbar{margin-top:14px;padding:14px 4%}
+.logo{font-size:20px;letter-spacing:5px}
+.auth-btn{padding:8px 12px;font-size:12px}
+.container{padding-bottom:120px;margin-top:22px}
+.hero{min-height:420px;border-radius:28px}
+.card{padding:18px}
+#supportBtn{left:12px;bottom:86px;width:50px;height:50px;font-size:22px}
+#supportModal{left:12px;bottom:146px}
 }
 </style>
 </head>
@@ -189,7 +347,7 @@ select option{background:#0e1a2c;color:#f6fbff}
 <section id="home" class="page active">
   <div class="hero" id="heroBox">
     <div>
-      <div id="siteLogo" style="font-size:44px;letter-spacing:10px">❄️ ✦ ☃️ ✦ ❄️</div>
+      <div id="siteLogo" style="font-size:48px;letter-spacing:12px">❄️ ✦ ☃️ ✦ ❄️</div>
       <h1 id="heroTitle">TOOR</h1>
       <h2 id="heroSubtitle">أهلاً بك في TOOR SERVER</h2>
       <p id="heroDesc">مجتمع يجمعنا الاحترام والتعاون والانضباط.</p>
@@ -245,12 +403,10 @@ select option{background:#0e1a2c;color:#f6fbff}
       <p id="adminRoleLabel" class="badge"></p>
       <button id="logoutBtn" class="btn danger small">تسجيل الخروج</button>
     </div>
-    <div class="tabs" style="margin-top:16px" id="adminTabs">
-      <!-- التابات تظهر ديناميكياً حسب الرتبة -->
-    </div>
+    <div class="tabs" style="margin-top:18px" id="adminTabs"></div>
 
     <div id="adminPanes">
-      <!-- نظرة عامة -->
+
       <div class="admin-pane active" data-pane="overview">
         <div class="card"><h3>📊 الإحصائيات</h3>
           <div class="grid">
@@ -262,7 +418,6 @@ select option{background:#0e1a2c;color:#f6fbff}
         </div>
       </div>
 
-      <!-- الواجهة -->
       <div class="admin-pane" data-pane="hero">
         <div class="card"><h3>🎨 الواجهة الرئيسية</h3>
           <form id="heroForm">
@@ -288,7 +443,6 @@ select option{background:#0e1a2c;color:#f6fbff}
         </div>
       </div>
 
-      <!-- الأنيميشن -->
       <div class="admin-pane" data-pane="animation">
         <div class="card"><h3>🎬 إعدادات الأنيميشن</h3>
           <form id="animationForm">
@@ -311,7 +465,6 @@ select option{background:#0e1a2c;color:#f6fbff}
         </div>
       </div>
 
-      <!-- الفعاليات -->
       <div class="admin-pane" data-pane="events">
         <div class="card"><h3>➕ إضافة فعالية</h3>
           <form id="eventForm">
@@ -328,20 +481,17 @@ select option{background:#0e1a2c;color:#f6fbff}
         <div class="card" style="margin-top:16px"><h3>📋 الفعاليات</h3><div id="eventsAdminList"></div></div>
       </div>
 
-      <!-- الزوار -->
       <div class="admin-pane" data-pane="visitors">
         <div class="card"><h3>👥 الزوار</h3>
-          <input id="visitorSearch" placeholder="🔍 ابحث بالاسم أو الـ ID..." style="margin-bottom:10px">
+          <input id="visitorSearch" placeholder="🔍 ابحث بالاسم أو الـ ID..." style="margin-bottom:12px">
           <div id="visitorsList"></div>
         </div>
       </div>
 
-      <!-- الإداريين (العاديين - المالك/نائب) -->
       <div class="admin-pane" data-pane="admins">
         <div class="card"><h3>👥 الإداريين</h3><div id="adminsList"></div></div>
       </div>
 
-      <!-- القوانين -->
       <div class="admin-pane" data-pane="rules">
         <div class="card"><h3>➕ إضافة قانون</h3>
           <form id="ruleForm"><div class="field"><label>العنوان</label><input id="ruleTitle" required></div><div class="field"><label>الوصف</label><textarea id="ruleDesc" required></textarea></div><button class="btn primary" type="submit">إضافة</button></form>
@@ -350,7 +500,6 @@ select option{background:#0e1a2c;color:#f6fbff}
         <div class="card" style="margin-top:16px"><h3>📋 القوانين</h3><div id="rulesAdminList"></div></div>
       </div>
 
-      <!-- الصوت -->
       <div class="admin-pane" data-pane="voices">
         <div class="card"><h3>➕ إضافة قناة صوتية</h3>
           <form id="voiceForm"><div class="field"><label>اسم القناة</label><input id="voiceTitle" required></div><div class="field"><label>الرابط</label><input id="voiceUrl" required></div><button class="btn primary" type="submit">إضافة</button></form>
@@ -359,7 +508,6 @@ select option{background:#0e1a2c;color:#f6fbff}
         <div class="card" style="margin-top:16px"><h3>📋 القنوات</h3><div id="voicesAdminList"></div></div>
       </div>
 
-      <!-- الرتب -->
       <div class="admin-pane" data-pane="ranks">
         <div class="card"><h3>➕ إضافة رتبة</h3>
           <form id="rankForm"><div class="field"><label>اسم الرتبة</label><input id="rankName" required></div><div class="field"><label>الوصف</label><textarea id="rankDesc"></textarea></div><button class="btn primary" type="submit">إضافة</button></form>
@@ -368,7 +516,6 @@ select option{background:#0e1a2c;color:#f6fbff}
         <div class="card" style="margin-top:16px"><h3>📋 الرتب</h3><div id="ranksAdminList"></div></div>
       </div>
 
-      <!-- الروابط -->
       <div class="admin-pane" data-pane="links">
         <div class="card"><h3>➕ إضافة رابط</h3>
           <form id="linkForm"><div class="field"><label>العنوان</label><input id="linkTitle" required></div><div class="field"><label>الوصف</label><textarea id="linkDesc"></textarea></div><div class="field"><label>الرابط</label><input id="linkUrl" required></div><button class="btn primary" type="submit">إضافة</button></form>
@@ -377,7 +524,6 @@ select option{background:#0e1a2c;color:#f6fbff}
         <div class="card" style="margin-top:16px"><h3>📋 الروابط</h3><div id="linksAdminList"></div></div>
       </div>
 
-      <!-- الطاقات -->
       <div class="admin-pane" data-pane="taqat">
         <div class="card"><h3>➕ إضافة بطاقة طاقة</h3>
           <form id="taqatForm"><div class="field"><label>العنوان</label><input id="taqatTitle" required></div><div class="field"><label>الوصف</label><textarea id="taqatDesc" required></textarea></div><div class="field"><label>رابط</label><input id="taqatUrl"></div><button class="btn primary" type="submit">إضافة</button></form>
@@ -386,7 +532,6 @@ select option{background:#0e1a2c;color:#f6fbff}
         <div class="card" style="margin-top:16px"><h3>📋 الطاقات</h3><div id="taqatAdminList"></div></div>
       </div>
 
-      <!-- المخالفات -->
       <div class="admin-pane" data-pane="violations">
         <div class="card"><h3>➕ إضافة مخالفة</h3>
           <form id="violationForm">
@@ -401,7 +546,6 @@ select option{background:#0e1a2c;color:#f6fbff}
         <div class="card" style="margin-top:16px"><h3>📋 السجلات</h3><div id="violationsList"></div></div>
       </div>
 
-      <!-- الاجتماعات -->
       <div class="admin-pane" data-pane="meetings">
         <div class="card"><h3>➕ إضافة اجتماع</h3>
           <form id="meetingForm">
@@ -423,7 +567,6 @@ select option{background:#0e1a2c;color:#f6fbff}
         <div class="card" style="margin-top:16px"><h3>📅 الاجتماعات</h3><div id="meetingsListAdmin"></div></div>
       </div>
 
-      <!-- التحديثات -->
       <div class="admin-pane" data-pane="updates">
         <div class="card"><h3>➕ إضافة تحديث</h3>
           <form id="updateForm">
@@ -438,12 +581,10 @@ select option{background:#0e1a2c;color:#f6fbff}
         <div class="card" style="margin-top:16px"><h3>📋 التحديثات</h3><div id="updatesAdminList"></div></div>
       </div>
 
-      <!-- الدعم -->
       <div class="admin-pane" data-pane="support">
         <div class="card"><h3>💬 الدعم الفني</h3><div id="supportList"></div></div>
       </div>
 
-      <!-- الأقسام -->
       <div class="admin-pane" data-pane="sections">
         <div class="card"><h3>➕ إضافة قسم جديد</h3>
           <form id="sectionForm">
@@ -458,7 +599,6 @@ select option{background:#0e1a2c;color:#f6fbff}
         <div class="card" style="margin-top:16px"><h3>📋 الأقسام</h3><div id="sectionsList"></div></div>
       </div>
 
-      <!-- الإعدادات -->
       <div class="admin-pane" data-pane="settings">
         <div class="card"><h3>⚙️ إعدادات الموقع</h3>
           <form id="settingsForm">
@@ -494,9 +634,6 @@ select option{background:#0e1a2c;color:#f6fbff}
         </div>
       </div>
 
-      <!-- 🔐 الأقسام المحمية (تحتاج كلمة مرور) -->
-
-      <!-- إدارة الإداريين (محمي) -->
       <div class="admin-pane" data-pane="protected_admins">
         <div class="card"><h3>🔐 إدارة الإداريين</h3>
           <div id="protectedAdminsLock">
@@ -510,7 +647,6 @@ select option{background:#0e1a2c;color:#f6fbff}
             <div class="field"><label>الاسم</label><input id="paName"></div>
             <div class="field"><label>الرتبة</label>
               <select id="paRole">
-                <option value="owner">المالك</option>
                 <option value="vice">نائب المالك</option>
                 <option value="manager">المدير</option>
                 <option value="trainee">تحت التدريب</option>
@@ -518,12 +654,11 @@ select option{background:#0e1a2c;color:#f6fbff}
             </div>
             <button class="btn primary" id="paAdd">إعطاء الرتبة</button>
             <div id="paMsg" class="status"></div>
-            <div id="paList" style="margin-top:12px"></div>
+            <div id="paList" style="margin-top:14px"></div>
           </div>
         </div>
       </div>
 
-      <!-- تحديث النظام (محمي) -->
       <div class="admin-pane" data-pane="protected_system">
         <div class="card"><h3>🔐 تحديث النظام</h3>
           <div id="protectedSystemLock">
@@ -555,7 +690,7 @@ select option{background:#0e1a2c;color:#f6fbff}
 </section>
 
 </main>
-<footer style="text-align:center;padding:24px;color:var(--muted);font-size:12px;letter-spacing:2px">TOOR SERVER · COMMUNITY · RESPECT · UNITY</footer>
+<footer style="text-align:center;padding:28px;color:var(--muted);font-size:12.5px;letter-spacing:2px">TOOR SERVER · COMMUNITY · RESPECT · UNITY</footer>
 
 <div id="navMenu"></div>
 <div id="toorDock">
@@ -569,9 +704,9 @@ select option{background:#0e1a2c;color:#f6fbff}
 <div id="supportModal">
   <header><b>الدعم الفني</b><button id="closeSupport">✕</button></header>
   <div class="s-body" id="supportConversation"></div>
-  <div style="padding:10px;border-top:1px solid rgba(255,255,255,.1)">
+  <div style="padding:12px;border-top:1px solid rgba(255,255,255,.1)">
     <textarea id="supportMsg" placeholder="اكتب رسالتك..." style="min-height:60px"></textarea>
-    <button id="sendSupport" style="margin-top:6px">إرسال</button>
+    <button id="sendSupport" style="margin-top:8px">إرسال</button>
   </div>
 </div>
 
@@ -583,6 +718,7 @@ try { db = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY); } catc
 
 const $ = id => document.getElementById(id);
 const state = { user:null, admin:null, notifCount:0, lastNotifId:null, profile:null };
+const PRIMARY_OWNER_DISCORD_ID = "626594050912550912"; // حسابك أنت المالك الأساسي
 
 window.skipSplash = function(){
   const s=$("splash"); if(s){ s.classList.add("hide"); setTimeout(()=>s.remove(),400); }
@@ -638,7 +774,8 @@ async function checkMaintenance(){
   const {data} = await db.from("system_settings").select("*");
   if(!data) return;
   const m = {}; data.forEach(s=>m[s.key]=s.value);
-  if(m.maintenance_mode === "on" && !state.admin){
+  const isAdmin = state.admin && (state.admin.role === "owner" || state.admin.role === "vice");
+  if(m.maintenance_mode === "on" && !isAdmin){
     $("maintenanceText").textContent = m.maintenance_msg || "الموقع تحت الصيانة.";
     $("maintenanceScreen").classList.add("show");
   } else {
@@ -737,18 +874,18 @@ setTimeout(()=>{ if(window.skipSplash) skipSplash(); }, 1800);
 /* ====== الألوان ====== */
 function applyTheme(theme){
   const palettes = {
-    "default": { accent:"#8bc8e9", accent2:"#d9f4ff", heroA:"rgba(24,52,80,.92)", heroB:"rgba(8,14,26,.96)", supBg:"rgba(8,16,30,.75)", supBorder:"rgba(190,225,255,.35)", supHead:"rgba(169,234,255,.12)", supIcon:"#061320", text1:"#f6fbff", text2:"#9fb2c8", card:"rgba(255,255,255,.05)", bg:"radial-gradient(1200px 800px at 10% 5%,#123a5e 0,transparent 45%),radial-gradient(1000px 700px at 90% 95%,#17305a 0,transparent 50%),linear-gradient(155deg,#03060e,#07101f 45%,#050912)", glow:"rgba(139,200,233,.45)", glass:"rgba(255,255,255,.06)", glassBorder:"rgba(255,255,255,.18)" },
-    "black":   { accent:"#888888", accent2:"#e0e0e0", heroA:"rgba(20,20,20,.92)", heroB:"rgba(5,5,5,.96)", supBg:"rgba(15,15,15,.75)", supBorder:"rgba(120,120,120,.4)", supHead:"rgba(200,200,200,.12)", supIcon:"#0a0a0a", text1:"#f0f0f0", text2:"#a0a0a0", card:"rgba(255,255,255,.05)", bg:"linear-gradient(155deg,#000,#0a0a0a 50%,#000)", glow:"rgba(136,136,136,.45)", glass:"rgba(255,255,255,.05)", glassBorder:"rgba(120,120,120,.3)" },
-    "dark":    { accent:"#6a8a9a", accent2:"#d0e0ea", heroA:"rgba(30,40,50,.92)", heroB:"rgba(10,15,20,.96)", supBg:"rgba(20,25,30,.75)", supBorder:"rgba(150,170,190,.4)", supHead:"rgba(180,200,220,.12)", supIcon:"#0a0f14", text1:"#e0e8f0", text2:"#8a9aaa", card:"rgba(255,255,255,.05)", bg:"linear-gradient(155deg,#0a0f15,#141c24 50%,#0a0f15)", glow:"rgba(106,138,154,.45)", glass:"rgba(255,255,255,.05)", glassBorder:"rgba(150,170,190,.3)" },
-    "snow":    { accent:"#5a9bc4", accent2:"#eaf5ff", heroA:"rgba(220,235,250,.85)", heroB:"rgba(190,215,240,.85)", supBg:"rgba(240,248,255,.75)", supBorder:"rgba(90,155,196,.4)", supHead:"rgba(90,155,196,.2)", supIcon:"#061320", text1:"#1a2a3a", text2:"#4a5a6a", card:"rgba(255,255,255,.6)", bg:"linear-gradient(155deg,#dbeaf7,#eef5fc 50%,#cfe3f5)", glow:"rgba(90,155,196,.45)", glass:"rgba(255,255,255,.45)", glassBorder:"rgba(90,155,196,.4)" },
-    "purple":  { accent:"#a56de8", accent2:"#e6d4ff", heroA:"rgba(60,20,100,.92)", heroB:"rgba(20,5,40,.96)", supBg:"rgba(30,10,55,.75)", supBorder:"rgba(165,109,232,.4)", supHead:"rgba(165,109,232,.15)", supIcon:"#1a0528", text1:"#f6f0ff", text2:"#b0a0c8", card:"rgba(165,109,232,.08)", bg:"linear-gradient(155deg,#1a0b2e,#2a1452 50%,#1a0b2e)", glow:"rgba(165,109,232,.45)", glass:"rgba(165,109,232,.08)", glassBorder:"rgba(165,109,232,.35)" },
-    "red":     { accent:"#e84a5a", accent2:"#ffd4d4", heroA:"rgba(90,20,20,.92)", heroB:"rgba(30,5,5,.96)", supBg:"rgba(45,10,10,.75)", supBorder:"rgba(232,74,90,.4)", supHead:"rgba(232,74,90,.15)", supIcon:"#1e0505", text1:"#fff0f0", text2:"#c8a0a0", card:"rgba(232,74,90,.08)", bg:"linear-gradient(155deg,#2b0a0a,#4a1111 50%,#2b0a0a)", glow:"rgba(232,74,90,.45)", glass:"rgba(232,74,90,.08)", glassBorder:"rgba(232,74,90,.35)" },
-    "green":   { accent:"#4ae86a", accent2:"#d4ffd9", heroA:"rgba(20,80,40,.92)", heroB:"rgba(5,30,15,.96)", supBg:"rgba(10,45,20,.75)", supBorder:"rgba(74,232,106,.4)", supHead:"rgba(74,232,106,.15)", supIcon:"#051e0f", text1:"#f0fff4", text2:"#a0c8b0", card:"rgba(74,232,106,.08)", bg:"linear-gradient(155deg,#0a2b15,#11542a 50%,#0a2b15)", glow:"rgba(74,232,106,.45)", glass:"rgba(74,232,106,.08)", glassBorder:"rgba(74,232,106,.35)" },
-    "gold":    { accent:"#e8c24a", accent2:"#fff3c4", heroA:"rgba(80,60,20,.92)", heroB:"rgba(30,20,5,.96)", supBg:"rgba(45,35,10,.75)", supBorder:"rgba(232,194,74,.4)", supHead:"rgba(232,194,74,.15)", supIcon:"#1e1405", text1:"#fffaf0", text2:"#c8b890", card:"rgba(232,194,74,.08)", bg:"linear-gradient(155deg,#2b200a,#544211 50%,#2b200a)", glow:"rgba(232,194,74,.45)", glass:"rgba(232,194,74,.08)", glassBorder:"rgba(232,194,74,.35)" },
-    "blue":    { accent:"#4aa8e8", accent2:"#c4e6ff", heroA:"rgba(20,50,90,.92)", heroB:"rgba(5,15,30,.96)", supBg:"rgba(10,25,45,.75)", supBorder:"rgba(74,168,232,.4)", supHead:"rgba(74,168,232,.15)", supIcon:"#050f1e", text1:"#f0f8ff", text2:"#a0b8d0", card:"rgba(74,168,232,.08)", bg:"linear-gradient(155deg,#0a1a2b,#113654 50%,#0a1a2b)", glow:"rgba(74,168,232,.45)", glass:"rgba(74,168,232,.08)", glassBorder:"rgba(74,168,232,.35)" },
-    "pink":    { accent:"#e84aa0", accent2:"#ffd4ec", heroA:"rgba(90,20,55,.92)", heroB:"rgba(30,5,20,.96)", supBg:"rgba(45,10,30,.75)", supBorder:"rgba(232,74,160,.4)", supHead:"rgba(232,74,160,.15)", supIcon:"#1e0514", text1:"#fff0f8", text2:"#c8a0c0", card:"rgba(232,74,160,.08)", bg:"linear-gradient(155deg,#2b0a1e,#54113a 50%,#2b0a1e)", glow:"rgba(232,74,160,.45)", glass:"rgba(232,74,160,.08)", glassBorder:"rgba(232,74,160,.35)" },
-    "orange":  { accent:"#e8884a", accent2:"#ffe0c4", heroA:"rgba(90,50,20,.92)", heroB:"rgba(30,15,5,.96)", supBg:"rgba(45,25,10,.75)", supBorder:"rgba(232,136,74,.4)", supHead:"rgba(232,136,74,.15)", supIcon:"#1e0f05", text1:"#fff6ee", text2:"#c8b098", card:"rgba(232,136,74,.08)", bg:"linear-gradient(155deg,#2b140a,#542811 50%,#2b140a)", glow:"rgba(232,136,74,.45)", glass:"rgba(232,136,74,.08)", glassBorder:"rgba(232,136,74,.35)" },
-    "cyan":    { accent:"#4ae8d8", accent2:"#c4fff9", heroA:"rgba(20,80,80,.92)", heroB:"rgba(5,30,30,.96)", supBg:"rgba(10,45,45,.75)", supBorder:"rgba(74,232,216,.4)", supHead:"rgba(74,232,216,.15)", supIcon:"#051e1e", text1:"#f0fffe", text2:"#a0c8c8", card:"rgba(74,232,216,.08)", bg:"linear-gradient(155deg,#0a2b2b,#115454 50%,#0a2b2b)", glow:"rgba(74,232,216,.45)", glass:"rgba(74,232,216,.08)", glassBorder:"rgba(74,232,216,.35)" }
+    "default": { accent:"#8bc8e9", accent2:"#d9f4ff", heroA:"rgba(24,52,80,.92)", heroB:"rgba(8,14,26,.96)", supBg:"rgba(8,16,30,.6)", supBorder:"rgba(190,225,255,.35)", supHead:"rgba(169,234,255,.12)", supIcon:"#061320", text1:"#f6fbff", text2:"#9fb2c8", card:"rgba(255,255,255,.05)", bg:"radial-gradient(1400px 900px at 10% 0%,#1a4a75 0,transparent 45%),radial-gradient(1200px 800px at 95% 100%,#1d3a72 0,transparent 50%),linear-gradient(155deg,#03060e,#07101f 45%,#050912)", glow:"rgba(139,200,233,.45)", glass:"rgba(255,255,255,.05)", glassBorder:"rgba(255,255,255,.18)" },
+    "black":   { accent:"#888888", accent2:"#e0e0e0", heroA:"rgba(20,20,20,.92)", heroB:"rgba(5,5,5,.96)", supBg:"rgba(15,15,15,.6)", supBorder:"rgba(120,120,120,.4)", supHead:"rgba(200,200,200,.12)", supIcon:"#0a0a0a", text1:"#f0f0f0", text2:"#a0a0a0", card:"rgba(255,255,255,.05)", bg:"linear-gradient(155deg,#000,#0a0a0a 50%,#000)", glow:"rgba(136,136,136,.45)", glass:"rgba(255,255,255,.05)", glassBorder:"rgba(120,120,120,.3)" },
+    "dark":    { accent:"#6a8a9a", accent2:"#d0e0ea", heroA:"rgba(30,40,50,.92)", heroB:"rgba(10,15,20,.96)", supBg:"rgba(20,25,30,.6)", supBorder:"rgba(150,170,190,.4)", supHead:"rgba(180,200,220,.12)", supIcon:"#0a0f14", text1:"#e0e8f0", text2:"#8a9aaa", card:"rgba(255,255,255,.05)", bg:"linear-gradient(155deg,#0a0f15,#141c24 50%,#0a0f15)", glow:"rgba(106,138,154,.45)", glass:"rgba(255,255,255,.05)", glassBorder:"rgba(150,170,190,.3)" },
+    "snow":    { accent:"#5a9bc4", accent2:"#eaf5ff", heroA:"rgba(220,235,250,.85)", heroB:"rgba(190,215,240,.85)", supBg:"rgba(240,248,255,.6)", supBorder:"rgba(90,155,196,.4)", supHead:"rgba(90,155,196,.2)", supIcon:"#061320", text1:"#1a2a3a", text2:"#4a5a6a", card:"rgba(255,255,255,.6)", bg:"linear-gradient(155deg,#dbeaf7,#eef5fc 50%,#cfe3f5)", glow:"rgba(90,155,196,.45)", glass:"rgba(255,255,255,.45)", glassBorder:"rgba(90,155,196,.4)" },
+    "purple":  { accent:"#a56de8", accent2:"#e6d4ff", heroA:"rgba(60,20,100,.92)", heroB:"rgba(20,5,40,.96)", supBg:"rgba(30,10,55,.6)", supBorder:"rgba(165,109,232,.4)", supHead:"rgba(165,109,232,.15)", supIcon:"#1a0528", text1:"#f6f0ff", text2:"#b0a0c8", card:"rgba(165,109,232,.08)", bg:"linear-gradient(155deg,#1a0b2e,#2a1452 50%,#1a0b2e)", glow:"rgba(165,109,232,.45)", glass:"rgba(165,109,232,.08)", glassBorder:"rgba(165,109,232,.35)" },
+    "red":     { accent:"#e84a5a", accent2:"#ffd4d4", heroA:"rgba(90,20,20,.92)", heroB:"rgba(30,5,5,.96)", supBg:"rgba(45,10,10,.6)", supBorder:"rgba(232,74,90,.4)", supHead:"rgba(232,74,90,.15)", supIcon:"#1e0505", text1:"#fff0f0", text2:"#c8a0a0", card:"rgba(232,74,90,.08)", bg:"linear-gradient(155deg,#2b0a0a,#4a1111 50%,#2b0a0a)", glow:"rgba(232,74,90,.45)", glass:"rgba(232,74,90,.08)", glassBorder:"rgba(232,74,90,.35)" },
+    "green":   { accent:"#4ae86a", accent2:"#d4ffd9", heroA:"rgba(20,80,40,.92)", heroB:"rgba(5,30,15,.96)", supBg:"rgba(10,45,20,.6)", supBorder:"rgba(74,232,106,.4)", supHead:"rgba(74,232,106,.15)", supIcon:"#051e0f", text1:"#f0fff4", text2:"#a0c8b0", card:"rgba(74,232,106,.08)", bg:"linear-gradient(155deg,#0a2b15,#11542a 50%,#0a2b15)", glow:"rgba(74,232,106,.45)", glass:"rgba(74,232,106,.08)", glassBorder:"rgba(74,232,106,.35)" },
+    "gold":    { accent:"#e8c24a", accent2:"#fff3c4", heroA:"rgba(80,60,20,.92)", heroB:"rgba(30,20,5,.96)", supBg:"rgba(45,35,10,.6)", supBorder:"rgba(232,194,74,.4)", supHead:"rgba(232,194,74,.15)", supIcon:"#1e1405", text1:"#fffaf0", text2:"#c8b890", card:"rgba(232,194,74,.08)", bg:"linear-gradient(155deg,#2b200a,#544211 50%,#2b200a)", glow:"rgba(232,194,74,.45)", glass:"rgba(232,194,74,.08)", glassBorder:"rgba(232,194,74,.35)" },
+    "blue":    { accent:"#4aa8e8", accent2:"#c4e6ff", heroA:"rgba(20,50,90,.92)", heroB:"rgba(5,15,30,.96)", supBg:"rgba(10,25,45,.6)", supBorder:"rgba(74,168,232,.4)", supHead:"rgba(74,168,232,.15)", supIcon:"#050f1e", text1:"#f0f8ff", text2:"#a0b8d0", card:"rgba(74,168,232,.08)", bg:"linear-gradient(155deg,#0a1a2b,#113654 50%,#0a1a2b)", glow:"rgba(74,168,232,.45)", glass:"rgba(74,168,232,.08)", glassBorder:"rgba(74,168,232,.35)" },
+    "pink":    { accent:"#e84aa0", accent2:"#ffd4ec", heroA:"rgba(90,20,55,.92)", heroB:"rgba(30,5,20,.96)", supBg:"rgba(45,10,30,.6)", supBorder:"rgba(232,74,160,.4)", supHead:"rgba(232,74,160,.15)", supIcon:"#1e0514", text1:"#fff0f8", text2:"#c8a0c0", card:"rgba(232,74,160,.08)", bg:"linear-gradient(155deg,#2b0a1e,#54113a 50%,#2b0a1e)", glow:"rgba(232,74,160,.45)", glass:"rgba(232,74,160,.08)", glassBorder:"rgba(232,74,160,.35)" },
+    "orange":  { accent:"#e8884a", accent2:"#ffe0c4", heroA:"rgba(90,50,20,.92)", heroB:"rgba(30,15,5,.96)", supBg:"rgba(45,25,10,.6)", supBorder:"rgba(232,136,74,.4)", supHead:"rgba(232,136,74,.15)", supIcon:"#1e0f05", text1:"#fff6ee", text2:"#c8b098", card:"rgba(232,136,74,.08)", bg:"linear-gradient(155deg,#2b140a,#542811 50%,#2b140a)", glow:"rgba(232,136,74,.45)", glass:"rgba(232,136,74,.08)", glassBorder:"rgba(232,136,74,.35)" },
+    "cyan":    { accent:"#4ae8d8", accent2:"#c4fff9", heroA:"rgba(20,80,80,.92)", heroB:"rgba(5,30,30,.96)", supBg:"rgba(10,45,45,.6)", supBorder:"rgba(74,232,216,.4)", supHead:"rgba(74,232,216,.15)", supIcon:"#051e1e", text1:"#f0fffe", text2:"#a0c8c8", card:"rgba(74,232,216,.08)", bg:"linear-gradient(155deg,#0a2b2b,#115454 50%,#0a2b2b)", glow:"rgba(74,232,216,.45)", glass:"rgba(74,232,216,.08)", glassBorder:"rgba(74,232,216,.35)" }
   };
   const p = palettes[theme] || palettes["default"];
   const root = document.documentElement.style;
@@ -772,17 +909,17 @@ function applyTheme(theme){
   let styleEl = document.getElementById(styleId);
   if(!styleEl){ styleEl = document.createElement("style"); styleEl.id = styleId; document.head.appendChild(styleEl); }
   styleEl.textContent = `
-    #skipSplash, #supportBtn, .btn.primary, #sendSupport, .user-chip {
-      box-shadow: 0 8px 30px ${p.glow} !important;
+    #skipSplash, #supportBtn, .btn.primary, #sendSupport {
+      box-shadow: 0 10px 36px ${p.glow} !important;
     }
     #skipSplash:hover, #supportBtn:hover {
-      box-shadow: 0 12px 40px ${p.glow} !important;
+      box-shadow: 0 14px 48px ${p.glow} !important;
     }
     .hero h1 {
-      text-shadow: 0 0 22px ${p.glow}, 0 0 70px ${p.glow} !important;
+      text-shadow: 0 0 26px ${p.glow}, 0 0 80px ${p.glow} !important;
     }
     .card:hover, #toorDock button.active {
-      box-shadow: 0 0 22px ${p.glow} !important;
+      box-shadow: 0 0 24px ${p.glow} !important;
     }
   `;
 }
@@ -837,7 +974,7 @@ async function loadProfile(){
   if(!user){
     $("profileName").textContent = "لم تسجل الدخول";
     $("profileRole").textContent = "سجل دخولك بديسكورد";
-    $("profileAvatarWrap").innerHTML = '<div style="width:64px;height:64px;border-radius:50%;background:#333"></div>';
+    $("profileAvatarWrap").innerHTML = '<div class="avatar-placeholder">👤</div>';
     return;
   }
   const {data} = await db.from("profiles").select("*").eq("discord_id", user.id).maybeSingle();
@@ -845,7 +982,7 @@ async function loadProfile(){
   const avatar = (data && data.avatar_url) || user.avatar;
   $("profileName").textContent = displayName;
   $("profileRole").textContent = state.admin ? "الصلاحية: " + state.admin.role : "عضو";
-  $("profileAvatarWrap").innerHTML = avatar ? `<img src="${avatar}" style="width:64px;height:64px;border-radius:50%;border:3px solid var(--accent)">` : '';
+  $("profileAvatarWrap").innerHTML = avatar ? `<img src="${avatar}">` : '<div class="avatar-placeholder">👤</div>';
   if($("profileNameInput")) $("profileNameInput").value = displayName;
   if($("profileAvatarInput")) $("profileAvatarInput").value = avatar || "";
   if($("profileBioInput")) $("profileBioInput").value = (data && data.bio) || "";
@@ -864,6 +1001,7 @@ $("profileForm").addEventListener("submit", async e=>{
   showMessage("profileMsg","تم الحفظ ✅","ok");
   loadProfile();
   trackVisit();
+  showDiscordUser(user);
 });
 
 /* ====== الزوار ====== */
@@ -902,7 +1040,7 @@ async function loadVisitors(){
   filtered.forEach(v=>{
     const card=document.createElement("div"); card.className="visitor-card";
     card.innerHTML=`
-      ${v.discord_avatar?`<img src="${v.discord_avatar}" alt="">`:`<div style="width:44px;height:44px;border-radius:50%;background:#333"></div>`}
+      ${v.discord_avatar?`<img src="${v.discord_avatar}" alt="">`:`<div class="avatar-placeholder">👤</div>`}
       <div class="info">
         <b>${v.discord_name||"زائر"}</b>
         <span>${v.discord_id||"بدون حساب"} · ${new Date(v.last_seen).toLocaleString('ar-SA')}</span>
@@ -915,8 +1053,8 @@ async function loadVisitors(){
 
 window.giveRole = async (discordId, name)=>{
   if(!discordId){ alert("هذا زائر بدون حساب ديسكورد"); return; }
-  const role = prompt("اكتب الصلاحية (owner / vice / manager / trainee):", "trainee");
-  if(!role || !["owner","vice","manager","trainee"].includes(role)){ alert("رتبة غير صالحة"); return; }
+  const role = prompt("اكتب الصلاحية (vice / manager / trainee):", "trainee");
+  if(!role || !["vice","manager","trainee"].includes(role)){ alert("رتبة غير صالحة"); return; }
   await db.from("admin_users").insert({
     user_id: crypto.randomUUID(), display_name:name, role:role, active:true, discord_id:discordId
   });
@@ -1110,9 +1248,7 @@ function buildAdminTabs(){
     tabsEl.appendChild(b);
   });
 }
-</script>
 
-<script>
 /* ====== القوانين ====== */
 async function loadRules(){
   const list=$("rulesList"); if(!list) return; list.innerHTML="";
@@ -1375,8 +1511,8 @@ async function loadAdmins(){
   (data||[]).forEach(a=>{
     const d=document.createElement("div"); d.className="item";
     d.innerHTML=`<b>${a.display_name||a.user_id}</b> <span class="badge">${a.role}</span> <span class="badge ${a.active?'admin':'closed'}">${a.active?'نشط':'معطل'}</span><p class="small">Discord: ${a.discord_id||'—'}</p>`;
+    list.append(d);
   });
-  list.append(d);
 }
 
 /* ====== المخالفات ====== */
@@ -1514,17 +1650,23 @@ async function loadProtectedAdmins(){
   const list = $("paList"); if(!list) return; list.innerHTML="";
   const {data} = await db.from("admin_users").select("*").order("created_at",{ascending:false});
   (data||[]).forEach(a=>{
+    const isPrimaryOwner = a.is_primary_owner || a.discord_id === PRIMARY_OWNER_DISCORD_ID;
     const d = document.createElement("div"); d.className="item";
-    d.innerHTML = `<b>${a.display_name||a.user_id}</b> <span class="badge">${a.role}</span> <span class="badge ${a.active?'admin':'closed'}">${a.active?'نشط':'معطل'}</span><p class="small">Discord: ${a.discord_id||'—'}</p>`;
-    const btn = document.createElement("button"); btn.className="btn small danger"; btn.textContent="🚫 إزالة الرتبة";
-    btn.onclick = async ()=>{
-      if(a.role === "owner"){ alert("لا يمكن إزالة رتبة المالك!"); return; }
-      if(!confirm("إزالة الرتبة من هذا الشخص؟")) return;
-      await db.from("admin_users").delete().eq("user_id",a.user_id);
-      loadProtectedAdmins();
-      loadAdmins();
-    };
-    d.append(btn); list.append(d);
+    d.innerHTML = `<b>${a.display_name||a.user_id}</b> <span class="badge">${a.role}</span> <span class="badge ${a.active?'admin':'closed'}">${a.active?'نشط':'معطل'}</span>${isPrimaryOwner?' <span class="badge admin">👑 مالك أساسي</span>':''}<p class="small">Discord: ${a.discord_id||'—'}</p>`;
+    if(!isPrimaryOwner && a.role !== "owner"){
+      const btn = document.createElement("button"); btn.className="btn small danger"; btn.textContent="🚫 إزالة الرتبة";
+      btn.onclick = async ()=>{
+        if(!confirm("إزالة الرتبة من هذا الشخص؟")) return;
+        await db.from("admin_users").delete().eq("user_id",a.user_id);
+        loadProtectedAdmins();
+        loadAdmins();
+      };
+      d.append(btn);
+    } else {
+      const note = document.createElement("p"); note.className="small"; note.textContent = isPrimaryOwner ? "👑 المالك الأساسي — لا يمكن حذفه" : "🔒 المالك — محمي";
+      d.append(note);
+    }
+    list.append(d);
   });
 }
 
@@ -1606,7 +1748,7 @@ async function showDiscordUser(user){
   const displayName = (prof && prof.display_name) || user.global_name || user.username;
   const avatar = (prof && prof.avatar_url) || user.avatar;
 
-  area.innerHTML=`<div class="user-chip" onclick="toggleUserMenu()">${avatar?`<img src="${avatar}" alt="">`:""}<span>${displayName}</span></div><div class="user-menu" id="userMenu"><div class="u-name">${displayName}</div><div class="u-role" id="userRoleTxt">عضو</div><button onclick="navigate('profile'); toggleUserMenu();">👤 ملفي الشخصي</button><button onclick="localStorage.removeItem('discordUser'); localStorage.removeItem('visitor_id'); location.reload();">🚪 تسجيل الخروج</button></div>`;
+  area.innerHTML=`<div class="user-chip" onclick="toggleUserMenu()">${avatar?`<img src="${avatar}" alt="">`:`<div class="avatar-placeholder">👤</div>`}<span>${displayName}</span></div><div class="user-menu" id="userMenu"><div class="u-head">${avatar?`<img src="${avatar}" alt="">`:`<div class="avatar-placeholder">👤</div>`}<div><div class="u-name">${displayName}</div><div class="u-role" id="userRoleTxt">عضو</div></div></div><button onclick="navigate('profile'); toggleUserMenu();">👤 ملفي الشخصي</button><button onclick="localStorage.removeItem('discordUser'); localStorage.removeItem('visitor_id'); location.reload();">🚪 تسجيل الخروج</button></div>`;
 
   trackVisit();
 
