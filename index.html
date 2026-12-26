@@ -18,14 +18,15 @@
   --radius:22px;
   --accent:#8bc8e9;
   --accent-2:#d9f4ff;
-  --hero-bg:linear-gradient(140deg,rgba(24,52,80,.92),rgba(8,14,26,.96));
-  --support-bg:rgba(8,16,30,.97);
+  --hero-bg:rgba(255,255,255,.06);
+  --hero-border:rgba(255,255,255,.18);
+  --support-bg:rgba(8,16,30,.92);
   --support-border:rgba(190,225,255,.35);
   --support-header-bg:rgba(169,234,255,.12);
   --support-icon:#061320;
   --text-primary:#f6fbff;
   --text-secondary:#9fb2c8;
-  --card-bg:linear-gradient(150deg,rgba(255,255,255,.09),rgba(255,255,255,.03));
+  --card-bg:rgba(255,255,255,.05);
   --bg-grad:radial-gradient(1200px 800px at 10% 5%,#123a5e 0,transparent 45%),radial-gradient(1000px 700px at 90% 95%,#17305a 0,transparent 50%),linear-gradient(155deg,#03060e,#07101f 45%,#050912);
   --glass-bg:rgba(255,255,255,.06);
   --glass-border:rgba(255,255,255,.18);
@@ -51,15 +52,15 @@ a{text-decoration:none;color:inherit}
 #skipSplash{position:fixed;top:18px;left:18px;z-index:250;padding:12px 20px;border-radius:16px;background:linear-gradient(135deg,var(--accent),var(--accent-2));border:1px solid var(--line-strong);color:#061320;font-size:14px;font-weight:bold;cursor:pointer;display:flex;align-items:center;gap:8px;box-shadow:0 8px 30px rgba(139,200,233,.4);backdrop-filter:blur(10px);transition:.3s}
 #skipSplash:hover{transform:scale(1.05);box-shadow:0 12px 40px rgba(139,200,233,.6)}
 #skipSplash .icon{width:26px;height:26px;border-radius:8px;background:rgba(255,255,255,.35);display:grid;place-items:center;font-size:14px}
-.topbar{position:relative;z-index:5;margin-top:20px;padding:14px 5%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);background:rgba(6,12,22,.6);backdrop-filter:blur(18px)}
+.topbar{position:relative;z-index:5;margin-top:20px;padding:14px 5%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);background:rgba(6,12,22,.5);backdrop-filter:blur(18px)}
 .logo{font-weight:900;font-size:24px;letter-spacing:6px;color:var(--ice)}
 .auth-area{display:flex;align-items:center;gap:8px;position:relative}
 .auth-btn{padding:9px 14px;border-radius:12px;border:1px solid var(--line-strong);background:rgba(255,255,255,.05);color:#fff;font-size:13px;transition:.3s}
 .auth-btn:hover{border-color:var(--ice)}
-.user-chip{display:flex;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#061320;border:0;font-size:13px;font-weight:bold;cursor:pointer;box-shadow:0 6px 20px rgba(139,200,233,.4);transition:.3s}
-.user-chip:hover{transform:scale(1.05)}
-.user-chip img{width:28px;height:28px;border-radius:50%;border:2px solid #061320}
-.user-menu{position:absolute;top:100%;right:0;margin-top:8px;background:var(--support-bg);border:1px solid var(--support-border);border-radius:16px;padding:14px;min-width:220px;box-shadow:0 20px 60px rgba(0,0,0,.6);display:none;z-index:100}
+.user-chip{display:flex;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.08);color:var(--text-primary);border:1px solid var(--line-strong);font-size:13px;font-weight:bold;cursor:pointer;backdrop-filter:blur(10px);transition:.3s}
+.user-chip:hover{border-color:var(--ice)}
+.user-chip img{width:28px;height:28px;border-radius:50%}
+.user-menu{position:absolute;top:100%;left:0;margin-top:8px;background:var(--support-bg);border:1px solid var(--support-border);border-radius:16px;padding:14px;min-width:230px;box-shadow:0 20px 60px rgba(0,0,0,.6);display:none;z-index:100;backdrop-filter:blur(20px)}
 .user-menu.open{display:block;animation:fadeUp .25s ease}
 .user-menu .u-name{font-weight:bold;color:var(--ice);margin-bottom:4px}
 .user-menu .u-role{font-size:12px;color:var(--gold);margin-bottom:10px}
@@ -70,14 +71,14 @@ a{text-decoration:none;color:inherit}
 #toorDock{position:fixed;z-index:80;bottom:16px;left:50%;transform:translateX(-50%);display:flex;gap:6px;padding:8px 12px;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid var(--line-strong);backdrop-filter:blur(26px);box-shadow:0 0 40px rgba(120,210,255,.18),0 18px 50px rgba(0,0,0,.55)}
 #toorDock button{width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.05);color:#eaf8ff;font-size:17px;display:grid;place-items:center;transition:.25s}
 #toorDock button:hover,#toorDock button.active{background:rgba(169,234,255,.18);border-color:var(--ice);box-shadow:0 0 22px rgba(169,234,255,.45);transform:translateY(-3px)}
-#navMenu{position:fixed;z-index:90;bottom:76px;left:50%;transform:translateX(-50%) translateY(10px);display:none;flex-direction:column;gap:4px;padding:10px;border-radius:18px;background:rgba(8,16,30,.96);border:1px solid var(--line-strong);backdrop-filter:blur(22px);box-shadow:0 20px 60px rgba(0,0,0,.6);min-width:180px}
+#navMenu{position:fixed;z-index:90;bottom:76px;left:50%;transform:translateX(-50%) translateY(10px);display:none;flex-direction:column;gap:4px;padding:10px;border-radius:18px;background:rgba(8,16,30,.92);border:1px solid var(--line-strong);backdrop-filter:blur(22px);box-shadow:0 20px 60px rgba(0,0,0,.6);min-width:180px}
 #navMenu.open{display:flex;animation:fadeUp .25s ease}
 @keyframes fadeUp{from{opacity:0;transform:translateX(-50%) translateY(20px)}to{opacity:1;transform:translateX(-50%) translateY(0)}}
 #navMenu button{background:transparent;border:0;color:#eaf8ff;text-align:right;padding:10px 12px;border-radius:10px;font-size:14px;display:flex;align-items:center;gap:8px}
 #navMenu button:hover{background:rgba(169,234,255,.12)}
 #supportBtn{position:fixed;z-index:90;left:16px;bottom:90px;width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent-2));color:var(--support-icon);border:0;font-size:22px;box-shadow:0 8px 30px rgba(139,200,233,.5);cursor:pointer;transition:.3s}
 #supportBtn:hover{transform:scale(1.05)}
-#supportModal{position:fixed;z-index:95;left:16px;bottom:150px;width:min(340px,calc(100vw - 32px));display:none;flex-direction:column;border-radius:16px;overflow:hidden;background:var(--support-bg);border:1px solid var(--support-border);box-shadow:0 20px 60px rgba(0,0,0,.6)}
+#supportModal{position:fixed;z-index:95;left:16px;bottom:150px;width:min(340px,calc(100vw - 32px));display:none;flex-direction:column;border-radius:16px;overflow:hidden;background:var(--support-bg);border:1px solid var(--support-border);box-shadow:0 20px 60px rgba(0,0,0,.6);backdrop-filter:blur(20px)}
 #supportModal.open{display:flex;animation:fadeUp .25s ease}
 #supportModal header{padding:12px;background:var(--support-header-bg);display:flex;justify-content:space-between;align-items:center}
 #supportModal header b{color:var(--ice);font-size:14px}
@@ -98,13 +99,13 @@ h2{color:var(--ice);font-size:clamp(22px,3vw,30px);font-weight:800;margin-top:0}
 h3{color:var(--gold);font-size:19px;margin-top:0}
 p{line-height:1.9}
 .small{font-size:13px;color:var(--muted)}
-.hero{min-height:480px;display:grid;place-items:center;text-align:center;padding:38px 22px;border-radius:34px;border:1px solid var(--line-strong);background:var(--hero-bg);box-shadow:0 30px 90px rgba(0,0,0,.65);overflow:hidden;position:relative}
-.hero.glass{background:var(--glass-bg);backdrop-filter:blur(30px);border:1px solid var(--glass-border)}
+.hero{min-height:480px;display:grid;place-items:center;text-align:center;padding:38px 22px;border-radius:34px;border:1px solid var(--hero-border);background:var(--hero-bg);box-shadow:0 30px 90px rgba(0,0,0,.55);overflow:hidden;position:relative;backdrop-filter:blur(30px);-webkit-backdrop-filter:blur(30px)}
+.hero.solid{background:var(--hero-bg);backdrop-filter:none;-webkit-backdrop-filter:none}
 .hero h1{font-size:clamp(56px,11vw,116px);letter-spacing:12px;margin:10px 0;color:#f0fbff;font-weight:900;text-shadow:0 0 22px rgba(169,234,255,.75),0 0 70px rgba(91,183,255,.55)}
 .hero h2{justify-content:center;color:#e9f8ff}
 .hero p{color:#c2d5e7}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
-.card{position:relative;overflow:hidden;padding:20px;border-radius:var(--radius);background:var(--card-bg);border:1px solid var(--line);backdrop-filter:blur(16px);box-shadow:0 16px 44px rgba(0,0,0,.32);transition:.35s}
+.card{position:relative;overflow:hidden;padding:20px;border-radius:var(--radius);background:var(--card-bg);border:1px solid var(--line);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);box-shadow:0 16px 44px rgba(0,0,0,.32);transition:.35s}
 .card:hover{transform:translateY(-4px);border-color:rgba(169,234,255,.55)}
 .actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:20px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid var(--line-strong);background:rgba(255,255,255,.05);color:var(--text-primary);padding:11px 18px;border-radius:13px;font-size:14px;transition:.2s}
@@ -114,7 +115,7 @@ p{line-height:1.9}
 .btn.small{padding:8px 12px;font-size:12px}
 .field{display:grid;gap:6px;margin:12px 0}
 .field label{font-size:12.5px;color:var(--text-secondary)}
-input,select,textarea{width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--line);color:var(--text-primary);background:rgba(6,14,26,.85);outline:none}
+input,select,textarea{width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--line);color:var(--text-primary);background:rgba(6,14,26,.7);backdrop-filter:blur(10px);outline:none}
 input:focus,select:focus,textarea:focus{border-color:var(--ice);box-shadow:0 0 0 3px rgba(169,234,255,.14)}
 textarea{min-height:90px;resize:vertical}
 select option{background:#0e1a2c}
@@ -137,10 +138,14 @@ select option{background:#0e1a2c}
 #notifBox{position:fixed;top:72px;left:50%;transform:translateX(-50%);z-index:95;display:flex;flex-direction:column;gap:6px;width:min(340px,calc(100vw - 24px))}
 .notif-toast{padding:10px 14px;border-radius:12px;background:linear-gradient(120deg,var(--accent-2),var(--accent));color:#061320;font-weight:700;font-size:13px;box-shadow:0 8px 30px rgba(0,0,0,.4);animation:fadeUp .3s ease;cursor:pointer}
 .visitor-card{display:flex;align-items:center;gap:10px;padding:10px;border-radius:12px;background:rgba(255,255,255,.05);border:1px solid var(--line);margin-bottom:8px}
-.visitor-card img{width:38px;height:38px;border-radius:50%}
+.visitor-card img{width:44px;height:44px;border-radius:50%;border:2px solid var(--accent)}
 .visitor-card .info{flex:1}
 .visitor-card .info b{display:block;font-size:14px}
 .visitor-card .info span{font-size:11px;color:var(--muted)}
+.profile-card{display:flex;align-items:center;gap:14px;padding:18px;border-radius:18px;background:rgba(255,255,255,.06);border:1px solid var(--line);margin-bottom:16px;backdrop-filter:blur(16px)}
+.profile-card img{width:64px;height:64px;border-radius:50%;border:3px solid var(--accent)}
+.profile-card .pinfo b{font-size:18px;display:block}
+.profile-card .pinfo span{font-size:12px;color:var(--muted)}
 @media(max-width:760px){
 #toorDock{max-width:calc(100vw - 12px);padding:6px 8px;gap:3px}
 #toorDock button{width:36px;height:36px;font-size:15px}
@@ -158,7 +163,7 @@ select option{background:#0e1a2c}
 <body>
 <canvas id="snow"></canvas>
 <button id="skipSplash" onclick="skipSplash()"><span class="icon">⏭</span> تخطي</button>
-<div id="splash"><div><span class="snowman">☃</span><h1>TOOR</h1><p>WELCOME TO TOOR SERVER</p></div></div>
+<div id="splash"><div><span class="snowman">☃️</span><h1>TOOR</h1><p>WELCOME TO TOOR SERVER</p></div></div>
 <header class="topbar">
   <div class="logo" id="topLogo">TOOR SERVER</div>
   <div class="auth-area" id="authArea">
@@ -170,7 +175,7 @@ select option{background:#0e1a2c}
 <main class="container" id="pagesContainer">
 
 <section id="home" class="page active">
-  <div class="hero glass" id="heroBox">
+  <div class="hero" id="heroBox">
     <div>
       <div id="siteLogo" style="font-size:44px;letter-spacing:10px">❄️ ✦ ☃️ ✦ ❄️</div>
       <h1 id="heroTitle">TOOR</h1>
@@ -193,6 +198,27 @@ select option{background:#0e1a2c}
 <section id="updates" class="page"><h2>📰 التحديثات</h2><div id="updatesList"></div></section>
 <section id="meetings" class="page"><h2>◷ الاجتماعات</h2><div id="meetingsList" style="margin-top:16px"></div></section>
 
+<section id="profile" class="page">
+  <h2>👤 الملف الشخصي</h2>
+  <div class="profile-card" id="profileCard">
+    <div id="profileAvatarWrap"></div>
+    <div class="pinfo">
+      <b id="profileName">—</b>
+      <span id="profileRole">عضو</span>
+    </div>
+  </div>
+  <div class="card">
+    <h3>✏️ تعديل البيانات</h3>
+    <form id="profileForm">
+      <div class="field"><label>الاسم الظاهر</label><input id="profileNameInput" maxlength="60"></div>
+      <div class="field"><label>رابط الصورة (أفاتار)</label><input id="profileAvatarInput" placeholder="https://..."></div>
+      <div class="field"><label>نبذة (اختياري)</label><textarea id="profileBioInput" maxlength="300"></textarea></div>
+      <button class="btn primary" type="submit">حفظ التعديلات</button>
+    </form>
+    <div id="profileMsg" class="status"></div>
+  </div>
+</section>
+
 <section id="admin" class="page">
   <h2>⚙ لوحة الإدارة</h2>
   <div id="loginPanel" class="card">
@@ -209,6 +235,7 @@ select option{background:#0e1a2c}
     <div class="tabs" style="margin-top:16px">
       <button class="tab-btn active" data-tab="overview">نظرة عامة</button>
       <button class="tab-btn" data-tab="hero">الواجهة الرئيسية</button>
+      <button class="tab-btn" data-tab="animation">الأنيميشن</button>
       <button class="tab-btn" data-tab="events">الفعاليات</button>
       <button class="tab-btn" data-tab="visitors">الزوار</button>
       <button class="tab-btn" data-tab="admins">الإداريين</button>
@@ -261,6 +288,29 @@ select option{background:#0e1a2c}
       </div>
     </div>
 
+    <div class="admin-pane" data-pane="animation">
+      <div class="card"><h3>🎬 إعدادات الأنيميشن</h3>
+        <form id="animationForm">
+          <div class="field"><label>إيموجي شاشة البداية (مثلاً ☃️ أو ❄️)</label><input id="animSplashEmoji" placeholder="☃️"></div>
+          <div class="field"><label>عنوان شاشة البداية</label><input id="animSplashTitle" placeholder="TOOR"></div>
+          <div class="field"><label>النص الفرعي لشاشة البداية</label><input id="animSplashSubtitle" placeholder="WELCOME TO TOOR SERVER"></div>
+          <hr style="border-color:var(--line);opacity:.4;margin:14px 0">
+          <div class="field"><label>❄️ الثلج</label>
+            <select id="animSnowEnabled"><option value="on">مفعل</option><option value="off">معطل</option></select>
+          </div>
+          <div class="field"><label>كثافة الثلج (10 = قليل، 150 = كثير)</label><input id="animSnowDensity" type="number" min="10" max="200" value="90"></div>
+          <div class="field"><label>سرعة الثلج (1 = بطيء، 3 = سريع)</label><input id="animSnowSpeed" type="number" min="0.5" max="3" step="0.1" value="1"></div>
+          <div class="field"><label>لون الثلج (اتركه فاضي ليتغير مع الثيم)</label><input id="animSnowColor" placeholder="#ffffff"></div>
+          <hr style="border-color:var(--line);opacity:.4;margin:14px 0">
+          <div class="field"><label>✨ الحركات</label>
+            <select id="animEnabled"><option value="on">مفعل</option><option value="off">معطل</option></select>
+          </div>
+          <button class="btn primary" type="submit">حفظ الأنيميشن</button>
+        </form>
+        <div id="animationMsg" class="status"></div>
+      </div>
+    </div>
+
     <div class="admin-pane" data-pane="events">
       <div class="card"><h3>➕ إضافة فعالية</h3>
         <form id="eventForm">
@@ -278,7 +328,10 @@ select option{background:#0e1a2c}
     </div>
 
     <div class="admin-pane" data-pane="visitors">
-      <div class="card"><h3>👥 الزوار المسجلين</h3><input id="visitorSearch" placeholder="🔍 ابحث بالاسم أو الـ ID..." style="margin-bottom:10px"><div id="visitorsList"></div></div>
+      <div class="card"><h3>👥 الزوار المسجلين</h3>
+        <input id="visitorSearch" placeholder="🔍 ابحث بالاسم أو الـ ID..." style="margin-bottom:10px">
+        <div id="visitorsList"></div>
+      </div>
     </div>
 
     <div class="admin-pane" data-pane="admins">
@@ -450,6 +503,7 @@ select option{background:#0e1a2c}
 <div id="toorDock">
   <button id="menuToggle" title="القائمة">☰</button>
   <button data-page="home" title="الرئيسية">⌂</button>
+  <button data-page="profile" title="حسابي">👤</button>
   <button data-page="admin" title="الإدارة">⚙</button>
 </div>
 
@@ -470,7 +524,7 @@ let db = null;
 try { db = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY); } catch (e) { console.error(e); }
 
 const $ = id => document.getElementById(id);
-const state = { user:null, admin:null, notifCount:0, lastNotifId:null };
+const state = { user:null, admin:null, notifCount:0, lastNotifId:null, profile:null };
 
 window.skipSplash = function(){
   const s=$("splash"); if(s){ s.classList.add("hide"); setTimeout(()=>s.remove(),400); }
@@ -512,6 +566,7 @@ function navigate(pageId){
   if(pageId==="links") loadLinks();
   if(pageId==="taqat") loadTaqat();
   if(pageId==="events") loadEvents();
+  if(pageId==="profile") loadProfile();
   $("navMenu").classList.remove("open");
 }
 document.querySelectorAll("#toorDock button[data-page]").forEach(btn=>{
@@ -520,6 +575,60 @@ document.querySelectorAll("#toorDock button[data-page]").forEach(btn=>{
 
 function showMessage(id,msg,type=""){ const el=$(id); if(!el) return; el.textContent=msg; el.className="status "+type; }
 
+/* ====== إعدادات الأنيميشن ====== */
+let snowSettings = { enabled:true, density:90, speed:1, color:"", emoji:"☃️", title:"TOOR", subtitle:"WELCOME TO TOOR SERVER", animations:true };
+
+async function loadAnimationSettings(){
+  const {data} = await db.from("site_settings").select("*");
+  if(!data) return;
+  const m = {}; data.forEach(s=>m[s.key]=s.value);
+  snowSettings.enabled = (m.snow_enabled||"on") === "on";
+  snowSettings.density = parseInt(m.snow_density||"90", 10);
+  snowSettings.speed = parseFloat(m.snow_speed||"1");
+  snowSettings.color = m.snow_color || "";
+  snowSettings.emoji = m.splash_emoji || "☃️";
+  snowSettings.title = m.splash_title || "TOOR";
+  snowSettings.subtitle = m.splash_subtitle || "WELCOME TO TOOR SERVER";
+  snowSettings.animations = (m.animations_enabled||"on") === "on";
+
+  const splash = $("splash");
+  if(splash){
+    splash.innerHTML = `<div><span class="snowman">${snowSettings.emoji}</span><h1>${snowSettings.title}</h1><p>${snowSettings.subtitle}</p></div>`;
+  }
+  const canvas = $("snow");
+  if(canvas) canvas.style.display = snowSettings.enabled ? "block" : "none";
+
+  document.body.classList.toggle("no-animations", !snowSettings.animations);
+
+  if($("animSplashEmoji")) $("animSplashEmoji").value = snowSettings.emoji;
+  if($("animSplashTitle")) $("animSplashTitle").value = snowSettings.title;
+  if($("animSplashSubtitle")) $("animSplashSubtitle").value = snowSettings.subtitle;
+  if($("animSnowEnabled")) $("animSnowEnabled").value = snowSettings.enabled ? "on" : "off";
+  if($("animSnowDensity")) $("animSnowDensity").value = snowSettings.density;
+  if($("animSnowSpeed")) $("animSnowSpeed").value = snowSettings.speed;
+  if($("animSnowColor")) $("animSnowColor").value = snowSettings.color;
+  if($("animEnabled")) $("animEnabled").value = snowSettings.animations ? "on" : "off";
+}
+
+$("animationForm").addEventListener("submit", async e=>{
+  e.preventDefault();
+  const settings = {
+    splash_emoji: $("animSplashEmoji").value.trim() || "☃️",
+    splash_title: $("animSplashTitle").value.trim() || "TOOR",
+    splash_subtitle: $("animSplashSubtitle").value.trim() || "WELCOME TO TOOR SERVER",
+    snow_enabled: $("animSnowEnabled").value,
+    snow_density: $("animSnowDensity").value,
+    snow_speed: $("animSnowSpeed").value,
+    snow_color: $("animSnowColor").value.trim(),
+    animations_enabled: $("animEnabled").value
+  };
+  for(const k in settings) await db.from("site_settings").upsert({key:k, value:settings[k]});
+  showMessage("animationMsg","تم الحفظ ✅","ok");
+  await loadAnimationSettings();
+  location.reload();
+});
+
+/* ====== الثلج ====== */
 (function(){
   const canvas=$("snow"), ctx=canvas.getContext("2d");
   let w=0,h=0,flakes=[];
@@ -528,46 +637,53 @@ function showMessage(id,msg,type=""){ const el=$(id); if(!el) return; el.textCon
     w=innerWidth;h=innerHeight; canvas.width=w*ratio; canvas.height=h*ratio;
     canvas.style.width=w+"px"; canvas.style.height=h+"px";
     ctx.setTransform(ratio,0,0,ratio,0,0);
-    flakes=Array.from({length:Math.min(90,Math.floor(w/14))},()=>({
+    const density = (typeof snowSettings !== "undefined" && snowSettings.density) ? snowSettings.density : 90;
+    flakes=Array.from({length:Math.min(density,Math.floor(w/8))},()=>({
       x:Math.random()*w,y:Math.random()*h,r:Math.random()*2+.7,
-      speed:Math.random()*.8+.3, drift:(Math.random()-.5)*.5
+      speed:(Math.random()*.8+.3) * ((typeof snowSettings !== "undefined" && snowSettings.speed) ? snowSettings.speed : 1),
+      drift:(Math.random()-.5)*.5
     }));
   }
   function draw(){
-    ctx.clearRect(0,0,w,h); ctx.fillStyle="rgba(235,249,255,.7)";
+    requestAnimationFrame(draw);
+    if(typeof snowSettings !== "undefined" && !snowSettings.enabled) return;
+    ctx.clearRect(0,0,w,h);
+    const snowColor = (typeof snowSettings !== "undefined" && snowSettings.color) ? snowSettings.color : (getComputedStyle(document.documentElement).getPropertyValue("--accent").trim() || "#8bc8e9");
+    ctx.fillStyle = snowColor + "cc";
     flakes.forEach(f=>{
       ctx.beginPath(); ctx.arc(f.x,f.y,f.r,0,Math.PI*2); ctx.fill();
       f.y+=f.speed; f.x+=f.drift;
       if(f.y>h){f.y=-5; f.x=Math.random()*w}
       if(f.x<0||f.x>w) f.drift*=-1;
     });
-    requestAnimationFrame(draw);
   }
   resize(); addEventListener("resize",resize); draw();
 })();
 
 setTimeout(()=>{ if(window.skipSplash) skipSplash(); }, 1800);
 
+/* ====== الألوان ====== */
 function applyTheme(theme){
   const palettes = {
-    "default": { accent:"#8bc8e9", accent2:"#d9f4ff", heroA:"rgba(24,52,80,.92)", heroB:"rgba(8,14,26,.96)", supBg:"rgba(8,16,30,.97)", supBorder:"rgba(190,225,255,.35)", supHead:"rgba(169,234,255,.12)", supIcon:"#061320", text1:"#f6fbff", text2:"#9fb2c8", card:"linear-gradient(150deg,rgba(255,255,255,.09),rgba(255,255,255,.03))", bg:"radial-gradient(1200px 800px at 10% 5%,#123a5e 0,transparent 45%),radial-gradient(1000px 700px at 90% 95%,#17305a 0,transparent 50%),linear-gradient(155deg,#03060e,#07101f 45%,#050912)" },
-    "black":   { accent:"#888888", accent2:"#e0e0e0", heroA:"rgba(20,20,20,.92)", heroB:"rgba(5,5,5,.96)", supBg:"rgba(15,15,15,.97)", supBorder:"rgba(120,120,120,.4)", supHead:"rgba(200,200,200,.12)", supIcon:"#0a0a0a", text1:"#f0f0f0", text2:"#a0a0a0", card:"linear-gradient(150deg,rgba(255,255,255,.06),rgba(255,255,255,.02))", bg:"linear-gradient(155deg,#000,#0a0a0a 50%,#000)" },
-    "dark":    { accent:"#6a8a9a", accent2:"#d0e0ea", heroA:"rgba(30,40,50,.92)", heroB:"rgba(10,15,20,.96)", supBg:"rgba(20,25,30,.97)", supBorder:"rgba(150,170,190,.4)", supHead:"rgba(180,200,220,.12)", supIcon:"#0a0f14", text1:"#e0e8f0", text2:"#8a9aaa", card:"linear-gradient(150deg,rgba(255,255,255,.07),rgba(255,255,255,.02))", bg:"linear-gradient(155deg,#0a0f15,#141c24 50%,#0a0f15)" },
-    "snow":    { accent:"#5a9bc4", accent2:"#eaf5ff", heroA:"rgba(220,235,250,.95)", heroB:"rgba(190,215,240,.95)", supBg:"rgba(240,248,255,.97)", supBorder:"rgba(90,155,196,.4)", supHead:"rgba(90,155,196,.2)", supIcon:"#061320", text1:"#1a2a3a", text2:"#4a5a6a", card:"linear-gradient(150deg,rgba(255,255,255,.85),rgba(240,248,255,.75))", bg:"linear-gradient(155deg,#dbeaf7,#eef5fc 50%,#cfe3f5)" },
-    "purple":  { accent:"#a56de8", accent2:"#e6d4ff", heroA:"rgba(60,20,100,.92)", heroB:"rgba(20,5,40,.96)", supBg:"rgba(30,10,55,.97)", supBorder:"rgba(165,109,232,.4)", supHead:"rgba(165,109,232,.15)", supIcon:"#1a0528", text1:"#f6f0ff", text2:"#b0a0c8", card:"linear-gradient(150deg,rgba(165,109,232,.15),rgba(165,109,232,.05))", bg:"linear-gradient(155deg,#1a0b2e,#2a1452 50%,#1a0b2e)" },
-    "red":     { accent:"#e84a5a", accent2:"#ffd4d4", heroA:"rgba(90,20,20,.92)", heroB:"rgba(30,5,5,.96)", supBg:"rgba(45,10,10,.97)", supBorder:"rgba(232,74,90,.4)", supHead:"rgba(232,74,90,.15)", supIcon:"#1e0505", text1:"#fff0f0", text2:"#c8a0a0", card:"linear-gradient(150deg,rgba(232,74,90,.12),rgba(232,74,90,.04))", bg:"linear-gradient(155deg,#2b0a0a,#4a1111 50%,#2b0a0a)" },
-    "green":   { accent:"#4ae86a", accent2:"#d4ffd9", heroA:"rgba(20,80,40,.92)", heroB:"rgba(5,30,15,.96)", supBg:"rgba(10,45,20,.97)", supBorder:"rgba(74,232,106,.4)", supHead:"rgba(74,232,106,.15)", supIcon:"#051e0f", text1:"#f0fff4", text2:"#a0c8b0", card:"linear-gradient(150deg,rgba(74,232,106,.12),rgba(74,232,106,.04))", bg:"linear-gradient(155deg,#0a2b15,#11542a 50%,#0a2b15)" },
-    "gold":    { accent:"#e8c24a", accent2:"#fff3c4", heroA:"rgba(80,60,20,.92)", heroB:"rgba(30,20,5,.96)", supBg:"rgba(45,35,10,.97)", supBorder:"rgba(232,194,74,.4)", supHead:"rgba(232,194,74,.15)", supIcon:"#1e1405", text1:"#fffaf0", text2:"#c8b890", card:"linear-gradient(150deg,rgba(232,194,74,.12),rgba(232,194,74,.04))", bg:"linear-gradient(155deg,#2b200a,#544211 50%,#2b200a)" },
-    "blue":    { accent:"#4aa8e8", accent2:"#c4e6ff", heroA:"rgba(20,50,90,.92)", heroB:"rgba(5,15,30,.96)", supBg:"rgba(10,25,45,.97)", supBorder:"rgba(74,168,232,.4)", supHead:"rgba(74,168,232,.15)", supIcon:"#050f1e", text1:"#f0f8ff", text2:"#a0b8d0", card:"linear-gradient(150deg,rgba(74,168,232,.12),rgba(74,168,232,.04))", bg:"linear-gradient(155deg,#0a1a2b,#113654 50%,#0a1a2b)" },
-    "pink":    { accent:"#e84aa0", accent2:"#ffd4ec", heroA:"rgba(90,20,55,.92)", heroB:"rgba(30,5,20,.96)", supBg:"rgba(45,10,30,.97)", supBorder:"rgba(232,74,160,.4)", supHead:"rgba(232,74,160,.15)", supIcon:"#1e0514", text1:"#fff0f8", text2:"#c8a0c0", card:"linear-gradient(150deg,rgba(232,74,160,.12),rgba(232,74,160,.04))", bg:"linear-gradient(155deg,#2b0a1e,#54113a 50%,#2b0a1e)" },
-    "orange":  { accent:"#e8884a", accent2:"#ffe0c4", heroA:"rgba(90,50,20,.92)", heroB:"rgba(30,15,5,.96)", supBg:"rgba(45,25,10,.97)", supBorder:"rgba(232,136,74,.4)", supHead:"rgba(232,136,74,.15)", supIcon:"#1e0f05", text1:"#fff6ee", text2:"#c8b098", card:"linear-gradient(150deg,rgba(232,136,74,.12),rgba(232,136,74,.04))", bg:"linear-gradient(155deg,#2b140a,#542811 50%,#2b140a)" },
-    "cyan":    { accent:"#4ae8d8", accent2:"#c4fff9", heroA:"rgba(20,80,80,.92)", heroB:"rgba(5,30,30,.96)", supBg:"rgba(10,45,45,.97)", supBorder:"rgba(74,232,216,.4)", supHead:"rgba(74,232,216,.15)", supIcon:"#051e1e", text1:"#f0fffe", text2:"#a0c8c8", card:"linear-gradient(150deg,rgba(74,232,216,.12),rgba(74,232,216,.04))", bg:"linear-gradient(155deg,#0a2b2b,#115454 50%,#0a2b2b)" }
+    "default": { accent:"#8bc8e9", accent2:"#d9f4ff", heroA:"rgba(24,52,80,.92)", heroB:"rgba(8,14,26,.96)", supBg:"rgba(8,16,30,.92)", supBorder:"rgba(190,225,255,.35)", supHead:"rgba(169,234,255,.12)", supIcon:"#061320", text1:"#f6fbff", text2:"#9fb2c8", card:"rgba(255,255,255,.05)", bg:"radial-gradient(1200px 800px at 10% 5%,#123a5e 0,transparent 45%),radial-gradient(1000px 700px at 90% 95%,#17305a 0,transparent 50%),linear-gradient(155deg,#03060e,#07101f 45%,#050912)", glow:"rgba(139,200,233,.45)", glass:"rgba(255,255,255,.06)", glassBorder:"rgba(255,255,255,.18)" },
+    "black":   { accent:"#888888", accent2:"#e0e0e0", heroA:"rgba(20,20,20,.92)", heroB:"rgba(5,5,5,.96)", supBg:"rgba(15,15,15,.92)", supBorder:"rgba(120,120,120,.4)", supHead:"rgba(200,200,200,.12)", supIcon:"#0a0a0a", text1:"#f0f0f0", text2:"#a0a0a0", card:"rgba(255,255,255,.05)", bg:"linear-gradient(155deg,#000,#0a0a0a 50%,#000)", glow:"rgba(136,136,136,.45)", glass:"rgba(255,255,255,.05)", glassBorder:"rgba(120,120,120,.3)" },
+    "dark":    { accent:"#6a8a9a", accent2:"#d0e0ea", heroA:"rgba(30,40,50,.92)", heroB:"rgba(10,15,20,.96)", supBg:"rgba(20,25,30,.92)", supBorder:"rgba(150,170,190,.4)", supHead:"rgba(180,200,220,.12)", supIcon:"#0a0f14", text1:"#e0e8f0", text2:"#8a9aaa", card:"rgba(255,255,255,.05)", bg:"linear-gradient(155deg,#0a0f15,#141c24 50%,#0a0f15)", glow:"rgba(106,138,154,.45)", glass:"rgba(255,255,255,.05)", glassBorder:"rgba(150,170,190,.3)" },
+    "snow":    { accent:"#5a9bc4", accent2:"#eaf5ff", heroA:"rgba(220,235,250,.85)", heroB:"rgba(190,215,240,.85)", supBg:"rgba(240,248,255,.92)", supBorder:"rgba(90,155,196,.4)", supHead:"rgba(90,155,196,.2)", supIcon:"#061320", text1:"#1a2a3a", text2:"#4a5a6a", card:"rgba(255,255,255,.6)", bg:"linear-gradient(155deg,#dbeaf7,#eef5fc 50%,#cfe3f5)", glow:"rgba(90,155,196,.45)", glass:"rgba(255,255,255,.45)", glassBorder:"rgba(90,155,196,.4)" },
+    "purple":  { accent:"#a56de8", accent2:"#e6d4ff", heroA:"rgba(60,20,100,.92)", heroB:"rgba(20,5,40,.96)", supBg:"rgba(30,10,55,.92)", supBorder:"rgba(165,109,232,.4)", supHead:"rgba(165,109,232,.15)", supIcon:"#1a0528", text1:"#f6f0ff", text2:"#b0a0c8", card:"rgba(165,109,232,.08)", bg:"linear-gradient(155deg,#1a0b2e,#2a1452 50%,#1a0b2e)", glow:"rgba(165,109,232,.45)", glass:"rgba(165,109,232,.08)", glassBorder:"rgba(165,109,232,.35)" },
+    "red":     { accent:"#e84a5a", accent2:"#ffd4d4", heroA:"rgba(90,20,20,.92)", heroB:"rgba(30,5,5,.96)", supBg:"rgba(45,10,10,.92)", supBorder:"rgba(232,74,90,.4)", supHead:"rgba(232,74,90,.15)", supIcon:"#1e0505", text1:"#fff0f0", text2:"#c8a0a0", card:"rgba(232,74,90,.08)", bg:"linear-gradient(155deg,#2b0a0a,#4a1111 50%,#2b0a0a)", glow:"rgba(232,74,90,.45)", glass:"rgba(232,74,90,.08)", glassBorder:"rgba(232,74,90,.35)" },
+    "green":   { accent:"#4ae86a", accent2:"#d4ffd9", heroA:"rgba(20,80,40,.92)", heroB:"rgba(5,30,15,.96)", supBg:"rgba(10,45,20,.92)", supBorder:"rgba(74,232,106,.4)", supHead:"rgba(74,232,106,.15)", supIcon:"#051e0f", text1:"#f0fff4", text2:"#a0c8b0", card:"rgba(74,232,106,.08)", bg:"linear-gradient(155deg,#0a2b15,#11542a 50%,#0a2b15)", glow:"rgba(74,232,106,.45)", glass:"rgba(74,232,106,.08)", glassBorder:"rgba(74,232,106,.35)" },
+    "gold":    { accent:"#e8c24a", accent2:"#fff3c4", heroA:"rgba(80,60,20,.92)", heroB:"rgba(30,20,5,.96)", supBg:"rgba(45,35,10,.92)", supBorder:"rgba(232,194,74,.4)", supHead:"rgba(232,194,74,.15)", supIcon:"#1e1405", text1:"#fffaf0", text2:"#c8b890", card:"rgba(232,194,74,.08)", bg:"linear-gradient(155deg,#2b200a,#544211 50%,#2b200a)", glow:"rgba(232,194,74,.45)", glass:"rgba(232,194,74,.08)", glassBorder:"rgba(232,194,74,.35)" },
+    "blue":    { accent:"#4aa8e8", accent2:"#c4e6ff", heroA:"rgba(20,50,90,.92)", heroB:"rgba(5,15,30,.96)", supBg:"rgba(10,25,45,.92)", supBorder:"rgba(74,168,232,.4)", supHead:"rgba(74,168,232,.15)", supIcon:"#050f1e", text1:"#f0f8ff", text2:"#a0b8d0", card:"rgba(74,168,232,.08)", bg:"linear-gradient(155deg,#0a1a2b,#113654 50%,#0a1a2b)", glow:"rgba(74,168,232,.45)", glass:"rgba(74,168,232,.08)", glassBorder:"rgba(74,168,232,.35)" },
+    "pink":    { accent:"#e84aa0", accent2:"#ffd4ec", heroA:"rgba(90,20,55,.92)", heroB:"rgba(30,5,20,.96)", supBg:"rgba(45,10,30,.92)", supBorder:"rgba(232,74,160,.4)", supHead:"rgba(232,74,160,.15)", supIcon:"#1e0514", text1:"#fff0f8", text2:"#c8a0c0", card:"rgba(232,74,160,.08)", bg:"linear-gradient(155deg,#2b0a1e,#54113a 50%,#2b0a1e)", glow:"rgba(232,74,160,.45)", glass:"rgba(232,74,160,.08)", glassBorder:"rgba(232,74,160,.35)" },
+    "orange":  { accent:"#e8884a", accent2:"#ffe0c4", heroA:"rgba(90,50,20,.92)", heroB:"rgba(30,15,5,.96)", supBg:"rgba(45,25,10,.92)", supBorder:"rgba(232,136,74,.4)", supHead:"rgba(232,136,74,.15)", supIcon:"#1e0f05", text1:"#fff6ee", text2:"#c8b098", card:"rgba(232,136,74,.08)", bg:"linear-gradient(155deg,#2b140a,#542811 50%,#2b140a)", glow:"rgba(232,136,74,.45)", glass:"rgba(232,136,74,.08)", glassBorder:"rgba(232,136,74,.35)" },
+    "cyan":    { accent:"#4ae8d8", accent2:"#c4fff9", heroA:"rgba(20,80,80,.92)", heroB:"rgba(5,30,30,.96)", supBg:"rgba(10,45,45,.92)", supBorder:"rgba(74,232,216,.4)", supHead:"rgba(74,232,216,.15)", supIcon:"#051e1e", text1:"#f0fffe", text2:"#a0c8c8", card:"rgba(74,232,216,.08)", bg:"linear-gradient(155deg,#0a2b2b,#115454 50%,#0a2b2b)", glow:"rgba(74,232,216,.45)", glass:"rgba(74,232,216,.08)", glassBorder:"rgba(74,232,216,.35)" }
   };
   const p = palettes[theme] || palettes["default"];
   const root = document.documentElement.style;
   root.setProperty("--accent", p.accent);
   root.setProperty("--accent-2", p.accent2);
-  root.setProperty("--hero-bg", `linear-gradient(140deg,${p.heroA},${p.heroB})`);
+  root.setProperty("--hero-bg", p.glass);
+  root.setProperty("--hero-border", p.glassBorder);
   root.setProperty("--support-bg", p.supBg);
   root.setProperty("--support-border", p.supBorder);
   root.setProperty("--support-header-bg", p.supHead);
@@ -576,7 +692,27 @@ function applyTheme(theme){
   root.setProperty("--text-secondary", p.text2);
   root.setProperty("--card-bg", p.card);
   root.setProperty("--bg-grad", p.bg);
+  root.setProperty("--glass-bg", p.glass);
+  root.setProperty("--glass-border", p.glassBorder);
   document.body.style.color = p.text1;
+
+  const styleId = "dynamic-theme-style";
+  let styleEl = document.getElementById(styleId);
+  if(!styleEl){ styleEl = document.createElement("style"); styleEl.id = styleId; document.head.appendChild(styleEl); }
+  styleEl.textContent = `
+    #skipSplash, #supportBtn, .btn.primary, #sendSupport, .user-chip {
+      box-shadow: 0 8px 30px ${p.glow} !important;
+    }
+    #skipSplash:hover, #supportBtn:hover {
+      box-shadow: 0 12px 40px ${p.glow} !important;
+    }
+    .hero h1 {
+      text-shadow: 0 0 22px ${p.glow}, 0 0 70px ${p.glow} !important;
+    }
+    .card:hover, #toorDock button.active {
+      box-shadow: 0 0 22px ${p.glow} !important;
+    }
+  `;
 }
 
 async function loadSettings(){
@@ -595,7 +731,6 @@ async function loadSettings(){
   if(m.bg_image && $("settingBgImage")) $("settingBgImage").value=m.bg_image;
   if(m.menu_labels){ try{ Object.assign(menuLabels, JSON.parse(m.menu_labels)); buildMenu(); }catch(e){} }
 
-  // الخلفية
   if(m.bg_mode==="image" && m.bg_image){
     document.body.style.background = `url(${m.bg_image}) center/cover no-repeat fixed`;
     document.body.classList.add("bg-image");
@@ -624,17 +759,58 @@ $("settingsForm").addEventListener("submit", async e=>{
   loadSettings();
 });
 
+/* ====== البروفايل ====== */
+async function loadProfile(){
+  const user = JSON.parse(localStorage.getItem("discordUser")||"null");
+  if(!user){
+    $("profileName").textContent = "لم تسجل الدخول";
+    $("profileRole").textContent = "سجل دخولك بديسكورد";
+    $("profileAvatarWrap").innerHTML = '<div style="width:64px;height:64px;border-radius:50%;background:#333"></div>';
+    return;
+  }
+  const {data} = await db.from("profiles").select("*").eq("discord_id", user.id).maybeSingle();
+  const displayName = (data && data.display_name) || user.global_name || user.username;
+  const avatar = (data && data.avatar_url) || user.avatar;
+  $("profileName").textContent = displayName;
+  $("profileRole").textContent = state.admin ? "الصلاحية: " + state.admin.role : "عضو";
+  $("profileAvatarWrap").innerHTML = avatar ? `<img src="${avatar}" style="width:64px;height:64px;border-radius:50%;border:3px solid var(--accent)">` : '';
+  if($("profileNameInput")) $("profileNameInput").value = displayName;
+  if($("profileAvatarInput")) $("profileAvatarInput").value = avatar || "";
+  if($("profileBioInput")) $("profileBioInput").value = (data && data.bio) || "";
+}
+
+$("profileForm").addEventListener("submit", async e=>{
+  e.preventDefault();
+  const user = JSON.parse(localStorage.getItem("discordUser")||"null");
+  if(!user){ alert("سجل دخولك بديسكورد أولاً"); return; }
+  await db.from("profiles").upsert({
+    discord_id: user.id,
+    display_name: $("profileNameInput").value.trim(),
+    avatar_url: $("profileAvatarInput").value.trim(),
+    bio: $("profileBioInput").value.trim()
+  });
+  showMessage("profileMsg","تم الحفظ ✅","ok");
+  loadProfile();
+  trackVisit();
+});
+
+/* ====== الزوار ====== */
 async function trackVisit(){
   let vid = localStorage.getItem("visitor_id");
   const isNew = !vid;
   if(!vid){ vid = "v_"+Math.random().toString(36).substring(2)+Date.now(); localStorage.setItem("visitor_id",vid); }
   const user = JSON.parse(localStorage.getItem("discordUser")||"null");
-  await db.from("site_visits").upsert({
-    visitor_id:vid, discord_id:user?user.id:null,
-    discord_name:user?(user.global_name||user.username):null,
-    discord_avatar:user?user.avatar:null,
-    last_seen:new Date().toISOString()
-  });
+  if(user){
+    await db.from("site_visits").delete().eq("visitor_id", vid);
+    await db.from("site_visits").insert({
+      visitor_id: vid, discord_id: user.id,
+      discord_name: user.global_name || user.username,
+      discord_avatar: user.avatar,
+      last_seen: new Date().toISOString()
+    });
+  } else {
+    await db.from("site_visits").upsert({ visitor_id: vid, last_seen: new Date().toISOString() });
+  }
   if(isNew){
     await db.from("admin_notifications").insert({
       type:"visit", message:(user?(user.global_name||user.username):"زائر جديد")+" دخل الموقع", discord_id:user?user.id:null
@@ -654,7 +830,7 @@ async function loadVisitors(){
   filtered.forEach(v=>{
     const card=document.createElement("div"); card.className="visitor-card";
     card.innerHTML=`
-      ${v.discord_avatar?`<img src="${v.discord_avatar}" alt="">`:`<div style="width:38px;height:38px;border-radius:50%;background:#333"></div>`}
+      ${v.discord_avatar?`<img src="${v.discord_avatar}" alt="">`:`<div style="width:44px;height:44px;border-radius:50%;background:#333"></div>`}
       <div class="info">
         <b>${v.discord_name||"زائر"}</b>
         <span>${v.discord_id||"بدون حساب"} · ${new Date(v.last_seen).toLocaleString('ar-SA')}</span>
@@ -690,6 +866,7 @@ async function loadStats(){
   $("statEvents").textContent = ev.count ?? 0;
 }
 
+/* ====== الإشعارات ====== */
 function showToast(text){
   const box=$("notifBox");
   const t=document.createElement("div"); t.className="notif-toast"; t.textContent=text;
@@ -712,6 +889,7 @@ async function markNotificationsRead(){
   const dot=$("notifDot"); if(dot) dot.hidden=true;
 }
 
+/* ====== الدعم ====== */
 let supportOpen=false;
 function getDiscordUser(){ const s=localStorage.getItem("discordUser"); return s?JSON.parse(s):null; }
 
@@ -786,6 +964,7 @@ async function loadSupport(){
   });
 }
 
+/* ====== التابات ====== */
 document.querySelectorAll(".tab-btn").forEach(btn=>{
   btn.addEventListener("click", ()=>{
     document.querySelectorAll(".tab-btn").forEach(b=>b.classList.remove("active"));
@@ -794,6 +973,7 @@ document.querySelectorAll(".tab-btn").forEach(btn=>{
     document.querySelectorAll(".admin-pane").forEach(p=>p.classList.toggle("active", p.dataset.pane===tab));
     if(tab==="overview") loadStats();
     if(tab==="hero") loadHeroForm();
+    if(tab==="animation") loadAnimationSettings();
     if(tab==="events") loadEventsAdmin();
     if(tab==="visitors") loadVisitors();
     if(tab==="admins") loadAdmins();
@@ -810,7 +990,10 @@ document.querySelectorAll(".tab-btn").forEach(btn=>{
     if(tab==="settings") loadSettings();
   });
 });
+</script>
 
+<script>
+/* ====== القوانين ====== */
 async function loadRules(){
   const list=$("rulesList"); if(!list) return; list.innerHTML="";
   const {data} = await db.from("site_rules").select("*").order("sort_order",{ascending:true});
@@ -839,6 +1022,7 @@ async function loadRulesAdmin(){
   });
 }
 
+/* ====== الصوت ====== */
 async function loadVoices(){
   const list=$("voicesList"); if(!list) return; list.innerHTML="";
   const {data} = await db.from("site_voices").select("*").order("sort_order",{ascending:true});
@@ -866,6 +1050,7 @@ async function loadVoicesAdmin(){
   });
 }
 
+/* ====== الرتب ====== */
 async function loadRanks(){
   const list=$("ranksList"); if(!list) return; list.innerHTML="";
   const {data} = await db.from("site_ranks").select("*").order("sort_order",{ascending:true});
@@ -893,6 +1078,7 @@ async function loadRanksAdmin(){
   });
 }
 
+/* ====== الروابط ====== */
 async function loadLinks(){
   const list=$("linksList"); if(!list) return; list.innerHTML="";
   const {data} = await db.from("site_links").select("*").order("sort_order",{ascending:true});
@@ -920,6 +1106,7 @@ async function loadLinksAdmin(){
   });
 }
 
+/* ====== الطاقات ====== */
 async function loadTaqat(){
   const list=$("taqatList"); if(!list) return; list.innerHTML="";
   const {data} = await db.from("site_taqat").select("*").order("sort_order",{ascending:true});
@@ -947,6 +1134,7 @@ async function loadTaqatAdmin(){
   });
 }
 
+/* ====== التحديثات ====== */
 async function loadUpdates(){
   const list=$("updatesList"); if(!list) return; list.replaceChildren();
   const {data,error}=await db.from("updates").select("*").order("created_at",{ascending:false});
@@ -978,6 +1166,7 @@ async function loadUpdatesAdmin(){
   });
 }
 
+/* ====== الاجتماعات ====== */
 async function loadMeetings(){
   const list=$("meetingsList"); if(!list) return; list.replaceChildren();
   const {data}=await db.from("meetings").select("*").order("meeting_date",{ascending:true});
@@ -1016,6 +1205,7 @@ async function loadMeetingsAdmin(){
   });
 }
 
+/* ====== الفعاليات ====== */
 async function loadEvents(){
   const list=$("eventsList"); if(!list) return; list.replaceChildren();
   const {data}=await db.from("events").select("*").order("created_at",{ascending:false});
@@ -1058,6 +1248,7 @@ async function loadEventsAdmin(){
   });
 }
 
+/* ====== الإداريين ====== */
 $("addAdminForm").addEventListener("submit", async e=>{
   e.preventDefault();
   await db.from("admin_users").insert({
@@ -1084,6 +1275,7 @@ async function loadAdmins(){
   });
 }
 
+/* ====== المخالفات ====== */
 $("violationForm").addEventListener("submit", async e=>{
   e.preventDefault();
   await db.from("violations").insert({
@@ -1106,6 +1298,7 @@ async function loadViolations(){
   });
 }
 
+/* ====== الأقسام المخصصة ====== */
 $("sectionForm").addEventListener("submit", async e=>{
   e.preventDefault();
   await db.from("custom_sections").insert({
@@ -1141,6 +1334,7 @@ async function loadCustomSections(){
   });
 }
 
+/* ====== الواجهة الرئيسية ====== */
 async function loadHeroForm(){
   const {data} = await db.from("site_settings").select("*");
   if(!data) return;
@@ -1184,21 +1378,19 @@ async function applyHeroCustom(){
   const {data} = await db.from("site_settings").select("*");
   if(!data) return;
   const m = {}; data.forEach(s=>m[s.key]=s.value);
-
   const b1=$("serverInviteBtn"), b2=$("heroBtn2");
   if(b1){ if(m.hero_btn1_text) b1.textContent=m.hero_btn1_text; if(m.hero_btn1_url) b1.href=m.hero_btn1_url; }
   if(b2){ if(m.hero_btn2_text) b2.textContent=m.hero_btn2_text; if(m.hero_btn2_url) b2.href=m.hero_btn2_url; }
-
   const hero=$("heroBox");
   if(hero){
-    if(m.hero_style==="glass") hero.classList.add("glass");
-    else hero.classList.remove("glass");
+    if(m.hero_style==="glass") hero.classList.remove("solid");
+    else hero.classList.add("solid");
   }
-
   const sk=$("skipSplash");
   if(sk) sk.innerHTML=`<span class="icon">${m.skip_icon||"⏭"}</span> ${m.skip_text||"تخطي"}`;
 }
 
+/* ====== دخول ديسكورد ====== */
 const DISCORD_CLIENT_ID="1567172148303372408";
 const DISCORD_REDIRECT="https://rex34x.github.io/Toor/";
 const discordLoginURL=`https://discord.com/api/oauth2/authorize?client_id=${DISCORD_CLIENT_ID}&redirect_uri=${encodeURIComponent(DISCORD_REDIRECT)}&response_type=code&scope=identify`;
@@ -1225,7 +1417,14 @@ if(code){
 
 async function showDiscordUser(user){
   const area=document.getElementById("authArea");
-  area.innerHTML=`<div class="user-chip" onclick="toggleUserMenu()">${user.avatar?`<img src="${user.avatar}" alt="">`:""}<span>${user.global_name||user.username}</span></div><div class="user-menu" id="userMenu"><div class="u-name">${user.global_name||user.username}</div><div class="u-role" id="userRoleTxt">عضو</div><button onclick="localStorage.removeItem('discordUser'); location.reload();">🚪 تسجيل الخروج</button></div>`;
+  const {data: prof} = await db.from("profiles").select("*").eq("discord_id", user.id).maybeSingle();
+  const displayName = (prof && prof.display_name) || user.global_name || user.username;
+  const avatar = (prof && prof.avatar_url) || user.avatar;
+
+  area.innerHTML=`<div class="user-chip" onclick="toggleUserMenu()">${avatar?`<img src="${avatar}" alt="">`:""}<span>${displayName}</span></div><div class="user-menu" id="userMenu"><div class="u-name">${displayName}</div><div class="u-role" id="userRoleTxt">عضو</div><button onclick="navigate('profile'); toggleUserMenu();">👤 ملفي الشخصي</button><button onclick="localStorage.removeItem('discordUser'); localStorage.removeItem('visitor_id'); location.reload();">🚪 تسجيل الخروج</button></div>`;
+
+  trackVisit();
+
   const ADMIN_ROLE_IDS={"1582762009005522996":"owner","1567712564589367346":"middle","1567714916796862686":"middle"};
   let adminRole=null;
   const adminRoles=(user.roles||[]).filter(r=>r in ADMIN_ROLE_IDS);
@@ -1235,7 +1434,7 @@ async function showDiscordUser(user){
     if(data) adminRole=data.role;
   }
   if(adminRole){
-    state.admin={display_name:user.global_name||user.username,role:adminRole,active:true,user_id:null};
+    state.admin={display_name:displayName,role:adminRole,active:true,user_id:null};
     state.user={id:null,email:"discord:"+user.id};
     const roleTxt = document.getElementById("userRoleTxt");
     if(roleTxt) roleTxt.textContent = "الصلاحية: "+adminRole;
@@ -1256,6 +1455,7 @@ async function loadAll(){
   await loadVoicesAdmin(); await loadRanksAdmin(); await loadLinksAdmin(); await loadTaqatAdmin();
   await loadViolations(); await loadMeetingsAdmin(); await loadUpdatesAdmin(); await loadSupport();
   await loadEventsAdmin(); await loadCustomSections(); await loadSettings(); await applyHeroCustom();
+  await loadAnimationSettings();
 }
 
 $("logoutBtn").addEventListener("click", ()=>{
@@ -1272,6 +1472,7 @@ loadSettings();
 loadRules(); loadVoices(); loadRanks(); loadLinks(); loadTaqat();
 loadUpdates(); loadMeetings(); loadEvents();
 trackVisit(); loadCustomSections(); applyHeroCustom();
+loadAnimationSettings();
 
 setInterval(async ()=>{
   if(state.admin){
