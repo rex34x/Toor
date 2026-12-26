@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>TOOR SERVER — FANTASY EDITION</title>
+<title>TOOR SERVER</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 :root{
@@ -60,18 +60,14 @@ a{text-decoration:none;color:inherit}
 #maintenanceScreen h1{font-size:48px;color:#ff9aa5}
 #maintenanceScreen p{font-size:18px;max-width:600px}
 
-/* الهيدر الفخم */
+/* الهيدر (بدون الاسم الكبير - فقط صورة الحساب على اليسار) */
 .topbar{
   position:relative;z-index:5;margin-top:24px;padding:18px 5%;
-  display:flex;align-items:center;justify-content:space-between;
+  display:flex;align-items:center;justify-content:flex-end;
   border-bottom:1px solid var(--line);
   background:linear-gradient(90deg,rgba(6,12,22,.4),rgba(6,12,22,.15));
   backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
   box-shadow:0 10px 40px rgba(0,0,0,.25);
-}
-.logo{
-  font-weight:900;font-size:26px;letter-spacing:8px;color:var(--ice);
-  text-shadow:0 0 24px rgba(169,234,255,.6);
 }
 .auth-area{display:flex;align-items:center;gap:10px;position:relative}
 .auth-btn{
@@ -80,15 +76,17 @@ a{text-decoration:none;color:inherit}
   backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
 }
 .auth-btn:hover{border-color:var(--ice);box-shadow:0 0 20px rgba(169,234,255,.35)}
-.user-chip{
-  display:flex;align-items:center;gap:10px;padding:7px 16px 7px 8px;
-  border-radius:999px;background:rgba(255,255,255,.08);color:var(--text-primary);
-  border:1px solid var(--line-strong);font-size:14px;font-weight:bold;
-  cursor:pointer;backdrop-filter:blur(12px);transition:.3s;
+.profile-avatar-btn{
+  width:48px;height:48px;border-radius:50%;
+  border:2px solid var(--accent);cursor:pointer;
+  overflow:hidden;background:rgba(255,255,255,.08);
+  display:grid;place-items:center;
+  box-shadow:0 0 20px rgba(169,234,255,.4);
+  transition:.3s;
 }
-.user-chip:hover{border-color:var(--ice);box-shadow:0 0 24px rgba(169,234,255,.35)}
-.user-chip img{width:34px;height:34px;border-radius:50%;border:2px solid var(--accent);object-fit:cover}
-.user-chip .avatar-placeholder{width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.12);display:grid;place-items:center;font-size:16px}
+.profile-avatar-btn:hover{transform:scale(1.05);box-shadow:0 0 30px rgba(169,234,255,.6)}
+.profile-avatar-btn img{width:100%;height:100%;object-fit:cover}
+.profile-avatar-btn .placeholder{font-size:20px;color:var(--text-primary)}
 
 /* قائمة الحساب */
 .user-menu{
@@ -120,7 +118,7 @@ a{text-decoration:none;color:inherit}
   font-size:10px;padding:2px 6px;border-radius:999px;font-weight:bold;
 }
 
-/* الشريط السفلي الزجاجي (بدون أبيض) */
+/* الشريط السفلي الزجاجي */
 #toorDock{
   position:fixed;z-index:80;bottom:18px;left:50%;transform:translateX(-50%);
   display:flex;gap:8px;padding:10px 16px;border-radius:999px;
@@ -140,7 +138,6 @@ a{text-decoration:none;color:inherit}
   box-shadow:0 0 24px rgba(169,234,255,.50);transform:translateY(-3px);
 }
 
-/* القائمة المنسدلة */
 #navMenu{
   position:fixed;z-index:90;bottom:84px;left:50%;transform:translateX(-50%) translateY(10px);
   display:none;flex-direction:column;gap:4px;padding:12px;border-radius:20px;
@@ -195,7 +192,6 @@ h3{color:var(--gold);font-size:20px;margin-top:0}
 p{line-height:1.95}
 .small{font-size:13.5px;color:var(--muted)}
 
-/* Hero فخم */
 .hero{
   min-height:500px;display:grid;place-items:center;text-align:center;
   padding:44px 24px;border-radius:38px;border:1px solid var(--hero-border);
@@ -285,20 +281,18 @@ select option{background:#0e1a2c;color:#f6fbff}
   animation:fadeUp .3s ease;cursor:pointer;
 }
 
-/* الزوار */
 .visitor-card{
   display:flex;align-items:center;gap:12px;padding:12px;border-radius:14px;
   background:rgba(255,255,255,.05);border:1px solid var(--line);margin-bottom:10px;
-  backdrop-filter:blur(10px);transition:.25s;
+  backdrop-filter:blur(10px);transition:.25s;cursor:pointer;
 }
-.visitor-card:hover{border-color:rgba(169,234,255,.5)}
+.visitor-card:hover{border-color:rgba(169,234,255,.5);transform:translateY(-2px)}
 .visitor-card img{width:48px;height:48px;border-radius:50%;border:2px solid var(--accent);object-fit:cover}
 .visitor-card .avatar-placeholder{width:48px;height:48px;border-radius:50%;background:rgba(255,255,255,.12);display:grid;place-items:center;font-size:20px}
 .visitor-card .info{flex:1}
 .visitor-card .info b{display:block;font-size:14.5px}
 .visitor-card .info span{font-size:11.5px;color:var(--muted)}
 
-/* البروفايل */
 .profile-card{
   display:flex;align-items:center;gap:16px;padding:22px;border-radius:22px;
   background:rgba(255,255,255,.06);border:1px solid var(--line);
@@ -310,11 +304,40 @@ select option{background:#0e1a2c;color:#f6fbff}
 .profile-card .pinfo b{font-size:20px;display:block;color:var(--ice)}
 .profile-card .pinfo span{font-size:13px;color:var(--gold);display:block;margin-top:4px}
 
+/* الستريكس / القصص */
+.stories-bar{display:flex;gap:12px;overflow-x:auto;padding:12px 4px;margin-bottom:18px}
+.story-item{
+  position:relative;min-width:86px;height:86px;border-radius:50%;
+  border:3px solid var(--accent);cursor:pointer;overflow:hidden;flex-shrink:0;
+  background:rgba(255,255,255,.08);display:grid;place-items:center;
+  box-shadow:0 0 18px rgba(169,234,255,.35);transition:.3s;
+}
+.story-item:hover{transform:scale(1.06);box-shadow:0 0 28px rgba(169,234,255,.55)}
+.story-item img{width:100%;height:100%;object-fit:cover}
+.story-item .story-label{position:absolute;bottom:2px;left:0;right:0;text-align:center;font-size:10px;color:#fff;text-shadow:0 0 4px #000;background:rgba(0,0,0,.4)}
+.story-add{
+  border:2px dashed var(--accent);background:rgba(169,234,255,.08);font-size:32px;color:var(--ice);
+}
+.story-view{
+  position:fixed;inset:0;z-index:400;background:rgba(0,0,0,.92);display:none;
+  place-items:center;padding:20px;
+}
+.story-view.open{display:grid}
+.story-view .story-box{
+  max-width:500px;width:100%;background:var(--support-bg);border:1px solid var(--support-border);
+  border-radius:20px;overflow:hidden;position:relative;box-shadow:0 30px 80px rgba(0,0,0,.8);
+}
+.story-view .story-box img{width:100%;max-height:70vh;object-fit:contain;background:#000}
+.story-view .story-box .story-caption{padding:16px;color:var(--text-primary);font-size:14.5px}
+.story-view .story-box .story-actions{padding:0 16px 16px;display:flex;gap:12px;align-items:center}
+.story-view .story-box .like-btn{background:rgba(255,255,255,.08);border:1px solid var(--line);padding:10px 16px;border-radius:12px;font-size:14px;cursor:pointer;display:flex;align-items:center;gap:6px}
+.story-view .story-box .like-btn.liked{background:rgba(255,80,100,.25);border-color:rgba(255,80,100,.6);color:#ff9aa5}
+.story-view .close-story{position:absolute;top:10px;left:10px;background:rgba(0,0,0,.6);border:0;color:#fff;font-size:22px;width:36px;height:36px;border-radius:50%;cursor:pointer}
+
 @media(max-width:760px){
 #toorDock{max-width:calc(100vw - 16px);padding:8px 10px;gap:4px;bottom:14px}
 #toorDock button{width:38px;height:38px;font-size:16px}
 .topbar{margin-top:14px;padding:14px 4%}
-.logo{font-size:20px;letter-spacing:5px}
 .auth-btn{padding:8px 12px;font-size:12px}
 .container{padding-bottom:120px;margin-top:22px}
 .hero{min-height:420px;border-radius:28px}
@@ -335,7 +358,6 @@ select option{background:#0e1a2c;color:#f6fbff}
 </div>
 
 <header class="topbar">
-  <div class="logo" id="topLogo">TOOR SERVER</div>
   <div class="auth-area" id="authArea">
     <a class="auth-btn" id="discordLoginBtn" href="#">تسجيل الدخول بديسكورد</a>
     <button id="notifBell" hidden>🔔<span class="dot" id="notifDot" hidden>0</span></button>
@@ -359,9 +381,22 @@ select option{background:#0e1a2c;color:#f6fbff}
   </div>
 </section>
 
+<section id="stories" class="page">
+  <h2>📸 قصص الأعضاء</h2>
+  <div class="stories-bar" id="storiesBar"></div>
+  <div class="card">
+    <h3>➕ أضف قصتك</h3>
+    <form id="storyForm">
+      <div class="field"><label>رابط الصورة</label><input id="storyImage" placeholder="https://..." required></div>
+      <div class="field"><label>تعليق (اختياري)</label><input id="storyCaption" maxlength="200"></div>
+      <button class="btn primary" type="submit">نشر القصة</button>
+    </form>
+    <div id="storyMsg" class="status"></div>
+  </div>
+</section>
+
 <section id="events" class="page"><h2>🎉 الفعاليات</h2><div class="grid" id="eventsList"></div></section>
 <section id="links" class="page"><h2>↗ روابط السيرفر</h2><div class="grid" id="linksList"></div></section>
-<section id="voice" class="page"><h2>♫ قنوات الصوت</h2><div class="grid" id="voicesList"></div></section>
 <section id="taqat" class="page"><h2>✧ الطاقات والتنبيهات</h2><div class="grid" id="taqatList"></div></section>
 <section id="rules" class="page"><h2>⚖ القوانين الإدارية</h2><div class="card" id="rulesList"></div></section>
 <section id="ranks" class="page"><h2>♛ الرتب والمهام</h2><div class="grid" id="ranksList"></div></section>
@@ -498,14 +533,6 @@ select option{background:#0e1a2c;color:#f6fbff}
           <div id="ruleMsg" class="status"></div>
         </div>
         <div class="card" style="margin-top:16px"><h3>📋 القوانين</h3><div id="rulesAdminList"></div></div>
-      </div>
-
-      <div class="admin-pane" data-pane="voices">
-        <div class="card"><h3>➕ إضافة قناة صوتية</h3>
-          <form id="voiceForm"><div class="field"><label>اسم القناة</label><input id="voiceTitle" required></div><div class="field"><label>الرابط</label><input id="voiceUrl" required></div><button class="btn primary" type="submit">إضافة</button></form>
-          <div id="voiceMsg" class="status"></div>
-        </div>
-        <div class="card" style="margin-top:16px"><h3>📋 القنوات</h3><div id="voicesAdminList"></div></div>
       </div>
 
       <div class="admin-pane" data-pane="ranks">
@@ -696,6 +723,7 @@ select option{background:#0e1a2c;color:#f6fbff}
 <div id="toorDock">
   <button id="menuToggle" title="القائمة">☰</button>
   <button data-page="home" title="الرئيسية">⌂</button>
+  <button data-page="stories" title="القصص">📸</button>
   <button data-page="profile" title="حسابي">👤</button>
   <button data-page="admin" title="الإدارة">⚙</button>
 </div>
@@ -710,6 +738,18 @@ select option{background:#0e1a2c;color:#f6fbff}
   </div>
 </div>
 
+<div class="story-view" id="storyView">
+  <div class="story-box">
+    <button class="close-story" onclick="closeStoryView()">✕</button>
+    <img id="storyViewImg" src="" alt="">
+    <div class="story-caption" id="storyViewCaption"></div>
+    <div class="story-actions">
+      <button class="like-btn" id="storyLikeBtn" onclick="toggleStoryLike()">❤️ <span id="storyLikeCount">0</span></button>
+      <span class="small" id="storyViewAuthor"></span>
+    </div>
+  </div>
+</div>
+
 <script>
 const SUPABASE_URL = "https://hffuizqmgrdzlfnyzcej.supabase.co";
 const SUPABASE_ANON_KEY = "sb_publishable_CIi85a8DH3RDBnDYn_0KIg_QztCm_Ye";
@@ -717,8 +757,8 @@ let db = null;
 try { db = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY); } catch (e) { console.error(e); }
 
 const $ = id => document.getElementById(id);
-const state = { user:null, admin:null, notifCount:0, lastNotifId:null, profile:null };
-const PRIMARY_OWNER_DISCORD_ID = "626594050912550912"; // حسابك أنت المالك الأساسي
+const state = { user:null, admin:null, notifCount:0, lastNotifId:null, profile:null, currentStory:null };
+const PRIMARY_OWNER_DISCORD_ID = "626594050912550912";
 
 window.skipSplash = function(){
   const s=$("splash"); if(s){ s.classList.add("hide"); setTimeout(()=>s.remove(),400); }
@@ -726,7 +766,7 @@ window.skipSplash = function(){
 };
 
 let menuLabels = {
-  home:"الرئيسية", events:"الفعاليات", links:"الروابط", voice:"الصوت",
+  home:"الرئيسية", stories:"📸 القصص", events:"الفعاليات", links:"الروابط",
   taqat:"الطاقات", rules:"القوانين", ranks:"الرتب", updates:"التحديثات",
   meetings:"الاجتماعات", admin:"الإدارة"
 };
@@ -755,12 +795,12 @@ function navigate(pageId){
   if(pageId==="meetings") loadMeetings();
   if(pageId==="updates") loadUpdates();
   if(pageId==="rules") loadRules();
-  if(pageId==="voice") loadVoices();
   if(pageId==="ranks") loadRanks();
   if(pageId==="links") loadLinks();
   if(pageId==="taqat") loadTaqat();
   if(pageId==="events") loadEvents();
   if(pageId==="profile") loadProfile();
+  if(pageId==="stories") loadStories();
   $("navMenu").classList.remove("open");
 }
 document.querySelectorAll("#toorDock button[data-page]").forEach(btn=>{
@@ -874,25 +914,23 @@ setTimeout(()=>{ if(window.skipSplash) skipSplash(); }, 1800);
 /* ====== الألوان ====== */
 function applyTheme(theme){
   const palettes = {
-    "default": { accent:"#8bc8e9", accent2:"#d9f4ff", heroA:"rgba(24,52,80,.92)", heroB:"rgba(8,14,26,.96)", supBg:"rgba(8,16,30,.6)", supBorder:"rgba(190,225,255,.35)", supHead:"rgba(169,234,255,.12)", supIcon:"#061320", text1:"#f6fbff", text2:"#9fb2c8", card:"rgba(255,255,255,.05)", bg:"radial-gradient(1400px 900px at 10% 0%,#1a4a75 0,transparent 45%),radial-gradient(1200px 800px at 95% 100%,#1d3a72 0,transparent 50%),linear-gradient(155deg,#03060e,#07101f 45%,#050912)", glow:"rgba(139,200,233,.45)", glass:"rgba(255,255,255,.05)", glassBorder:"rgba(255,255,255,.18)" },
-    "black":   { accent:"#888888", accent2:"#e0e0e0", heroA:"rgba(20,20,20,.92)", heroB:"rgba(5,5,5,.96)", supBg:"rgba(15,15,15,.6)", supBorder:"rgba(120,120,120,.4)", supHead:"rgba(200,200,200,.12)", supIcon:"#0a0a0a", text1:"#f0f0f0", text2:"#a0a0a0", card:"rgba(255,255,255,.05)", bg:"linear-gradient(155deg,#000,#0a0a0a 50%,#000)", glow:"rgba(136,136,136,.45)", glass:"rgba(255,255,255,.05)", glassBorder:"rgba(120,120,120,.3)" },
-    "dark":    { accent:"#6a8a9a", accent2:"#d0e0ea", heroA:"rgba(30,40,50,.92)", heroB:"rgba(10,15,20,.96)", supBg:"rgba(20,25,30,.6)", supBorder:"rgba(150,170,190,.4)", supHead:"rgba(180,200,220,.12)", supIcon:"#0a0f14", text1:"#e0e8f0", text2:"#8a9aaa", card:"rgba(255,255,255,.05)", bg:"linear-gradient(155deg,#0a0f15,#141c24 50%,#0a0f15)", glow:"rgba(106,138,154,.45)", glass:"rgba(255,255,255,.05)", glassBorder:"rgba(150,170,190,.3)" },
-    "snow":    { accent:"#5a9bc4", accent2:"#eaf5ff", heroA:"rgba(220,235,250,.85)", heroB:"rgba(190,215,240,.85)", supBg:"rgba(240,248,255,.6)", supBorder:"rgba(90,155,196,.4)", supHead:"rgba(90,155,196,.2)", supIcon:"#061320", text1:"#1a2a3a", text2:"#4a5a6a", card:"rgba(255,255,255,.6)", bg:"linear-gradient(155deg,#dbeaf7,#eef5fc 50%,#cfe3f5)", glow:"rgba(90,155,196,.45)", glass:"rgba(255,255,255,.45)", glassBorder:"rgba(90,155,196,.4)" },
-    "purple":  { accent:"#a56de8", accent2:"#e6d4ff", heroA:"rgba(60,20,100,.92)", heroB:"rgba(20,5,40,.96)", supBg:"rgba(30,10,55,.6)", supBorder:"rgba(165,109,232,.4)", supHead:"rgba(165,109,232,.15)", supIcon:"#1a0528", text1:"#f6f0ff", text2:"#b0a0c8", card:"rgba(165,109,232,.08)", bg:"linear-gradient(155deg,#1a0b2e,#2a1452 50%,#1a0b2e)", glow:"rgba(165,109,232,.45)", glass:"rgba(165,109,232,.08)", glassBorder:"rgba(165,109,232,.35)" },
-    "red":     { accent:"#e84a5a", accent2:"#ffd4d4", heroA:"rgba(90,20,20,.92)", heroB:"rgba(30,5,5,.96)", supBg:"rgba(45,10,10,.6)", supBorder:"rgba(232,74,90,.4)", supHead:"rgba(232,74,90,.15)", supIcon:"#1e0505", text1:"#fff0f0", text2:"#c8a0a0", card:"rgba(232,74,90,.08)", bg:"linear-gradient(155deg,#2b0a0a,#4a1111 50%,#2b0a0a)", glow:"rgba(232,74,90,.45)", glass:"rgba(232,74,90,.08)", glassBorder:"rgba(232,74,90,.35)" },
-    "green":   { accent:"#4ae86a", accent2:"#d4ffd9", heroA:"rgba(20,80,40,.92)", heroB:"rgba(5,30,15,.96)", supBg:"rgba(10,45,20,.6)", supBorder:"rgba(74,232,106,.4)", supHead:"rgba(74,232,106,.15)", supIcon:"#051e0f", text1:"#f0fff4", text2:"#a0c8b0", card:"rgba(74,232,106,.08)", bg:"linear-gradient(155deg,#0a2b15,#11542a 50%,#0a2b15)", glow:"rgba(74,232,106,.45)", glass:"rgba(74,232,106,.08)", glassBorder:"rgba(74,232,106,.35)" },
-    "gold":    { accent:"#e8c24a", accent2:"#fff3c4", heroA:"rgba(80,60,20,.92)", heroB:"rgba(30,20,5,.96)", supBg:"rgba(45,35,10,.6)", supBorder:"rgba(232,194,74,.4)", supHead:"rgba(232,194,74,.15)", supIcon:"#1e1405", text1:"#fffaf0", text2:"#c8b890", card:"rgba(232,194,74,.08)", bg:"linear-gradient(155deg,#2b200a,#544211 50%,#2b200a)", glow:"rgba(232,194,74,.45)", glass:"rgba(232,194,74,.08)", glassBorder:"rgba(232,194,74,.35)" },
-    "blue":    { accent:"#4aa8e8", accent2:"#c4e6ff", heroA:"rgba(20,50,90,.92)", heroB:"rgba(5,15,30,.96)", supBg:"rgba(10,25,45,.6)", supBorder:"rgba(74,168,232,.4)", supHead:"rgba(74,168,232,.15)", supIcon:"#050f1e", text1:"#f0f8ff", text2:"#a0b8d0", card:"rgba(74,168,232,.08)", bg:"linear-gradient(155deg,#0a1a2b,#113654 50%,#0a1a2b)", glow:"rgba(74,168,232,.45)", glass:"rgba(74,168,232,.08)", glassBorder:"rgba(74,168,232,.35)" },
-    "pink":    { accent:"#e84aa0", accent2:"#ffd4ec", heroA:"rgba(90,20,55,.92)", heroB:"rgba(30,5,20,.96)", supBg:"rgba(45,10,30,.6)", supBorder:"rgba(232,74,160,.4)", supHead:"rgba(232,74,160,.15)", supIcon:"#1e0514", text1:"#fff0f8", text2:"#c8a0c0", card:"rgba(232,74,160,.08)", bg:"linear-gradient(155deg,#2b0a1e,#54113a 50%,#2b0a1e)", glow:"rgba(232,74,160,.45)", glass:"rgba(232,74,160,.08)", glassBorder:"rgba(232,74,160,.35)" },
-    "orange":  { accent:"#e8884a", accent2:"#ffe0c4", heroA:"rgba(90,50,20,.92)", heroB:"rgba(30,15,5,.96)", supBg:"rgba(45,25,10,.6)", supBorder:"rgba(232,136,74,.4)", supHead:"rgba(232,136,74,.15)", supIcon:"#1e0f05", text1:"#fff6ee", text2:"#c8b098", card:"rgba(232,136,74,.08)", bg:"linear-gradient(155deg,#2b140a,#542811 50%,#2b140a)", glow:"rgba(232,136,74,.45)", glass:"rgba(232,136,74,.08)", glassBorder:"rgba(232,136,74,.35)" },
-    "cyan":    { accent:"#4ae8d8", accent2:"#c4fff9", heroA:"rgba(20,80,80,.92)", heroB:"rgba(5,30,30,.96)", supBg:"rgba(10,45,45,.6)", supBorder:"rgba(74,232,216,.4)", supHead:"rgba(74,232,216,.15)", supIcon:"#051e1e", text1:"#f0fffe", text2:"#a0c8c8", card:"rgba(74,232,216,.08)", bg:"linear-gradient(155deg,#0a2b2b,#115454 50%,#0a2b2b)", glow:"rgba(74,232,216,.45)", glass:"rgba(74,232,216,.08)", glassBorder:"rgba(74,232,216,.35)" }
+    "default": { accent:"#8bc8e9", accent2:"#d9f4ff", supBg:"rgba(8,16,30,.6)", supBorder:"rgba(190,225,255,.35)", supHead:"rgba(169,234,255,.12)", supIcon:"#061320", text1:"#f6fbff", text2:"#9fb2c8", card:"rgba(255,255,255,.05)", bg:"radial-gradient(1400px 900px at 10% 0%,#1a4a75 0,transparent 45%),radial-gradient(1200px 800px at 95% 100%,#1d3a72 0,transparent 50%),linear-gradient(155deg,#03060e,#07101f 45%,#050912)", glow:"rgba(139,200,233,.45)", glass:"rgba(255,255,255,.05)", glassBorder:"rgba(255,255,255,.18)" },
+    "black":   { accent:"#888888", accent2:"#e0e0e0", supBg:"rgba(15,15,15,.6)", supBorder:"rgba(120,120,120,.4)", supHead:"rgba(200,200,200,.12)", supIcon:"#0a0a0a", text1:"#f0f0f0", text2:"#a0a0a0", card:"rgba(255,255,255,.05)", bg:"linear-gradient(155deg,#000,#0a0a0a 50%,#000)", glow:"rgba(136,136,136,.45)", glass:"rgba(255,255,255,.05)", glassBorder:"rgba(120,120,120,.3)" },
+    "dark":    { accent:"#6a8a9a", accent2:"#d0e0ea", supBg:"rgba(20,25,30,.6)", supBorder:"rgba(150,170,190,.4)", supHead:"rgba(180,200,220,.12)", supIcon:"#0a0f14", text1:"#e0e8f0", text2:"#8a9aaa", card:"rgba(255,255,255,.05)", bg:"linear-gradient(155deg,#0a0f15,#141c24 50%,#0a0f15)", glow:"rgba(106,138,154,.45)", glass:"rgba(255,255,255,.05)", glassBorder:"rgba(150,170,190,.3)" },
+    "snow":    { accent:"#5a9bc4", accent2:"#eaf5ff", supBg:"rgba(240,248,255,.6)", supBorder:"rgba(90,155,196,.4)", supHead:"rgba(90,155,196,.2)", supIcon:"#061320", text1:"#1a2a3a", text2:"#4a5a6a", card:"rgba(255,255,255,.6)", bg:"linear-gradient(155deg,#dbeaf7,#eef5fc 50%,#cfe3f5)", glow:"rgba(90,155,196,.45)", glass:"rgba(255,255,255,.45)", glassBorder:"rgba(90,155,196,.4)" },
+    "purple":  { accent:"#a56de8", accent2:"#e6d4ff", supBg:"rgba(30,10,55,.6)", supBorder:"rgba(165,109,232,.4)", supHead:"rgba(165,109,232,.15)", supIcon:"#1a0528", text1:"#f6f0ff", text2:"#b0a0c8", card:"rgba(165,109,232,.08)", bg:"linear-gradient(155deg,#1a0b2e,#2a1452 50%,#1a0b2e)", glow:"rgba(165,109,232,.45)", glass:"rgba(165,109,232,.08)", glassBorder:"rgba(165,109,232,.35)" },
+    "red":     { accent:"#e84a5a", accent2:"#ffd4d4", supBg:"rgba(45,10,10,.6)", supBorder:"rgba(232,74,90,.4)", supHead:"rgba(232,74,90,.15)", supIcon:"#1e0505", text1:"#fff0f0", text2:"#c8a0a0", card:"rgba(232,74,90,.08)", bg:"linear-gradient(155deg,#2b0a0a,#4a1111 50%,#2b0a0a)", glow:"rgba(232,74,90,.45)", glass:"rgba(232,74,90,.08)", glassBorder:"rgba(232,74,90,.35)" },
+    "green":   { accent:"#4ae86a", accent2:"#d4ffd9", supBg:"rgba(10,45,20,.6)", supBorder:"rgba(74,232,106,.4)", supHead:"rgba(74,232,106,.15)", supIcon:"#051e0f", text1:"#f0fff4", text2:"#a0c8b0", card:"rgba(74,232,106,.08)", bg:"linear-gradient(155deg,#0a2b15,#11542a 50%,#0a2b15)", glow:"rgba(74,232,106,.45)", glass:"rgba(74,232,106,.08)", glassBorder:"rgba(74,232,106,.35)" },
+    "gold":    { accent:"#e8c24a", accent2:"#fff3c4", supBg:"rgba(45,35,10,.6)", supBorder:"rgba(232,194,74,.4)", supHead:"rgba(232,194,74,.15)", supIcon:"#1e1405", text1:"#fffaf0", text2:"#c8b890", card:"rgba(232,194,74,.08)", bg:"linear-gradient(155deg,#2b200a,#544211 50%,#2b200a)", glow:"rgba(232,194,74,.45)", glass:"rgba(232,194,74,.08)", glassBorder:"rgba(232,194,74,.35)" },
+    "blue":    { accent:"#4aa8e8", accent2:"#c4e6ff", supBg:"rgba(10,25,45,.6)", supBorder:"rgba(74,168,232,.4)", supHead:"rgba(74,168,232,.15)", supIcon:"#050f1e", text1:"#f0f8ff", text2:"#a0b8d0", card:"rgba(74,168,232,.08)", bg:"linear-gradient(155deg,#0a1a2b,#113654 50%,#0a1a2b)", glow:"rgba(74,168,232,.45)", glass:"rgba(74,168,232,.08)", glassBorder:"rgba(74,168,232,.35)" },
+    "pink":    { accent:"#e84aa0", accent2:"#ffd4ec", supBg:"rgba(45,10,30,.6)", supBorder:"rgba(232,74,160,.4)", supHead:"rgba(232,74,160,.15)", supIcon:"#1e0514", text1:"#fff0f8", text2:"#c8a0c0", card:"rgba(232,74,160,.08)", bg:"linear-gradient(155deg,#2b0a1e,#54113a 50%,#2b0a1e)", glow:"rgba(232,74,160,.45)", glass:"rgba(232,74,160,.08)", glassBorder:"rgba(232,74,160,.35)" },
+    "orange":  { accent:"#e8884a", accent2:"#ffe0c4", supBg:"rgba(45,25,10,.6)", supBorder:"rgba(232,136,74,.4)", supHead:"rgba(232,136,74,.15)", supIcon:"#1e0f05", text1:"#fff6ee", text2:"#c8b098", card:"rgba(232,136,74,.08)", bg:"linear-gradient(155deg,#2b140a,#542811 50%,#2b140a)", glow:"rgba(232,136,74,.45)", glass:"rgba(232,136,74,.08)", glassBorder:"rgba(232,136,74,.35)" },
+    "cyan":    { accent:"#4ae8d8", accent2:"#c4fff9", supBg:"rgba(10,45,45,.6)", supBorder:"rgba(74,232,216,.4)", supHead:"rgba(74,232,216,.15)", supIcon:"#051e1e", text1:"#f0fffe", text2:"#a0c8c8", card:"rgba(74,232,216,.08)", bg:"linear-gradient(155deg,#0a2b2b,#115454 50%,#0a2b2b)", glow:"rgba(74,232,216,.45)", glass:"rgba(74,232,216,.08)", glassBorder:"rgba(74,232,216,.35)" }
   };
   const p = palettes[theme] || palettes["default"];
   const root = document.documentElement.style;
   root.setProperty("--accent", p.accent);
   root.setProperty("--accent-2", p.accent2);
-  root.setProperty("--hero-bg", p.glass);
-  root.setProperty("--hero-border", p.glassBorder);
   root.setProperty("--support-bg", p.supBg);
   root.setProperty("--support-border", p.supBorder);
   root.setProperty("--support-header-bg", p.supHead);
@@ -929,7 +967,7 @@ async function loadSettings(){
   if(!data) return;
   const m = {};
   data.forEach(s=>m[s.key]=s.value);
-  if(m.site_name){ $("topLogo").textContent=m.site_name; if($("settingSiteName")) $("settingSiteName").value=m.site_name; }
+  if(m.site_name){ if($("settingSiteName")) $("settingSiteName").value=m.site_name; }
   if(m.discord_invite){ $("serverInviteBtn").href=m.discord_invite; if($("settingInvite")) $("settingInvite").value=m.discord_invite; }
   if(m.hero_title){ $("heroTitle").textContent=m.hero_title; if($("settingHeroTitle")) $("settingHeroTitle").value=m.hero_title; }
   if(m.hero_subtitle){ $("heroSubtitle").textContent=m.hero_subtitle; if($("settingHeroSubtitle")) $("settingHeroSubtitle").value=m.hero_subtitle; }
@@ -1175,6 +1213,93 @@ async function loadSupport(){
   });
 }
 
+/* ====== الستريكس / القصص ====== */
+async function loadStories(){
+  const bar = $("storiesBar"); if(!bar) return; bar.replaceChildren();
+  const {data} = await db.from("stories").select("*").order("created_at",{ascending:false});
+  const user = getDiscordUser();
+
+  const addItem = document.createElement("div");
+  addItem.className = "story-item story-add";
+  addItem.title = "أضف قصتك";
+  addItem.innerHTML = "＋";
+  addItem.onclick = ()=>{
+    const file = document.createElement("input");
+    file.type = "file"; file.accept = "image/*";
+    file.onchange = async ()=>{
+      const f = file.files[0]; if(!f) return;
+      const reader = new FileReader();
+      reader.onload = async ()=>{
+        const imageUrl = reader.result;
+        const cap = prompt("اكتب تعليق (اختياري):") || "";
+        const u = getDiscordUser();
+        if(!u){ alert("سجل دخولك بديسكورد أولاً"); return; }
+        await db.from("stories").insert({
+          discord_id: u.id,
+          author_name: u.global_name || u.username,
+          author_avatar: u.avatar,
+          image_url: imageUrl,
+          caption: cap
+        });
+        loadStories();
+      };
+      reader.readAsDataURL(f);
+    };
+    file.click();
+  };
+  bar.appendChild(addItem);
+
+  (data||[]).forEach(s=>{
+    const item = document.createElement("div");
+    item.className = "story-item";
+    item.innerHTML = `<img src="${s.image_url}" alt=""><div class="story-label">${s.author_name||"عضو"}</div>`;
+    item.onclick = ()=> openStoryView(s);
+    bar.appendChild(item);
+  });
+}
+
+function openStoryView(s){
+  state.currentStory = s;
+  $("storyViewImg").src = s.image_url;
+  $("storyViewCaption").textContent = s.caption || "";
+  $("storyViewAuthor").textContent = "بواسطة: " + (s.author_name || "عضو");
+  const liked = (s.likes||[]).includes(getDiscordUser()?.id);
+  $("storyLikeBtn").classList.toggle("liked", liked);
+  $("storyLikeCount").textContent = (s.likes||[]).length;
+  $("storyView").classList.add("open");
+}
+
+window.closeStoryView = ()=>{ $("storyView").classList.remove("open"); };
+
+window.toggleStoryLike = async ()=>{
+  const s = state.currentStory; if(!s) return;
+  const u = getDiscordUser(); if(!u){ alert("سجل دخولك أولاً"); return; }
+  let likes = s.likes || [];
+  if(likes.includes(u.id)) likes = likes.filter(x=>x !== u.id);
+  else likes.push(u.id);
+  await db.from("stories").update({likes}).eq("id", s.id);
+  s.likes = likes;
+  openStoryView(s);
+  loadStories();
+};
+
+$("storyForm").addEventListener("submit", async e=>{
+  e.preventDefault();
+  const u = getDiscordUser();
+  if(!u){ showMessage("storyMsg","سجل دخولك بديسكورد أولاً","error"); return; }
+  const {error} = await db.from("stories").insert({
+    discord_id: u.id,
+    author_name: u.global_name || u.username,
+    author_avatar: u.avatar,
+    image_url: $("storyImage").value.trim(),
+    caption: $("storyCaption").value.trim()
+  });
+  if(error){ showMessage("storyMsg","تعذر النشر","error"); return; }
+  showMessage("storyMsg","تم النشر ✅","ok");
+  $("storyForm").reset();
+  loadStories();
+});
+
 /* ====== بناء التابات حسب الرتبة ====== */
 function buildAdminTabs(){
   const tabsEl = $("adminTabs");
@@ -1201,7 +1326,6 @@ function buildAdminTabs(){
     tabs.push({ id:"meetings", label:"الاجتماعات", roles:["owner","vice","manager"] });
     tabs.push({ id:"violations", label:"المخالفات", roles:["owner","vice","manager"] });
     tabs.push({ id:"rules", label:"القوانين", roles:["owner","vice","manager"] });
-    tabs.push({ id:"voices", label:"الصوت", roles:["owner","vice","manager"] });
     tabs.push({ id:"ranks", label:"الرتب", roles:["owner","vice","manager"] });
     tabs.push({ id:"links", label:"الروابط", roles:["owner","vice","manager"] });
     tabs.push({ id:"taqat", label:"الطاقات", roles:["owner","vice","manager"] });
@@ -1232,7 +1356,6 @@ function buildAdminTabs(){
       if(t.id==="visitors") loadVisitors();
       if(t.id==="admins") loadAdmins();
       if(t.id==="rules") loadRulesAdmin();
-      if(t.id==="voices") loadVoicesAdmin();
       if(t.id==="ranks") loadRanksAdmin();
       if(t.id==="links") loadLinksAdmin();
       if(t.id==="taqat") loadTaqatAdmin();
@@ -1274,34 +1397,6 @@ async function loadRulesAdmin(){
     d.innerHTML=`<b>${r.title}</b> - ${r.description||""}`;
     const b=document.createElement("button"); b.className="btn small danger"; b.textContent="🗑️ حذف";
     b.onclick=async ()=>{ await db.from("site_rules").delete().eq("id",r.id); loadRulesAdmin(); loadRules(); };
-    d.append(b); list.append(d);
-  });
-}
-
-/* ====== الصوت ====== */
-async function loadVoices(){
-  const list=$("voicesList"); if(!list) return; list.innerHTML="";
-  const {data} = await db.from("site_voices").select("*").order("sort_order",{ascending:true});
-  (data||[]).forEach(v=>{
-    const c=document.createElement("div"); c.className="card";
-    c.innerHTML=`<h3>${v.title}</h3><a class="btn" href="${v.url}" target="_blank">فتح القناة</a>`;
-    list.append(c);
-  });
-}
-$("voiceForm").addEventListener("submit", async e=>{
-  e.preventDefault();
-  await db.from("site_voices").insert({title:$("voiceTitle").value, url:$("voiceUrl").value});
-  $("voiceForm").reset(); loadVoices(); loadVoicesAdmin();
-  showMessage("voiceMsg","تم الإضافة ✅","ok");
-});
-async function loadVoicesAdmin(){
-  const list=$("voicesAdminList"); if(!list) return; list.innerHTML="";
-  const {data} = await db.from("site_voices").select("*").order("sort_order",{ascending:true});
-  (data||[]).forEach(v=>{
-    const d=document.createElement("div"); d.className="item";
-    d.innerHTML=`<b>${v.title}</b> - ${v.url}`;
-    const b=document.createElement("button"); b.className="btn small danger"; b.textContent="🗑️ حذف";
-    b.onclick=async ()=>{ await db.from("site_voices").delete().eq("id",v.id); loadVoicesAdmin(); loadVoices(); };
     d.append(b); list.append(d);
   });
 }
@@ -1748,7 +1843,7 @@ async function showDiscordUser(user){
   const displayName = (prof && prof.display_name) || user.global_name || user.username;
   const avatar = (prof && prof.avatar_url) || user.avatar;
 
-  area.innerHTML=`<div class="user-chip" onclick="toggleUserMenu()">${avatar?`<img src="${avatar}" alt="">`:`<div class="avatar-placeholder">👤</div>`}<span>${displayName}</span></div><div class="user-menu" id="userMenu"><div class="u-head">${avatar?`<img src="${avatar}" alt="">`:`<div class="avatar-placeholder">👤</div>`}<div><div class="u-name">${displayName}</div><div class="u-role" id="userRoleTxt">عضو</div></div></div><button onclick="navigate('profile'); toggleUserMenu();">👤 ملفي الشخصي</button><button onclick="localStorage.removeItem('discordUser'); localStorage.removeItem('visitor_id'); location.reload();">🚪 تسجيل الخروج</button></div>`;
+  area.innerHTML=`<button class="profile-avatar-btn" onclick="toggleUserMenu()">${avatar?`<img src="${avatar}" alt="">`:`<span class="placeholder">👤</span>`}</button><div class="user-menu" id="userMenu"><div class="u-head">${avatar?`<img src="${avatar}" alt="">`:`<div class="avatar-placeholder">👤</div>`}<div><div class="u-name">${displayName}</div><div class="u-role" id="userRoleTxt">عضو</div></div></div><button onclick="navigate('profile'); toggleUserMenu();">👤 ملفي الشخصي</button><button onclick="localStorage.removeItem('discordUser'); localStorage.removeItem('visitor_id'); location.reload();">🚪 تسجيل الخروج</button></div>`;
 
   trackVisit();
 
@@ -1781,7 +1876,7 @@ window.toggleUserMenu = ()=>{ const m=$("userMenu"); if(m) m.classList.toggle("o
 
 async function loadAll(){
   await loadStats(); await loadVisitors(); await loadAdmins(); await loadRulesAdmin();
-  await loadVoicesAdmin(); await loadRanksAdmin(); await loadLinksAdmin(); await loadTaqatAdmin();
+  await loadRanksAdmin(); await loadLinksAdmin(); await loadTaqatAdmin();
   await loadViolations(); await loadMeetingsAdmin(); await loadUpdatesAdmin(); await loadSupport();
   await loadEventsAdmin(); await loadCustomSections(); await loadSettings(); await applyHeroCustom();
   await loadAnimationSettings();
@@ -1798,11 +1893,12 @@ $("visitorSearch")?.addEventListener("input", loadVisitors);
 
 buildMenu();
 loadSettings();
-loadRules(); loadVoices(); loadRanks(); loadLinks(); loadTaqat();
+loadRules(); loadRanks(); loadLinks(); loadTaqat();
 loadUpdates(); loadMeetings(); loadEvents();
 trackVisit(); loadCustomSections(); applyHeroCustom();
 loadAnimationSettings();
 checkMaintenance();
+loadStories();
 
 setInterval(async ()=>{
   if(state.admin){
