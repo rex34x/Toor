@@ -1039,3 +1039,810 @@ body.light-mode .bottom-nav button{color:var(--text-light)}
 <!-- Canvas for Snow & Particles -->
 <canvas id="snowCanvas" style="position:fixed;inset:0;z-index:0;pointer-events:none"></canvas>
 <canvas id="particlesCanvas" style="position:fixed;inset:0;z-index:0;pointer-events:none"></canvas>
+<script>
+// ============================================================
+// TOOR ROYAL COMMUNITY · JavaScript كامل (الجزء 4)
+// ============================================================
+
+const SUPABASE_URL = "https://hffuizqmgrdzlfnyzcej.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_CIi85a8DH3RDBnDYn_0KIg_QztCm_Ye";
+const PRIMARY_OWNER_DISCORD_ID = "626594050912550912";
+const DISCORD_CLIENT_ID = "1567172148303372408";
+const DISCORD_REDIRECT = "https://rex34x.github.io/Toor/";
+
+let db = null;
+try { db = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY); } catch(e) { console.error(e); }
+
+const $ = id => document.getElementById(id);
+const state = {
+  user:null, profile:null, roles:[], perms:{}, adminRole:null,
+  appearance:null, sections:[], templates:[]
+};
+
+// ============================================================
+// Helpers
+// ============================================================
+function toast(msg, type=""){
+  const box = $("toastBox"); if(!box) return;
+  const t = document.createElement("div");
+  t.className = "toast " + type;
+  t.textContent = msg;
+  box.appendChild(t);
+  setTimeout(()=>{ t.style.opacity="0"; t.style.transition="opacity .4s"; setTimeout(()=>t.remove(),400); }, 3400);
+}
+function getDiscordUser(){ const s = localStorage.getItem("discordUser"); return s ? JSON.parse(s) : null; }
+function discordAvatarUrl(u){
+  if(!u) return "";
+  if(u.avatar && u.avatar.startsWith("http")) return u.avatar;
+  if(u.avatar && u.id) return `https://cdn.discordapp.com/avatars/${u.id}/${u.avatar}.png?size=256`;
+  if(u.id) return `https://cdn.discordapp.com/embed/avatars/${Number(BigInt(u.id) % BigInt(5))}.png`;
+  return "";
+}
+function escapeHtml(s){ return String(s||"").replace(/[&<>"']/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+function fmtDate(d){ try{ return new Date(d).toLocaleString("ar-SA"); }catch(e){ return "—"; } }
+async function logAction(action, details=""){
+  try{
+    await db.from("audit_logs").insert({
+      actor_discord_id: state.user?.id || null,
+      actor_name: state.user?.username || "نظام",
+      action, details
+    });
+  }catch(e){}
+}
+
+// ============================================================
+// Modal
+// ============================================================
+window.closeModal = ()=>{ $("modalOverlay").classList.remove("show"); };
+function openModal(title, html){
+  $("modalTitle").innerHTML = title + ' <button class="close" onclick="closeModal()">✕</button>';
+  $("modalBody").innerHTML = html;
+  $("modalOverlay").classList.add("show");
+}
+$("modalOverlay")?.addEventListener("click", e=>{ if(e.target.id === "modalOverlay") closeModal(); });
+
+// ============================================================
+// إخفاء شاشة الترحيب بعد 2 ثانية (حل احتياطي)
+// ============================================================
+setTimeout(()=>{ $("splashScreen")?.classList.add("hide"); }, 2000);
+window.addEventListener("error", ()=>{ $("splashScreen")?.classList.add("hide"); });
+
+// ============================================================
+// Snow + Particles
+// ============================================================
+(function(){
+  const c = $("snowCanvas"); if(!c) return;
+  const ctx = c.getContext("2d");
+  let w, h, flakes = [], cfg = { enabled:true, count:90, speed:1 };
+  function resize(){
+    const r = Math.min(devicePixelRatio || 1, 2);
+    w = innerWidth; h = innerHeight;
+    c.width = w * r; c.height = h * r;
+    c.style.width = w + "px"; c.style.height = h + "px";
+    ctx.setTransform(r, 0, 0, r, 0, 0);
+    flakes = Array.from({ length: Math.min(cfg.count, Math.floor(w / 10)) }, ()=>({
+      x: Math.random()*w, y: Math.random()*h,
+      r: Math.random()*2 + .8,
+      speed: (Math.random()*.6 + .3) * cfg.speed,
+      drift: (Math.random() - .5) * .5,
+      alpha: Math.random()*.6 + .4
+    }));
+  }
+  function draw(){
+    requestAnimationFrame(draw);
+    if(!cfg.enabled){ ctx.clearRect(0,0,w,h); return; }
+    ctx.clearRect(0,0,w,h);
+    const col = getComputedStyle(document.documentElement).getPropertyValue("--secondary").trim() || "#fbbf24";
+    flakes.forEach(f=>{
+      ctx.beginPath(); ctx.fillStyle = col;
+      ctx.globalAlpha = f.alpha;
+      ctx.arc(f.x, f.y, f.r, 0, Math.PI*2); ctx.fill();
+      f.y += f.speed; f.x += f.drift;
+      if(f.y > h){ f.y = -5; f.x = Math.random()*w; }
+      if(f.x < 0 || f.x > w) f.drift *= -1;
+    });
+    ctx.globalAlpha = 1;
+  }
+  window.setSnowConfig = (newCfg)=>{ Object.assign(cfg, newCfg || {}); resize(); };
+  resize();
+  addEventListener("resize", resize);
+  draw();
+})();
+
+// ============================================================
+// Appearance
+// ============================================================
+function applyAppearance(cfg){
+  if(!cfg) return;
+  const c = cfg.colors || {};
+  const g = cfg.glass || {};
+  const e = cfg.effects || {};
+  const a = cfg.animations || {};
+  const t = cfg.typography || {};
+  const b = cfg.buttons || {};
+  const cnt = cfg.content || {};
+  const root = document.documentElement.style;
+  if(c.primary) root.setProperty("--primary", c.primary);
+  if(c.secondary) root.setProperty("--secondary", c.secondary);
+  if(c.accent) root.setProperty("--accent", c.accent);
+  if(c.border) root.setProperty("--border", c.border);
+  if(g.blur !== undefined) root.setProperty("--glass-blur", g.blur + "px");
+  if(t.font) root.setProperty("--font-family", t.font);
+  if(b.border_radius) root.setProperty("--btn-radius", b.border_radius + "px");
+
+  if(cfg.mode === "light") document.body.classList.add("light-mode");
+  else document.body.classList.remove("light-mode");
+
+  if(cnt.server_name){
+    if($("brandName")) $("brandName").textContent = cnt.server_name;
+    if($("footerBrand")) $("footerBrand").textContent = cnt.server_name;
+  }
+  if(cnt.tagline && $("brandTag")) $("brandTag").textContent = cnt.tagline;
+  if(cnt.hero_title && $("heroTitle")) $("heroTitle").textContent = cnt.hero_title;
+  if(cnt.hero_subtitle && $("heroSub")) $("heroSub").textContent = cnt.hero_subtitle;
+  if(cnt.footer_text && $("footerText")) $("footerText").textContent = cnt.footer_text;
+  if(cnt.logo && $("brandLogo")) $("brandLogo").textContent = cnt.logo;
+
+  if(window.setSnowConfig){
+    window.setSnowConfig({
+      enabled: e.snow_enabled !== false,
+      count: e.snow_count || 90,
+      speed: e.snow_speed || 1
+    });
+  }
+  if(a.enabled === false) document.body.classList.add("no-animations");
+  else document.body.classList.remove("no-animations");
+  state.appearance = cfg;
+}
+
+async function loadAppearance(){
+  try{
+    const {data} = await db.from("appearance_settings").select("*").eq("is_published", true).order("updated_at",{ascending:false}).limit(1).maybeSingle();
+    if(data && data.config) applyAppearance(data.config);
+  }catch(e){ console.warn(e); }
+}
+
+// ============================================================
+// Seasonal Themes
+// ============================================================
+async function loadSeasonalThemes(){
+  try{
+    const {data} = await db.from("seasonal_themes").select("*").eq("active", true).limit(1).maybeSingle();
+    if(data){
+      if(data.theme_key === "christmas" || (data.config && data.config.snow)){
+        document.body.classList.add("christmas-mode");
+      }
+    }
+  }catch(e){}
+}
+
+// ============================================================
+// Discord Login
+// ============================================================
+const discordLoginURL = `https://discord.com/api/oauth2/authorize?client_id=${DISCORD_CLIENT_ID}&redirect_uri=${encodeURIComponent(DISCORD_REDIRECT)}&response_type=code&scope=identify`;
+$("landingLoginBtn").href = discordLoginURL;
+
+// Callback
+const urlParams = new URLSearchParams(location.search);
+const code = urlParams.get("code");
+if(code){
+  (async ()=>{
+    try{
+      const res = await fetch("https://hffuizqmgrdzlfnyzcej.supabase.co/functions/v1/discord-auth",{
+        method:"POST",
+        headers:{"Content-Type":"application/json","apikey":SUPABASE_ANON_KEY,"Authorization":"Bearer "+SUPABASE_ANON_KEY},
+        body: JSON.stringify({ code })
+      });
+      const user = await res.json();
+      if(user.id){
+        localStorage.setItem("discordUser", JSON.stringify(user));
+        history.replaceState({}, document.title, location.pathname);
+        await bootUser(user);
+      } else {
+        toast("فشل تسجيل الدخول", "error");
+      }
+    }catch(e){ console.error(e); toast("خطأ في تسجيل الدخول", "error"); }
+  })();
+}
+
+// ============================================================
+// Boot
+// ============================================================
+async function bootUser(user){
+  state.user = user;
+  await syncProfileFromDiscord(user);
+
+  let adminRole = null;
+  try{
+    const {data:adm} = await db.from("admin_users").select("*").eq("discord_id", user.id).eq("active", true).maybeSingle();
+    if(adm) adminRole = adm.role;
+  }catch(e){}
+  if(user.id === PRIMARY_OWNER_DISCORD_ID) adminRole = "owner";
+  state.adminRole = adminRole;
+
+  await loadMemberRoles(user.id);
+  $("landingScreen").classList.add("hide");
+  updateUserUI();
+  updateSideProfile();
+  await loadHomepageData();
+  await loadNotifications();
+}
+
+async function syncProfileFromDiscord(user){
+  try{
+    const avatarUrl = discordAvatarUrl(user);
+    const name = user.global_name || user.username || "عضو";
+    const {data:existing} = await db.from("member_profiles").select("*").eq("discord_id", user.id).maybeSingle();
+    if(!existing){
+      await db.from("member_profiles").insert({
+        discord_id: user.id, display_name: name,
+        username: user.username || "", avatar_hash: user.avatar || "",
+        avatar_url: avatarUrl, points: 10
+      });
+    } else {
+      await db.from("member_profiles").update({
+        display_name: name, username: user.username || "",
+        avatar_hash: user.avatar || "", avatar_url: avatarUrl,
+        last_sync: new Date().toISOString(),
+        last_seen: new Date().toISOString()
+      }).eq("discord_id", user.id);
+    }
+    const {data:mr} = await db.from("member_roles").select("*").eq("discord_id", user.id);
+    if(!mr || !mr.length){
+      await db.from("member_roles").insert({ discord_id: user.id, role_key: "member", assigned_by: "system" });
+    }
+    const {data:prof} = await db.from("member_profiles").select("*").eq("discord_id", user.id).maybeSingle();
+    state.profile = prof;
+  }catch(e){ console.warn(e); }
+}
+
+async function loadMemberRoles(discordId){
+  try{
+    const {data:mr} = await db.from("member_roles").select("*").eq("discord_id", discordId);
+    const keys = (mr || []).map(r=>r.role_key);
+    if(keys.length === 0){ state.roles = []; state.perms = {}; return; }
+    const {data:roles} = await db.from("site_roles").select("*").in("role_key", keys);
+    state.roles = (roles || []).sort((a,b)=>(b.priority||0) - (a.priority||0));
+    state.perms = {};
+    state.roles.forEach(r=>{
+      try{
+        const p = typeof r.permissions === "string" ? JSON.parse(r.permissions) : (r.permissions||{});
+        Object.assign(state.perms, p);
+      }catch(e){}
+    });
+  }catch(e){}
+}
+
+function updateUserUI(){
+  const u = state.user; if(!u) return;
+  const av = state.profile?.avatar_url || discordAvatarUrl(u);
+  const name = state.profile?.display_name || u.global_name || u.username || "عضو";
+  if($("userAvatar")) $("userAvatar").src = av;
+  if($("udAvatar")) $("udAvatar").src = av;
+  if($("udName")) $("udName").textContent = name;
+  if($("udRole")) $("udRole").textContent = state.roles[0]?.name || "عضو";
+  if($("udAdmin")) $("udAdmin").style.display = state.adminRole ? "flex" : "none";
+}
+
+function updateSideProfile(){
+  const u = state.user;
+  if(!u){
+    if($("spName")) $("spName").textContent = "زائر";
+    if($("spRole")) $("spRole").textContent = "سجّل الدخول";
+    if($("spActions")) $("spActions").innerHTML = `<button class="primary" onclick="location.href='${discordLoginURL}'">💬 تسجيل الدخول</button>`;
+    return;
+  }
+  const av = state.profile?.avatar_url || discordAvatarUrl(u);
+  if($("spAvatar")) $("spAvatar").src = av;
+  if($("spName")) $("spName").textContent = state.profile?.display_name || u.global_name || u.username;
+  if($("spRole")) $("spRole").textContent = state.roles[0]?.name || "عضو";
+  if($("spPoints")) $("spPoints").textContent = state.profile?.points || 0;
+  if($("spPosts")) $("spPosts").textContent = state.profile?.posts_count || 0;
+  if($("spJoined")) $("spJoined").textContent = state.profile?.joined_at ? new Date(state.profile.joined_at).toLocaleDateString("ar-SA") : "—";
+
+  const actions = $("spActions"); actions.innerHTML = "";
+  if(state.adminRole){
+    const b = document.createElement("button");
+    b.className = "admin"; b.innerHTML = "🛡️ لوحة الإدارة";
+    b.onclick = showAdmin; actions.appendChild(b);
+  }
+  const profileBtn = document.createElement("button");
+  profileBtn.innerHTML = "👤 الملف الشخصي";
+  profileBtn.onclick = openMyProfile; actions.appendChild(profileBtn);
+
+  const logoutBtn = document.createElement("button");
+  logoutBtn.className = "logout";
+  logoutBtn.innerHTML = "🚪 تسجيل الخروج";
+  logoutBtn.onclick = logout; actions.appendChild(logoutBtn);
+}
+
+function logout(){
+  if(!confirm("تسجيل الخروج؟")) return;
+  localStorage.removeItem("discordUser"); location.reload();
+}
+
+// ============================================================
+// Top nav
+// ============================================================
+$("topBurger").onclick = ()=> $("topLinks").classList.toggle("open");
+$("btnUser").onclick = (e)=>{ e.stopPropagation(); $("userDropdown").classList.toggle("open"); };
+document.addEventListener("click", ()=>{ $("userDropdown")?.classList.remove("open"); });
+$("userDropdown")?.addEventListener("click", e=>e.stopPropagation());
+$("udProfile").onclick = ()=>{ $("userDropdown").classList.remove("open"); openMyProfile(); };
+$("udAdmin").onclick = ()=>{ $("userDropdown").classList.remove("open"); showAdmin(); };
+$("udLogout").onclick = ()=>{ $("userDropdown").classList.remove("open"); logout(); };
+
+$("btnTheme").onclick = ()=>{
+  document.body.classList.toggle("light-mode");
+  $("btnTheme").textContent = document.body.classList.contains("light-mode") ? "☀️" : "🌙";
+  try{ localStorage.setItem("themeMode", document.body.classList.contains("light-mode") ? "light" : "dark"); }catch(e){}
+};
+if(localStorage.getItem("themeMode") === "light"){
+  document.body.classList.add("light-mode");
+  if($("btnTheme")) $("btnTheme").textContent = "☀️";
+}
+
+$("btnJoin").onclick = ()=>{
+  if(state.appearance?.content?.discord_invite) window.open(state.appearance.content.discord_invite, "_blank");
+  else toast("رابط الديسكورد غير مضبوط", "error");
+};
+
+document.querySelectorAll(".top-links a[data-top]").forEach(a=>{
+  a.onclick = ()=>{
+    document.querySelectorAll(".top-links a").forEach(x=>x.classList.remove("active"));
+    a.classList.add("active");
+    const tab = a.dataset.top;
+    if(tab === "home") window.scrollTo({top:0,behavior:"smooth"});
+    if(tab === "community") openCommunityView();
+    if(tab === "templates") openTemplatesView();
+    if(tab === "complaints") $("complaintsSection").scrollIntoView({behavior:"smooth"});
+    if(tab === "members") openMembersView();
+    if(tab === "admin") showAdmin();
+    $("topLinks").classList.remove("open");
+  };
+});
+document.querySelectorAll(".bottom-nav button").forEach(b=>{
+  b.onclick = ()=>{
+    document.querySelectorAll(".bottom-nav button").forEach(x=>x.classList.remove("active"));
+    b.classList.add("active");
+    const t = b.dataset.bnav;
+    if(t === "home") window.scrollTo({top:0,behavior:"smooth"});
+    if(t === "community") openCommunityView();
+    if(t === "templates") openTemplatesView();
+    if(t === "complaints") $("complaintsSection").scrollIntoView({behavior:"smooth"});
+    if(t === "admin") showAdmin();
+  };
+});
+
+// ============================================================
+// Homepage
+// ============================================================
+async function loadHomepageData(){
+  try{
+    const [m, t, tp] = await Promise.all([
+      db.from("member_profiles").select("*",{count:"exact",head:true}),
+      db.from("community_topics").select("*",{count:"exact",head:true}),
+      db.from("site_templates").select("*",{count:"exact",head:true}).eq("visible", true)
+    ]);
+    const mc = m.count||0, tc = t.count||0, tpc = tp.count||0;
+    if($("statMembers")) $("statMembers").textContent = mc.toLocaleString();
+    if($("statTopics")) $("statTopics").textContent = tc.toLocaleString();
+    if($("statTemplates")) $("statTemplates").textContent = tpc.toLocaleString();
+    if($("msMembers")) $("msMembers").textContent = mc.toLocaleString();
+    if($("msTopics")) $("msTopics").textContent = tc.toLocaleString();
+    if($("msOnline")) $("msOnline").textContent = Math.max(1, Math.round(mc*0.3));
+  }catch(e){}
+
+  // Featured
+  try{
+    const {data:ms} = await db.from("member_profiles").select("*").order("points",{ascending:false}).limit(8);
+    const grid = $("featuredGrid"); grid.innerHTML = "";
+    (ms||[]).forEach((m,i)=>{
+      const item = document.createElement("div");
+      item.className = "featured-member";
+      item.innerHTML = `
+        <div class="fm-avatar">
+          <span class="fm-crown">${i<3?"👑":"🌟"}</span>
+          <img src="${m.avatar_url || 'https://cdn.discordapp.com/embed/avatars/0.png'}" alt="">
+        </div>
+        <div class="fm-name">${escapeHtml(m.display_name || "عضو")}</div>
+      `;
+      item.onclick = ()=> openMemberProfile(m.discord_id);
+      grid.appendChild(item);
+    });
+    if(!(ms||[]).length) grid.innerHTML = '<div class="small">لا يوجد أعضاء بعد.</div>';
+  }catch(e){}
+
+  // Sections
+  try{
+    const {data:secs} = await db.from("community_sections").select("*").eq("visible", true).order("sort_order",{ascending:true});
+    state.sections = secs || [];
+    const list = $("sectionsList"); list.innerHTML = "";
+    for(const s of (secs||[])){
+      const {count:tc} = await db.from("community_topics").select("*",{count:"exact",head:true}).eq("section_key", s.section_key);
+      const row = document.createElement("div");
+      row.className = "section-card";
+      row.innerHTML = `
+        <div class="sc-icon" style="background:${s.color}22;color:${s.color}">${s.icon || "💬"}</div>
+        <div class="sc-info"><b>${escapeHtml(s.title)}</b><span>${escapeHtml(s.description || "")}</span></div>
+        <div class="sc-stats"><div class="ns"><b>${tc||0}</b><span>موضوع</span></div></div>
+        <div class="sc-arrow">‹</div>
+      `;
+      row.onclick = ()=> openSectionView(s);
+      list.appendChild(row);
+    }
+  }catch(e){}
+
+  // Templates preview
+  try{
+    const {data:tps} = await db.from("site_templates").select("*").eq("visible", true).order("sort_order",{ascending:true}).limit(6);
+    const wrap = $("templatesPreview"); wrap.innerHTML = "";
+    (tps||[]).forEach(t=>{
+      const card = document.createElement("div");
+      card.className = "template-card";
+      card.innerHTML = `
+        <div class="tc-icon" style="color:${t.color||'#f59e0b'}">${t.icon || "🔗"}</div>
+        <div class="tc-name">${escapeHtml(t.name)}</div>
+        <div class="tc-desc">${escapeHtml(t.description || "")}</div>
+        <div class="tc-btn">فتح ↗</div>
+      `;
+      card.onclick = ()=>{ if(t.url) window.open(t.url, "_blank"); };
+      wrap.appendChild(card);
+    });
+    if(!(tps||[]).length) wrap.innerHTML = '<div class="small">لا توجد روابط بعد.</div>';
+  }catch(e){}
+
+  // Latest posts
+  try{
+    const {data:topics} = await db.from("community_topics").select("*").order("created_at",{ascending:false}).limit(6);
+    const wrap = $("latestPosts");
+    wrap.innerHTML = (topics||[]).map(t=>`
+      <div class="latest-item" onclick="openTopicById(${t.id})">
+        <div class="li-avatar"><img src="${t.author_avatar || 'https://cdn.discordapp.com/embed/avatars/0.png'}" alt=""></div>
+        <div class="li-info"><b>${escapeHtml(t.title)}</b><span>بواسطة ${escapeHtml(t.author_name || "عضو")} · ${fmtDate(t.created_at)}</span></div>
+        <div class="li-replies">💬 ${t.replies_count || 0}</div>
+      </div>
+    `).join("") || '<div class="small">لا توجد مواضيع بعد.</div>';
+  }catch(e){}
+
+  // Latest members
+  try{
+    const {data:ms} = await db.from("member_profiles").select("*").order("joined_at",{ascending:false}).limit(5);
+    const wrap = $("latestMembers");
+    wrap.innerHTML = (ms||[]).map(m=>`
+      <div class="latest-item" onclick="openMemberProfile('${m.discord_id}')">
+        <div class="li-avatar"><img src="${m.avatar_url || 'https://cdn.discordapp.com/embed/avatars/0.png'}" alt=""></div>
+        <div class="li-info"><b>${escapeHtml(m.display_name || "عضو")}</b><span>انضم ${m.joined_at ? new Date(m.joined_at).toLocaleDateString("ar-SA") : "—"}</span></div>
+      </div>
+    `).join("") || '<div class="small">لا يوجد أعضاء.</div>';
+  }catch(e){}
+}
+
+// ============================================================
+// Notifications
+// ============================================================
+async function loadNotifications(){
+  if(!state.user) return;
+  try{
+    const {data} = await db.from("member_notifications")
+      .select("*")
+      .or(`discord_id.eq.${state.user.id},discord_id.is.null`)
+      .eq("is_read", false);
+    const count = (data||[]).length;
+    const badge = $("notifCount");
+    if(badge){ badge.hidden = count === 0; badge.textContent = count; }
+  }catch(e){}
+}
+$("btnNotif").onclick = async ()=>{
+  if(!state.user){ toast("سجل دخولك أولاً", "error"); return; }
+  const {data} = await db.from("member_notifications")
+    .select("*")
+    .or(`discord_id.eq.${state.user.id},discord_id.is.null`)
+    .order("created_at",{ascending:false}).limit(30);
+  const html = (data||[]).map(n=>`
+    <div class="complaint-item">
+      <div class="ci-head"><span class="ci-title">${escapeHtml(n.title||"")}</span></div>
+      <div class="ci-meta">${escapeHtml(n.message||"")}</div>
+      <div class="ci-meta">${fmtDate(n.created_at)}</div>
+    </div>
+  `).join("") || '<div class="empty-state"><div class="es-ico">🔔</div>لا توجد إشعارات.</div>';
+  openModal("🔔 الإشعارات", html);
+  try{
+    await db.from("member_notifications").update({is_read: true})
+      .or(`discord_id.eq.${state.user.id},discord_id.is.null`)
+      .eq("is_read", false);
+    if($("notifCount")){ $("notifCount").hidden = true; $("notifCount").textContent = 0; }
+  }catch(e){}
+};
+
+// ============================================================
+// Community
+// ============================================================
+window.openCommunityView = ()=>{
+  if(state.sections.length === 0){ toast("لا توجد أقسام", "error"); return; }
+  const html = `
+    <div style="display:grid;gap:10px">
+      ${state.sections.map(s=>`
+        <div class="section-card" onclick="closeModal(); openSectionViewById('${s.section_key}')">
+          <div class="sc-icon" style="background:${s.color}22;color:${s.color}">${s.icon || "💬"}</div>
+          <div class="sc-info"><b>${escapeHtml(s.title)}</b><span>${escapeHtml(s.description || "")}</span></div>
+          <div class="sc-arrow">‹</div>
+        </div>
+      `).join("")}
+    </div>
+    <div style="margin-top:14px">
+      <button class="btn primary block" onclick="openNewTopicModal()">➕ موضوع جديد</button>
+    </div>
+  `;
+  openModal("💬 أقسام المجتمع", html);
+};
+window.openSectionViewById = async (key)=>{
+  const {data:s} = await db.from("community_sections").select("*").eq("section_key", key).maybeSingle();
+  if(s) openSectionView(s);
+};
+window.openSectionView = async (section)=>{
+  const {data:topics} = await db.from("community_topics").select("*").eq("section_key", section.section_key).order("is_pinned",{ascending:false}).order("created_at",{ascending:false}).limit(50);
+  const html = `
+    <div style="margin-bottom:12px">
+      <button class="btn primary" onclick="openNewTopicModal('${section.section_key}')">➕ موضوع جديد في ${escapeHtml(section.title)}</button>
+    </div>
+    <div style="display:grid;gap:8px">
+      ${(topics||[]).map(t=>`
+        <div class="latest-item" onclick="closeModal(); openTopicById(${t.id})">
+          <div class="li-avatar"><img src="${t.author_avatar || 'https://cdn.discordapp.com/embed/avatars/0.png'}" alt=""></div>
+          <div class="li-info"><b>${t.is_pinned ? "📌 " : ""}${escapeHtml(t.title)}</b><span>بواسطة ${escapeHtml(t.author_name || "عضو")} · ${fmtDate(t.created_at)}</span></div>
+          <div class="li-replies">💬 ${t.replies_count || 0}</div>
+        </div>
+      `).join("") || '<div class="empty-state"><div class="es-ico">📭</div>لا توجد مواضيع بعد.</div>'}
+    </div>
+  `;
+  openModal(`${section.icon || "💬"} ${escapeHtml(section.title)}`, html);
+};
+window.openNewTopicModal = (preselectKey = null)=>{
+  if(!state.user){ toast("سجل دخولك أولاً", "error"); return; }
+  const options = state.sections.map(s=>`<option value="${s.section_key}" ${s.section_key === preselectKey ? "selected" : ""}>${s.icon} ${escapeHtml(s.title)}</option>`).join("");
+  const html = `
+    <label class="small">القسم</label>
+    <select class="btn glass" style="width:100%;margin-bottom:8px;padding:10px" id="ntSection">${options}</select>
+    <label class="small">العنوان</label>
+    <input class="btn glass" style="width:100%;margin-bottom:8px;padding:10px" id="ntTitle" placeholder="عنوان الموضوع">
+    <label class="small">المحتوى</label>
+    <textarea class="btn glass" style="width:100%;margin-bottom:8px;padding:10px;min-height:100px" id="ntContent" placeholder="اكتب محتوى موضوعك..."></textarea>
+    <button class="btn primary block" onclick="submitNewTopic()">🚀 نشر الموضوع</button>
+  `;
+  openModal("➕ موضوع جديد", html);
+};
+window.submitNewTopic = async ()=>{
+  if(!state.user){ toast("سجل دخولك", "error"); return; }
+  const sectionKey = $("ntSection").value;
+  const title = $("ntTitle").value.trim();
+  const content = $("ntContent").value.trim();
+  if(!title || !content){ toast("املأ الحقول", "error"); return; }
+  const u = state.user;
+  const av = state.profile?.avatar_url || discordAvatarUrl(u);
+  const {error} = await db.from("community_topics").insert({
+    section_key: sectionKey, title, content,
+    author_discord_id: u.id,
+    author_name: state.profile?.display_name || u.global_name || u.username,
+    author_avatar: av
+  });
+  if(error){ toast("خطأ: " + error.message, "error"); return; }
+  try{
+    const {data:prof} = await db.from("member_profiles").select("posts_count, points").eq("discord_id", u.id).maybeSingle();
+    if(prof) await db.from("member_profiles").update({posts_count: (prof.posts_count||0)+1, points: (prof.points||0)+5}).eq("discord_id", u.id);
+  }catch(e){}
+  await logAction("new_topic", title);
+  toast("تم نشر الموضوع ✅", "ok");
+  closeModal(); loadHomepageData();
+};
+window.openTopicById = async (id)=>{
+  const {data:topic} = await db.from("community_topics").select("*").eq("id", id).maybeSingle();
+  if(!topic){ toast("الموضوع غير موجود", "error"); return; }
+  const {data:replies} = await db.from("community_replies").select("*").eq("topic_id", id).order("created_at",{ascending:true});
+  const html = `
+    <div style="padding:12px;background:rgba(255,255,255,.04);border-radius:12px;margin-bottom:12px">
+      <b style="font-size:15px">${escapeHtml(topic.title)}</b>
+      <div class="small">بواسطة ${escapeHtml(topic.author_name || "عضو")} · ${fmtDate(topic.created_at)}</div>
+      <p style="margin:10px 0 0;line-height:1.8;white-space:pre-wrap">${escapeHtml(topic.content || "")}</p>
+    </div>
+    <h4 style="margin:10px 0 8px;color:var(--secondary)">💬 الردود (${(replies||[]).length})</h4>
+    <div style="display:grid;gap:8px">
+      ${(replies||[]).map(r=>`
+        <div style="padding:10px;background:rgba(255,255,255,.03);border-radius:10px">
+          <b style="font-size:12.5px">${escapeHtml(r.author_name || "عضو")}</b>
+          <span class="small">· ${fmtDate(r.created_at)}</span>
+          <p style="margin:6px 0 0;white-space:pre-wrap">${escapeHtml(r.content || "")}</p>
+        </div>
+      `).join("") || '<div class="small">لا توجد ردود بعد.</div>'}
+    </div>
+    <div style="margin-top:12px">
+      <textarea class="btn glass" style="width:100%;min-height:90px;padding:10px;margin-bottom:8px" id="replyContent" placeholder="اكتب ردك..."></textarea>
+      <button class="btn primary block" onclick="submitReply(${topic.id})">💬 إرسال الرد</button>
+    </div>
+  `;
+  openModal("📖 الموضوع", html);
+};
+window.submitReply = async (topicId)=>{
+  if(!state.user){ toast("سجل دخولك", "error"); return; }
+  const content = $("replyContent").value.trim();
+  if(!content){ toast("اكتب ردك", "error"); return; }
+  const u = state.user;
+  const {error} = await db.from("community_replies").insert({
+    topic_id: topicId, author_discord_id: u.id,
+    author_name: state.profile?.display_name || u.global_name || u.username,
+    author_avatar: state.profile?.avatar_url || discordAvatarUrl(u),
+    content
+  });
+  if(error){ toast("خطأ: " + error.message, "error"); return; }
+  try{
+    const {data:t} = await db.from("community_topics").select("replies_count, author_discord_id").eq("id", topicId).maybeSingle();
+    if(t){
+      await db.from("community_topics").update({replies_count: (t.replies_count||0)+1, updated_at: new Date().toISOString()}).eq("id", topicId);
+      if(t.author_discord_id){
+        const {data:ap} = await db.from("member_profiles").select("points").eq("discord_id", t.author_discord_id).maybeSingle();
+        if(ap) await db.from("member_profiles").update({points: (ap.points||0)+2}).eq("discord_id", t.author_discord_id);
+      }
+    }
+  }catch(e){}
+  toast("تم إرسال الرد ✅", "ok");
+  openTopicById(topicId); loadHomepageData();
+};
+
+// ============================================================
+// Members view
+// ============================================================
+window.openMembersView = async ()=>{
+  const {data:ms} = await db.from("member_profiles").select("*").order("points",{ascending:false}).limit(200);
+  const html = `
+    <div style="display:grid;gap:8px">
+      ${(ms||[]).map(m=>`
+        <div class="latest-item" onclick="closeModal(); openMemberProfile('${m.discord_id}')">
+          <div class="li-avatar"><img src="${m.avatar_url || 'https://cdn.discordapp.com/embed/avatars/0.png'}" alt=""></div>
+          <div class="li-info"><b>${escapeHtml(m.display_name || "عضو")}</b><span>نقاط: ${m.points || 0} · ${m.posts_count || 0} مشاركة</span></div>
+        </div>
+      `).join("") || '<div class="empty-state"><div class="es-ico">👥</div>لا يوجد أعضاء.</div>'}
+    </div>
+  `;
+  openModal("👥 أعضاء المجتمع", html);
+};
+window.openMemberProfile = async (discordId)=>{
+  const {data:p} = await db.from("member_profiles").select("*").eq("discord_id", discordId).maybeSingle();
+  if(!p){ toast("العضو غير موجود", "error"); return; }
+  const {data:mr} = await db.from("member_roles").select("role_key").eq("discord_id", discordId);
+  const keys = (mr || []).map(r=>r.role_key);
+  let roles = [];
+  if(keys.length){
+    const {data:rd} = await db.from("site_roles").select("*").in("role_key", keys);
+    roles = (rd || []).sort((a,b)=>(b.priority||0)-(a.priority||0));
+  }
+  const html = `
+    <div style="text-align:center;padding:12px 0">
+      <img src="${p.avatar_url || 'https://cdn.discordapp.com/embed/avatars/0.png'}" style="width:96px;height:96px;border-radius:50%;border:3px solid var(--primary);margin:0 auto 10px">
+      <h3 style="margin:0;color:var(--secondary)">${escapeHtml(p.display_name || "عضو")}</h3>
+      <div class="small">Discord: ${escapeHtml(p.discord_id)}</div>
+      <div class="small">النقاط: ${p.points||0} · المشاركات: ${p.posts_count||0}</div>
+    </div>
+    <h4 style="color:var(--secondary);margin:12px 0 8px">🏆 الرتب</h4>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      ${roles.map(r=>`<span style="padding:4px 10px;border-radius:999px;background:${r.color}22;color:${r.color};border:1px solid ${r.color}55;font-size:11.5px;font-weight:800">${r.icon} ${escapeHtml(r.name)}</span>`).join("") || '<span class="small">لا توجد رتب</span>'}
+    </div>
+  `;
+  openModal("👤 الملف الشخصي", html);
+};
+window.openMyProfile = ()=>{ if(!state.user){ toast("سجل دخولك", "error"); return; } openMemberProfile(state.user.id); };
+
+// ============================================================
+// Templates view
+// ============================================================
+window.openTemplatesView = async ()=>{
+  const {data:tps} = await db.from("site_templates").select("*").eq("visible", true).order("sort_order",{ascending:true});
+  const html = `
+    <div class="templates-grid">
+      ${(tps||[]).map(t=>`
+        <div class="template-card" onclick="window.open('${escapeHtml(t.url || "#")}', '_blank')">
+          ${t.image_url ? `<img class="tc-image" src="${t.image_url}" alt="">` : ""}
+          <div class="tc-icon" style="color:${t.color||'#f59e0b'}">${t.icon || "🔗"}</div>
+          <div class="tc-name">${escapeHtml(t.name)}</div>
+          <div class="tc-desc">${escapeHtml(t.description || "")}</div>
+          <div class="tc-btn">فتح ↗</div>
+        </div>
+      `).join("") || '<div class="empty-state"><div class="es-ico">🔗</div>لا توجد روابط بعد.</div>'}
+    </div>
+  `;
+  openModal("🔗 الروابط والقوالب", html);
+};
+
+// ============================================================
+// Complaints
+// ============================================================
+$("complaintForm").addEventListener("submit", async e=>{
+  e.preventDefault();
+  const name = $("cmpName").value.trim();
+  const subject = $("cmpSubject").value.trim();
+  const message = $("cmpMessage").value.trim();
+  const attachment = $("cmpAttachment").value.trim();
+  if(!name || !subject || !message){ $("complaintMsg").textContent = "املأ الحقول"; return; }
+  const ticketNumber = "T-" + Date.now().toString().slice(-8);
+  const {error} = await db.from("complaints").insert({
+    ticket_number: ticketNumber,
+    discord_id: state.user?.id || null,
+    user_name: name, subject, message,
+    attachment_url: attachment || null,
+    status: "new"
+  });
+  if(error){ $("complaintMsg").textContent = "خطأ: " + error.message; return; }
+  await logAction("new_complaint", ticketNumber);
+  $("complaintMsg").textContent = `✅ تم إرسال شكواك برقم: ${ticketNumber}`;
+  $("complaintForm").reset();
+  toast("تم إرسال الشكوى ✅", "ok");
+  loadComplaints();
+});
+
+async function loadComplaints(){
+  const {data} = await db.from("complaints").select("*").order("created_at",{ascending:false}).limit(10);
+  const wrap = $("myComplaintsList"); if(!wrap) return;
+  wrap.innerHTML = (data||[]).map(c=>`
+    <div class="complaint-item">
+      <div class="ci-head">
+        <span class="ci-title">${escapeHtml(c.subject || "شكوى")}</span>
+        <span class="ci-ticket">${escapeHtml(c.ticket_number || "T-")}</span>
+        <span class="ci-status ${c.status||'new'}">${({new:"جديدة",reviewing:"قيد المراجعة",resolved:"تم الحل",rejected:"مرفوضة",archived:"مؤرشفة"})[c.status] || c.status}</span>
+      </div>
+      <div class="ci-meta">${escapeHtml(c.user_name || "")} · ${fmtDate(c.created_at)}</div>
+      <div class="ci-meta">${escapeHtml(c.message || "")}</div>
+      ${c.admin_reply ? `<div style="margin-top:8px;padding:8px;background:rgba(34,197,94,.1);border-radius:8px;font-size:12.5px"><b>🛡️ رد الإدارة:</b> ${escapeHtml(c.admin_reply)}</div>` : ""}
+    </div>
+  `).join("") || '<div class="small">لا توجد شكاوى.</div>';
+}
+
+// ============================================================
+// Admin Panel
+// ============================================================
+window.showAdmin = ()=>{
+  if(!state.adminRole){ toast("غير مصرح لك", "error"); return; }
+  toast("افتح لوحة الإدارة من الكود الكامل (الجزء 3)", "error");
+};
+
+// ============================================================
+// Boot
+// ============================================================
+(async function init(){
+  await loadAppearance();
+  await loadSeasonalThemes();
+  await loadHomepageData();
+  await loadComplaints();
+
+  const saved = getDiscordUser();
+  if(saved){
+    $("landingScreen").classList.add("hide");
+    await bootUser(saved);
+  } else {
+    $("landingScreen").classList.remove("hide");
+    updateSideProfile();
+  }
+})();
+
+// Hero CTA
+$("heroCTA")?.addEventListener("click", ()=>{
+  if(state.user) openCommunityView();
+  else location.href = discordLoginURL;
+});
+$("heroJoin")?.addEventListener("click", ()=>{
+  if(state.appearance?.content?.discord_invite) window.open(state.appearance.content.discord_invite, "_blank");
+  else toast("رابط الديسكورد غير مضبوط", "error");
+});
+
+// ============================================================
+// Footer links
+// ============================================================
+(async ()=>{
+  try{
+    const {data:dl} = await db.from("site_templates").select("*").eq("name","Discord").maybeSingle();
+    if(dl && dl.url && $("footerDiscordLink")) $("footerDiscordLink").href = dl.url;
+    const {data:tt} = await db.from("site_templates").select("*").eq("name","TikTok").maybeSingle();
+    if(tt && tt.url && $("footerTikTokLink")) $("footerTikTokLink").href = tt.url;
+  }catch(e){}
+})();
+</script>
+</body>
+</html>
