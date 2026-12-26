@@ -62,11 +62,10 @@ a{text-decoration:none;color:inherit}
 #maintenanceScreen h1{font-size:48px;color:#ff9aa5}
 #maintenanceScreen p{font-size:18px;max-width:600px}
 
-/* الهيدر: صورة الحساب فقط بدون أي شريط */
+/* الهيدر: صورة الحساب فقط على اليسار */
 .topbar{
   position:fixed;top:0;right:0;left:0;z-index:60;
-  padding:12px 16px;
-  display:flex;align-items:center;justify-content:flex-start;
+  padding:12px 16px;display:flex;align-items:center;justify-content:flex-start;
   background:transparent;pointer-events:none;
 }
 .auth-area{display:flex;align-items:center;gap:10px;position:relative;pointer-events:auto}
@@ -82,12 +81,10 @@ a{text-decoration:none;color:inherit}
   border:2px solid var(--accent);cursor:pointer;
   overflow:hidden;background:rgba(255,255,255,.08);
   display:grid;place-items:center;
-  box-shadow:0 0 20px var(--accent);
-  transition:.3s;
+  box-shadow:0 0 20px var(--accent);transition:.3s;
 }
 .profile-avatar-btn:hover{transform:scale(1.05)}
 .profile-avatar-btn img{width:100%;height:100%;object-fit:cover}
-.profile-avatar-btn .placeholder{font-size:20px;color:var(--text-primary)}
 
 .user-menu{
   position:absolute;top:100%;left:0;margin-top:10px;
@@ -102,8 +99,7 @@ a{text-decoration:none;color:inherit}
 .user-menu .u-head .u-role{font-size:12px;color:var(--gold)}
 .user-menu button{
   width:100%;padding:10px;border-radius:12px;background:rgba(255,255,255,.05);
-  border:1px solid var(--line);color:var(--text-primary);font-size:13.5px;margin-top:8px;
-  transition:.2s;
+  border:1px solid var(--line);color:var(--text-primary);font-size:13.5px;margin-top:8px;transition:.2s;
 }
 .user-menu button:hover{border-color:var(--accent);background:rgba(169,234,255,.10)}
 .user-menu button.logout{border-color:rgba(255,120,140,.4);color:var(--red)}
@@ -119,21 +115,18 @@ a{text-decoration:none;color:inherit}
   font-size:10px;padding:2px 6px;border-radius:999px;font-weight:bold;
 }
 
-/* الدوك السفلي: مرفوع فوق خط الفوتر */
+/* الدوك مرفوع فوق الفوتر */
 #toorDock{
   position:fixed;z-index:80;bottom:55px;left:50%;transform:translateX(-50%);
   display:flex;gap:8px;padding:10px 16px;border-radius:999px;
-  background:var(--support-bg);
-  border:1px solid var(--line-strong);
-  backdrop-filter:blur(28px) saturate(180%);
-  -webkit-backdrop-filter:blur(28px) saturate(180%);
+  background:var(--support-bg);border:1px solid var(--line-strong);
+  backdrop-filter:blur(28px) saturate(180%);-webkit-backdrop-filter:blur(28px) saturate(180%);
   box-shadow:0 0 45px var(--accent),0 22px 60px rgba(0,0,0,.6);
 }
 #toorDock button{
   width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.18);
   background:rgba(255,255,255,.04);color:#eaf8ff;font-size:18px;
-  display:grid;place-items:center;transition:.25s;
-  overflow:hidden;padding:0;
+  display:grid;place-items:center;transition:.25s;overflow:hidden;padding:0;
 }
 #toorDock button:hover,#toorDock button.active{
   background:rgba(169,234,255,.20);border-color:var(--accent);
@@ -146,8 +139,7 @@ a{text-decoration:none;color:inherit}
   position:fixed;z-index:90;bottom:125px;left:50%;transform:translateX(-50%) translateY(10px);
   display:none;flex-direction:column;gap:4px;padding:14px;border-radius:22px;
   background:var(--support-bg);border:1px solid var(--support-border);
-  backdrop-filter:blur(var(--glass-blur)) saturate(180%);
-  -webkit-backdrop-filter:blur(var(--glass-blur)) saturate(180%);
+  backdrop-filter:blur(var(--glass-blur)) saturate(180%);-webkit-backdrop-filter:blur(var(--glass-blur)) saturate(180%);
   box-shadow:0 25px 80px rgba(0,0,0,.7), inset 0 1px 0 rgba(255,255,255,.1);
   min-width:240px;max-height:60vh;overflow-y:auto;
 }
@@ -155,12 +147,10 @@ a{text-decoration:none;color:inherit}
 @keyframes fadeUp{from{opacity:0;transform:translateX(-50%) translateY(20px)}to{opacity:1;transform:translateX(-50%) translateY(0)}}
 #navMenu button{
   background:transparent;border:0;color:var(--text-primary);text-align:right;
-  padding:12px 16px;border-radius:12px;font-size:14.5px;display:flex;align-items:center;gap:10px;
-  transition:.2s;
+  padding:12px 16px;border-radius:12px;font-size:14.5px;display:flex;align-items:center;gap:10px;transition:.2s;
 }
 #navMenu button:hover{background:rgba(169,234,255,.14)}
 
-/* الدعم */
 #supportBtn{
   position:fixed;z-index:90;left:18px;bottom:130px;width:56px;height:56px;border-radius:50%;
   background:linear-gradient(135deg,var(--accent),var(--accent-2));color:var(--support-icon);
@@ -241,8 +231,7 @@ p{line-height:1.95}
 input,select,textarea{
   width:100%;padding:13px 15px;border-radius:14px;border:1px solid var(--line);
   color:var(--text-primary);background:rgba(6,14,26,.55);
-  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);outline:none;
-  transition:.2s;
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);outline:none;transition:.2s;
 }
 input:focus,select:focus,textarea:focus{border-color:var(--accent);box-shadow:0 0 0 4px rgba(169,234,255,.15)}
 textarea{min-height:100px;resize:vertical}
@@ -399,7 +388,6 @@ select option{background:#0e1a2c;color:#f6fbff}
       <button id="logoutBtn" class="btn danger small">تسجيل الخروج</button>
     </div>
     <div class="tabs" style="margin-top:18px" id="adminTabs"></div>
-
     <div id="adminPanes">
 
       <div class="admin-pane active" data-pane="overview">
@@ -424,9 +412,6 @@ select option{background:#0e1a2c;color:#f6fbff}
             <div class="field"><label>الزر الثاني - النص</label><input id="hBtn2Text"></div>
             <div class="field"><label>الزر الثاني - الرابط</label><input id="hBtn2Url"></div>
             <div class="field"><label>رابط الشعار</label><input id="hLogo"></div>
-            <div class="field"><label>🎨 نمط الصندوق</label>
-              <select id="hStyle"><option value="glass">زجاجي</option><option value="color">لون الموقع</option></select>
-            </div>
             <div class="field"><label>🎯 أيقونة زر التخطي</label><input id="hSkipIcon" placeholder="⏭"></div>
             <div class="field"><label>📝 نص زر التخطي</label><input id="hSkipText" placeholder="تخطي"></div>
             <button class="btn primary" type="submit">حفظ</button>
@@ -1503,7 +1488,6 @@ async function loadHeroForm(){
   if($("hBtn2Text")) $("hBtn2Text").value = map.hero_btn2_text||"";
   if($("hBtn2Url")) $("hBtn2Url").value = map.hero_btn2_url||"";
   if($("hLogo")) $("hLogo").value = map.site_logo||"";
-  if($("hStyle")) $("hStyle").value = map.hero_style||"glass";
   if($("hSkipIcon")) $("hSkipIcon").value = map.skip_icon||"⏭";
   if($("hSkipText")) $("hSkipText").value = map.skip_text||"تخطي";
 }
@@ -1514,7 +1498,6 @@ $("heroForm").addEventListener("submit", async e=>{
     hero_desc: $("hDesc").value.trim(), hero_btn1_text: $("hBtn1Text").value.trim(),
     hero_btn1_url: $("hBtn1Url").value.trim(), hero_btn2_text: $("hBtn2Text").value.trim(),
     hero_btn2_url: $("hBtn2Url").value.trim(), site_logo: $("hLogo").value.trim(),
-    hero_style: $("hStyle").value,
     skip_icon: $("hSkipIcon").value.trim()||"⏭", skip_text: $("hSkipText").value.trim()||"تخطي"
   };
   for(const k in settings) await db.from("site_settings").upsert({key:k, value:settings[k]});
@@ -1640,7 +1623,6 @@ async function showDiscordUser(user){
 
   area.innerHTML=`<button class="profile-avatar-btn" onclick="toggleUserMenu()">${avatar?`<img src="${avatar}" alt="">`:`<span class="placeholder">👤</span>`}</button><div class="user-menu" id="userMenu"><div class="u-head">${avatar?`<img src="${avatar}" alt="">`:`<div class="avatar-placeholder">👤</div>`}<div><div class="u-name">${displayName}</div><div class="u-role" id="userRoleTxt">عضو</div></div></div><button onclick="navigate('profile'); toggleUserMenu();">👤 ملفي الشخصي</button><button class="logout" onclick="logoutAccount()">🚪 تسجيل الخروج</button></div>`;
 
-  // تحديث زر البروفايل في الدوك بصورته الحقيقية
   const dockProfile = $("dockProfileBtn");
   if(dockProfile){
     dockProfile.innerHTML = avatar ? `<img src="${avatar}" alt="">` : "👤";
