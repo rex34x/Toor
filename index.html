@@ -51,18 +51,18 @@ a{text-decoration:none;color:inherit}
 #snow{position:fixed;inset:0;z-index:0;pointer-events:none}
 #splash{position:fixed;inset:0;z-index:200;display:grid;place-items:center;text-align:center;background:radial-gradient(circle at center,#0b1a30,#04070f 70%);transition:opacity .6s}
 #splash.hide{opacity:0;visibility:hidden}
-#splash h1{font-size:clamp(60px,12vw,130px);letter-spacing:16px;color:var(--ice);text-shadow:0 0 40px #74cfff,0 0 100px #5bb7ff;font-weight:900}
-.snowman{font-size:90px;display:block;animation:bob 2.4s infinite;filter:drop-shadow(0 0 20px rgba(140,220,255,.6))}
+#splash h1{font-size:clamp(60px,12vw,130px);letter-spacing:16px;color:var(--accent);text-shadow:0 0 40px var(--accent),0 0 100px var(--accent);font-weight:900}
+.snowman{font-size:90px;display:block;animation:bob 2.4s infinite;filter:drop-shadow(0 0 20px var(--accent))}
 @keyframes bob{50%{transform:translateY(-16px)}}
-#skipSplash{position:fixed;top:20px;left:20px;z-index:250;padding:14px 24px;border-radius:18px;background:linear-gradient(135deg,var(--accent),var(--accent-2));border:1px solid var(--line-strong);color:#061320;font-size:15px;font-weight:bold;cursor:pointer;display:flex;align-items:center;gap:10px;box-shadow:0 10px 40px rgba(139,200,233,.5);backdrop-filter:blur(12px);transition:.3s}
-#skipSplash:hover{transform:scale(1.06);box-shadow:0 14px 50px rgba(139,200,233,.7)}
+#skipSplash{position:fixed;top:20px;left:20px;z-index:250;padding:14px 24px;border-radius:18px;background:linear-gradient(135deg,var(--accent),var(--accent-2));border:1px solid var(--line-strong);color:#061320;font-size:15px;font-weight:bold;cursor:pointer;display:flex;align-items:center;gap:10px;box-shadow:0 10px 40px var(--accent);backdrop-filter:blur(12px);transition:.3s}
+#skipSplash:hover{transform:scale(1.06)}
 #skipSplash .icon{width:28px;height:28px;border-radius:10px;background:rgba(255,255,255,.35);display:grid;place-items:center;font-size:15px}
 #maintenanceScreen{position:fixed;inset:0;z-index:500;background:linear-gradient(135deg,#2b0a0a,#4a1111);color:#fff;display:none;place-items:center;text-align:center;padding:40px}
 #maintenanceScreen.show{display:grid}
 #maintenanceScreen h1{font-size:48px;color:#ff9aa5}
 #maintenanceScreen p{font-size:18px;max-width:600px}
 
-/* الهيدر: صورة الحساب فقط على اليسار بدون شريط TOOR SERVER */
+/* الهيدر: صورة الحساب فقط بدون أي شريط */
 .topbar{
   position:fixed;top:0;right:0;left:0;z-index:60;
   padding:12px 16px;
@@ -76,19 +76,19 @@ a{text-decoration:none;color:inherit}
   backdrop-filter:blur(var(--glass-blur));-webkit-backdrop-filter:blur(var(--glass-blur));
   display:flex;align-items:center;gap:8px;
 }
-.auth-btn:hover{border-color:var(--ice);box-shadow:0 0 20px rgba(169,234,255,.35)}
+.auth-btn:hover{border-color:var(--accent);box-shadow:0 0 20px var(--accent)}
 .profile-avatar-btn{
   width:48px;height:48px;border-radius:50%;
   border:2px solid var(--accent);cursor:pointer;
   overflow:hidden;background:rgba(255,255,255,.08);
   display:grid;place-items:center;
-  box-shadow:0 0 20px rgba(169,234,255,.4);
+  box-shadow:0 0 20px var(--accent);
   transition:.3s;
 }
-.profile-avatar-btn:hover{transform:scale(1.05);box-shadow:0 0 30px rgba(169,234,255,.6)}
+.profile-avatar-btn:hover{transform:scale(1.05)}
 .profile-avatar-btn img{width:100%;height:100%;object-fit:cover}
+.profile-avatar-btn .placeholder{font-size:20px;color:var(--text-primary)}
 
-/* قائمة الحساب */
 .user-menu{
   position:absolute;top:100%;left:0;margin-top:10px;
   background:var(--support-bg);border:1px solid var(--support-border);
@@ -98,14 +98,14 @@ a{text-decoration:none;color:inherit}
 .user-menu.open{display:block;animation:fadeUp .25s ease}
 .user-menu .u-head{display:flex;align-items:center;gap:12px;margin-bottom:14px}
 .user-menu .u-head img{width:48px;height:48px;border-radius:50%;border:2px solid var(--accent);object-fit:cover}
-.user-menu .u-head .u-name{font-weight:bold;color:var(--ice);font-size:15px}
+.user-menu .u-head .u-name{font-weight:bold;color:var(--accent);font-size:15px}
 .user-menu .u-head .u-role{font-size:12px;color:var(--gold)}
 .user-menu button{
   width:100%;padding:10px;border-radius:12px;background:rgba(255,255,255,.05);
   border:1px solid var(--line);color:var(--text-primary);font-size:13.5px;margin-top:8px;
   transition:.2s;
 }
-.user-menu button:hover{border-color:var(--ice);background:rgba(169,234,255,.10)}
+.user-menu button:hover{border-color:var(--accent);background:rgba(169,234,255,.10)}
 .user-menu button.logout{border-color:rgba(255,120,140,.4);color:var(--red)}
 
 #notifBell{
@@ -113,41 +113,43 @@ a{text-decoration:none;color:inherit}
   border:1px solid var(--line-strong);background:var(--glass-bg);
   color:#fff;font-size:17px;cursor:pointer;backdrop-filter:blur(12px);
 }
-#notifBell:hover{border-color:var(--ice)}
+#notifBell:hover{border-color:var(--accent)}
 #notifBell .dot{
   position:absolute;top:-4px;right:-4px;background:var(--red);color:#fff;
   font-size:10px;padding:2px 6px;border-radius:999px;font-weight:bold;
 }
 
-/* الشريط السفلي الزجاجي */
+/* الدوك السفلي: مرفوع فوق خط الفوتر */
 #toorDock{
-  position:fixed;z-index:80;bottom:18px;left:50%;transform:translateX(-50%);
+  position:fixed;z-index:80;bottom:55px;left:50%;transform:translateX(-50%);
   display:flex;gap:8px;padding:10px 16px;border-radius:999px;
   background:var(--support-bg);
   border:1px solid var(--line-strong);
   backdrop-filter:blur(28px) saturate(180%);
   -webkit-backdrop-filter:blur(28px) saturate(180%);
-  box-shadow:0 0 45px rgba(120,210,255,.20),0 22px 60px rgba(0,0,0,.6);
+  box-shadow:0 0 45px var(--accent),0 22px 60px rgba(0,0,0,.6);
 }
 #toorDock button{
   width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.18);
   background:rgba(255,255,255,.04);color:#eaf8ff;font-size:18px;
   display:grid;place-items:center;transition:.25s;
+  overflow:hidden;padding:0;
 }
 #toorDock button:hover,#toorDock button.active{
-  background:rgba(169,234,255,.20);border-color:var(--ice);
-  box-shadow:0 0 24px rgba(169,234,255,.50);transform:translateY(-3px);
+  background:rgba(169,234,255,.20);border-color:var(--accent);
+  box-shadow:0 0 24px var(--accent);transform:translateY(-3px);
 }
+#toorDock button img{width:100%;height:100%;object-fit:cover;border-radius:50%}
 
-/* القائمة المنسدلة زجاجية فخمة فوق الدوك */
+/* القائمة المنسدلة فوق الدوك */
 #navMenu{
-  position:fixed;z-index:90;bottom:86px;left:50%;transform:translateX(-50%) translateY(10px);
+  position:fixed;z-index:90;bottom:125px;left:50%;transform:translateX(-50%) translateY(10px);
   display:none;flex-direction:column;gap:4px;padding:14px;border-radius:22px;
   background:var(--support-bg);border:1px solid var(--support-border);
   backdrop-filter:blur(var(--glass-blur)) saturate(180%);
   -webkit-backdrop-filter:blur(var(--glass-blur)) saturate(180%);
   box-shadow:0 25px 80px rgba(0,0,0,.7), inset 0 1px 0 rgba(255,255,255,.1);
-  min-width:240px;max-height:65vh;overflow-y:auto;
+  min-width:240px;max-height:60vh;overflow-y:auto;
 }
 #navMenu.open{display:flex;animation:fadeUp .25s ease}
 @keyframes fadeUp{from{opacity:0;transform:translateX(-50%) translateY(20px)}to{opacity:1;transform:translateX(-50%) translateY(0)}}
@@ -160,20 +162,20 @@ a{text-decoration:none;color:inherit}
 
 /* الدعم */
 #supportBtn{
-  position:fixed;z-index:90;left:18px;bottom:96px;width:56px;height:56px;border-radius:50%;
+  position:fixed;z-index:90;left:18px;bottom:130px;width:56px;height:56px;border-radius:50%;
   background:linear-gradient(135deg,var(--accent),var(--accent-2));color:var(--support-icon);
-  border:0;font-size:24px;box-shadow:0 10px 36px rgba(139,200,233,.55);cursor:pointer;transition:.3s;
+  border:0;font-size:24px;box-shadow:0 10px 36px var(--accent);cursor:pointer;transition:.3s;
 }
 #supportBtn:hover{transform:scale(1.08)}
 #supportModal{
-  position:fixed;z-index:95;left:18px;bottom:160px;width:min(360px,calc(100vw - 36px));
+  position:fixed;z-index:95;left:18px;bottom:200px;width:min(360px,calc(100vw - 36px));
   display:none;flex-direction:column;border-radius:18px;overflow:hidden;
   background:var(--support-bg);border:1px solid var(--support-border);
   box-shadow:0 25px 70px rgba(0,0,0,.65);backdrop-filter:blur(var(--glass-blur));-webkit-backdrop-filter:blur(var(--glass-blur));
 }
 #supportModal.open{display:flex;animation:fadeUp .25s ease}
 #supportModal header{padding:14px;background:var(--support-header-bg);display:flex;justify-content:space-between;align-items:center}
-#supportModal header b{color:var(--ice);font-size:15px}
+#supportModal header b{color:var(--accent);font-size:15px}
 #supportModal header button{background:transparent;border:0;color:#fff;font-size:18px}
 #supportModal .s-body{padding:14px;display:flex;flex-direction:column;gap:8px;max-height:360px;overflow-y:auto}
 .support-msg{padding:10px 14px;border-radius:14px;margin:4px 0;font-size:13.5px;line-height:1.7;max-width:85%}
@@ -185,30 +187,28 @@ a{text-decoration:none;color:inherit}
   padding:13px;border-radius:14px;background:linear-gradient(120deg,var(--accent-2),var(--accent));
   color:#061320;font-weight:800;border:0;width:100%;cursor:pointer;transition:.3s;font-size:14px;
 }
-#sendSupport:hover{transform:scale(1.02)}
 
-.container{position:relative;z-index:2;max-width:1200px;margin:70px auto 0;padding:0 18px 140px}
+.container{position:relative;z-index:2;max-width:1200px;margin:70px auto 0;padding:0 18px 200px}
 .page{display:none}
 .page.active{display:block;animation:fade .5s ease}
 @keyframes fade{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
-h2{color:var(--ice);font-size:clamp(24px,3vw,34px);font-weight:900;margin-top:0;letter-spacing:1px}
+h2{color:var(--accent);font-size:clamp(24px,3vw,34px);font-weight:900;margin-top:0;letter-spacing:1px}
 h3{color:var(--gold);font-size:20px;margin-top:0}
 p{line-height:1.95}
 .small{font-size:13.5px;color:var(--muted)}
 
 .hero{
-  min-height:460px;display:grid;place-items:center;text-align:center;
+  min-height:440px;display:grid;place-items:center;text-align:center;
   padding:44px 24px;border-radius:38px;border:1px solid var(--hero-border);
   background:var(--hero-bg);
-  box-shadow:0 35px 100px rgba(0,0,0,.6), inset 0 0 60px rgba(120,200,255,.06);
+  box-shadow:0 35px 100px rgba(0,0,0,.6), inset 0 0 60px var(--accent);
   overflow:hidden;position:relative;
   backdrop-filter:blur(var(--glass-blur));-webkit-backdrop-filter:blur(var(--glass-blur));
 }
-.hero.solid{background:linear-gradient(140deg,rgba(24,52,80,.92),rgba(8,14,26,.96));backdrop-filter:none}
 .hero h1{
   font-size:clamp(50px,10vw,110px);letter-spacing:14px;margin:10px 0;
   color:#f0fbff;font-weight:900;
-  text-shadow:0 0 26px rgba(169,234,255,.85),0 0 80px rgba(91,183,255,.65);
+  text-shadow:0 0 26px var(--accent),0 0 80px var(--accent);
 }
 .hero h2{justify-content:center;color:#e9f8ff;font-size:clamp(20px,2.8vw,28px)}
 .hero p{color:#c2d5e7;font-size:17px;max-width:620px;margin:8px auto 0}
@@ -220,7 +220,7 @@ p{line-height:1.95}
   backdrop-filter:blur(var(--glass-blur));-webkit-backdrop-filter:blur(var(--glass-blur));
   box-shadow:0 18px 50px rgba(0,0,0,.35);transition:.35s;
 }
-.card:hover{transform:translateY(-5px);border-color:rgba(169,234,255,.6);box-shadow:0 22px 60px rgba(53,190,255,.20)}
+.card:hover{transform:translateY(-5px);border-color:var(--accent)}
 .actions{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:24px}
 .btn{
   display:inline-flex;align-items:center;justify-content:center;gap:8px;
@@ -228,10 +228,10 @@ p{line-height:1.95}
   color:var(--text-primary);padding:12px 20px;border-radius:14px;font-size:14.5px;
   transition:.25s;backdrop-filter:blur(10px);
 }
-.btn:hover{border-color:var(--ice);background:rgba(169,234,255,.12);transform:translateY(-2px);box-shadow:0 8px 24px rgba(169,234,255,.20)}
+.btn:hover{border-color:var(--accent);transform:translateY(-2px)}
 .btn.primary{
   background:linear-gradient(120deg,var(--accent-2),var(--accent));color:#061320;
-  border:0;font-weight:800;box-shadow:0 10px 30px rgba(139,200,233,.40);
+  border:0;font-weight:800;
 }
 .btn.danger{color:#ffabb4;border-color:rgba(160,70,90,.7);background:rgba(160,70,90,.08)}
 .btn.small{padding:9px 14px;font-size:12.5px}
@@ -244,7 +244,7 @@ input,select,textarea{
   backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);outline:none;
   transition:.2s;
 }
-input:focus,select:focus,textarea:focus{border-color:var(--ice);box-shadow:0 0 0 4px rgba(169,234,255,.15)}
+input:focus,select:focus,textarea:focus{border-color:var(--accent);box-shadow:0 0 0 4px rgba(169,234,255,.15)}
 textarea{min-height:100px;resize:vertical}
 select option{background:#0e1a2c;color:#f6fbff}
 
@@ -258,15 +258,14 @@ select option{background:#0e1a2c;color:#f6fbff}
   background:var(--glass-bg);color:var(--text-primary);font-size:13.5px;transition:.2s;
   backdrop-filter:blur(10px);
 }
-.tab-btn:hover{border-color:var(--ice)}
-.tab-btn.active{background:rgba(169,234,255,.20);border-color:var(--ice);font-weight:bold;box-shadow:0 0 18px rgba(169,234,255,.30)}
+.tab-btn:hover{border-color:var(--accent)}
+.tab-btn.active{background:rgba(169,234,255,.20);border-color:var(--accent);font-weight:bold}
 .admin-pane{display:none}
 .admin-pane.active{display:block;animation:fade .3s ease}
 
 .item{padding:15px 0;border-bottom:1px solid var(--line);line-height:1.9}
 .item:last-child{border-bottom:0}
-.item-actions{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
-.badge{display:inline-block;padding:4px 10px;border-radius:9px;font-size:11px;font-weight:600;background:rgba(169,234,255,.18);border:1px solid rgba(169,234,255,.45);color:var(--ice)}
+.badge{display:inline-block;padding:4px 10px;border-radius:9px;font-size:11px;font-weight:600;background:rgba(169,234,255,.18);border:1px solid rgba(169,234,255,.45);color:var(--accent)}
 .badge.admin{background:rgba(110,224,168,.18);border-color:rgba(110,224,168,.45);color:var(--green)}
 .badge.member{background:rgba(255,255,255,.08);border-color:var(--line);color:var(--muted)}
 .badge.closed{background:rgba(255,150,160,.18);border-color:rgba(255,150,160,.45);color:var(--red)}
@@ -274,7 +273,7 @@ select option{background:#0e1a2c;color:#f6fbff}
 .meeting-link{
   display:inline-block;padding:11px 18px;border-radius:14px;
   background:linear-gradient(120deg,var(--accent-2),var(--accent));color:#061320;
-  font-weight:800;margin-top:10px;box-shadow:0 8px 24px rgba(139,200,233,.35);
+  font-weight:800;margin-top:10px;
 }
 
 #notifBox{position:fixed;top:70px;left:50%;transform:translateX(-50%);z-index:95;display:flex;flex-direction:column;gap:8px;width:min(360px,calc(100vw - 24px))}
@@ -290,7 +289,7 @@ select option{background:#0e1a2c;color:#f6fbff}
   background:var(--card-bg);border:1px solid var(--line);margin-bottom:10px;
   backdrop-filter:blur(10px);transition:.25s;cursor:pointer;
 }
-.visitor-card:hover{border-color:rgba(169,234,255,.5);transform:translateY(-2px)}
+.visitor-card:hover{border-color:var(--accent);transform:translateY(-2px)}
 .visitor-card img{width:48px;height:48px;border-radius:50%;border:2px solid var(--accent);object-fit:cover}
 .visitor-card .avatar-placeholder{width:48px;height:48px;border-radius:50%;background:rgba(255,255,255,.12);display:grid;place-items:center;font-size:20px}
 .visitor-card .info{flex:1}
@@ -301,54 +300,23 @@ select option{background:#0e1a2c;color:#f6fbff}
   display:flex;align-items:center;gap:16px;padding:22px;border-radius:22px;
   background:var(--card-bg);border:1px solid var(--line);
   margin-bottom:18px;backdrop-filter:blur(16px);
-  box-shadow:0 18px 50px rgba(0,0,0,.3);
 }
 .profile-card img{width:80px;height:80px;border-radius:50%;border:3px solid var(--accent);object-fit:cover}
 .profile-card .avatar-placeholder{width:80px;height:80px;border-radius:50%;border:3px solid var(--accent);background:rgba(255,255,255,.12);display:grid;place-items:center;font-size:32px}
-.profile-card .pinfo b{font-size:20px;display:block;color:var(--ice)}
+.profile-card .pinfo b{font-size:20px;display:block;color:var(--accent)}
 .profile-card .pinfo span{font-size:13px;color:var(--gold);display:block;margin-top:4px}
 
-/* الستريكس / القصص */
-.stories-bar{display:flex;gap:12px;overflow-x:auto;padding:12px 4px;margin-bottom:18px}
-.story-item{
-  position:relative;min-width:86px;height:86px;border-radius:50%;
-  border:3px solid var(--accent);cursor:pointer;overflow:hidden;flex-shrink:0;
-  background:rgba(255,255,255,.08);display:grid;place-items:center;
-  box-shadow:0 0 18px rgba(169,234,255,.35);transition:.3s;
-}
-.story-item:hover{transform:scale(1.06);box-shadow:0 0 28px rgba(169,234,255,.55)}
-.story-item img{width:100%;height:100%;object-fit:cover}
-.story-item .story-label{position:absolute;bottom:2px;left:0;right:0;text-align:center;font-size:10px;color:#fff;text-shadow:0 0 4px #000;background:rgba(0,0,0,.4)}
-.story-add{
-  border:2px dashed var(--accent);background:rgba(169,234,255,.08);font-size:32px;color:var(--ice);
-}
-.story-view{
-  position:fixed;inset:0;z-index:400;background:rgba(0,0,0,.92);display:none;
-  place-items:center;padding:20px;
-}
-.story-view.open{display:grid}
-.story-view .story-box{
-  max-width:500px;width:100%;background:var(--support-bg);border:1px solid var(--support-border);
-  border-radius:20px;overflow:hidden;position:relative;box-shadow:0 30px 80px rgba(0,0,0,.8);
-}
-.story-view .story-box img{width:100%;max-height:70vh;object-fit:contain;background:#000}
-.story-view .story-box .story-caption{padding:16px;color:var(--text-primary);font-size:14.5px}
-.story-view .story-box .story-actions{padding:0 16px 16px;display:flex;gap:12px;align-items:center}
-.story-view .story-box .like-btn{background:rgba(255,255,255,.08);border:1px solid var(--line);padding:10px 16px;border-radius:12px;font-size:14px;cursor:pointer;display:flex;align-items:center;gap:6px}
-.story-view .story-box .like-btn.liked{background:rgba(255,80,100,.25);border-color:rgba(255,80,100,.6);color:#ff9aa5}
-.story-view .close-story{position:absolute;top:10px;left:10px;background:rgba(0,0,0,.6);border:0;color:#fff;font-size:22px;width:36px;height:36px;border-radius:50%;cursor:pointer}
-
 @media(max-width:760px){
-#toorDock{max-width:calc(100vw - 16px);padding:8px 10px;gap:4px;bottom:14px}
+#toorDock{max-width:calc(100vw - 16px);padding:8px 10px;gap:4px;bottom:45px}
 #toorDock button{width:38px;height:38px;font-size:16px}
 .topbar{padding:10px 12px}
 .auth-btn{padding:8px 12px;font-size:12px}
-.container{padding-bottom:120px;margin-top:60px}
-.hero{min-height:380px;border-radius:28px;padding:28px 18px}
+.container{padding-bottom:170px;margin-top:60px}
+.hero{min-height:360px;border-radius:28px;padding:28px 18px}
 .card{padding:18px}
-#supportBtn{left:12px;bottom:86px;width:50px;height:50px;font-size:22px}
-#supportModal{left:12px;bottom:146px}
-#navMenu{bottom:76px;min-width:220px;max-height:60vh}
+#supportBtn{left:12px;bottom:110px;width:50px;height:50px;font-size:22px}
+#supportModal{left:12px;bottom:170px}
+#navMenu{bottom:105px;min-width:220px;max-height:55vh}
 }
 </style>
 </head>
@@ -383,20 +351,6 @@ select option{background:#0e1a2c;color:#f6fbff}
         <a class="btn" id="heroBtn2" target="_blank" rel="noopener" href="https://www.tiktok.com/@toor_b">حساب TikTok</a>
       </div>
     </div>
-  </div>
-</section>
-
-<section id="stories" class="page">
-  <h2>📸 قصص الأعضاء</h2>
-  <div class="stories-bar" id="storiesBar"></div>
-  <div class="card">
-    <h3>➕ أضف قصتك</h3>
-    <form id="storyForm">
-      <div class="field"><label>رابط الصورة</label><input id="storyImage" placeholder="https://..." required></div>
-      <div class="field"><label>تعليق (اختياري)</label><input id="storyCaption" maxlength="200"></div>
-      <button class="btn primary" type="submit">نشر القصة</button>
-    </form>
-    <div id="storyMsg" class="status"></div>
   </div>
 </section>
 
@@ -471,10 +425,7 @@ select option{background:#0e1a2c;color:#f6fbff}
             <div class="field"><label>الزر الثاني - الرابط</label><input id="hBtn2Url"></div>
             <div class="field"><label>رابط الشعار</label><input id="hLogo"></div>
             <div class="field"><label>🎨 نمط الصندوق</label>
-              <select id="hStyle"><option value="color">لون الموقع</option><option value="glass">زجاجي</option></select>
-            </div>
-            <div class="field"><label>🧊 تأثير زجاجي عام</label>
-              <select id="hGlass"><option value="on">مفعل</option><option value="off">معطل</option></select>
+              <select id="hStyle"><option value="glass">زجاجي</option><option value="color">لون الموقع</option></select>
             </div>
             <div class="field"><label>🎯 أيقونة زر التخطي</label><input id="hSkipIcon" placeholder="⏭"></div>
             <div class="field"><label>📝 نص زر التخطي</label><input id="hSkipText" placeholder="تخطي"></div>
@@ -485,10 +436,10 @@ select option{background:#0e1a2c;color:#f6fbff}
       </div>
 
       <div class="admin-pane" data-pane="animation">
-        <div class="card"><h3>🎬 إعدادات الأنيميشن</h3>
+        <div class="card"><h3>🎬 إعدادات الـ Animation</h3>
           <form id="animationForm">
-            <div class="field"><label>إيموجي شاشة البداية</label><input id="animSplashEmoji" placeholder="☃️"></div>
-            <div class="field"><label>عنوان شاشة البداية</label><input id="animSplashTitle" placeholder="TOOR"></div>
+            <div class="field"><label>صورة/إيموجي شاشة البداية</label><input id="animSplashEmoji" placeholder="☃️"></div>
+            <div class="field"><label>اسم الـ Animation (عنوان شاشة البداية)</label><input id="animSplashTitle" placeholder="TOOR"></div>
             <div class="field"><label>النص الفرعي</label><input id="animSplashSubtitle" placeholder="WELCOME TO TOOR SERVER"></div>
             <hr style="border-color:var(--line);opacity:.4;margin:14px 0">
             <div class="field"><label>❄️ الثلج</label>
@@ -496,11 +447,11 @@ select option{background:#0e1a2c;color:#f6fbff}
             </div>
             <div class="field"><label>كثافة الثلج (10 - 200)</label><input id="animSnowDensity" type="number" min="10" max="200" value="90"></div>
             <div class="field"><label>سرعة الثلج (0.5 - 3)</label><input id="animSnowSpeed" type="number" min="0.5" max="3" step="0.1" value="1"></div>
-            <div class="field"><label>لون الثلج (اتركه فاضي ليتغير مع الثيم)</label><input id="animSnowColor" placeholder="#ffffff"></div>
             <div class="field"><label>✨ الحركات</label>
               <select id="animEnabled"><option value="on">مفعل</option><option value="off">معطل</option></select>
             </div>
-            <button class="btn primary" type="submit">حفظ الأنيميشن</button>
+            <p class="small">ملاحظة: ألوان الـ Animation تتغير تلقائياً مع لون الموقع.</p>
+            <button class="btn primary" type="submit">حفظ الـ Animation</button>
           </form>
           <div id="animationMsg" class="status"></div>
         </div>
@@ -644,7 +595,7 @@ select option{background:#0e1a2c;color:#f6fbff}
             <div class="field"><label>🎨 اللون (15 لون فخم)</label>
               <select id="settingTheme">
                 <option value="default">الأصلي (أزرق جليدي)</option>
-                <option value="royal">ملكي (أزرق داكن فخم)</option>
+                <option value="royal">ملكي</option>
                 <option value="black">أسود فخم</option>
                 <option value="dark">رمادي ليلي</option>
                 <option value="snow">ثلجي</option>
@@ -697,7 +648,7 @@ select option{background:#0e1a2c;color:#f6fbff}
       </div>
 
       <div class="admin-pane" data-pane="protected_system">
-        <div class="card"><h3>🔐 تحديث النظام</h3>
+        <div class="card"><h3>🔐 تحديث النظام والصيانة</h3>
           <div id="protectedSystemLock">
             <p class="small">أدخل كلمة المرور الرئيسية.</p>
             <div class="field"><label>كلمة المرور</label><input id="pwSystem" type="password"></div>
@@ -727,15 +678,14 @@ select option{background:#0e1a2c;color:#f6fbff}
 </section>
 
 </main>
-<footer style="text-align:center;padding:28px;color:var(--muted);font-size:12.5px;letter-spacing:2px">TOOR SERVER · COMMUNITY · RESPECT · UNITY</footer>
+<footer style="text-align:center;padding:20px;color:var(--muted);font-size:12.5px;letter-spacing:2px">TOOR SERVER · COMMUNITY · RESPECT · UNITY</footer>
 
 <div id="navMenu"></div>
 <div id="toorDock">
   <button id="menuToggle" title="القائمة">☰</button>
   <button data-page="home" title="الرئيسية">⌂</button>
-  <button data-page="stories" title="القصص">📸</button>
-  <button data-page="profile" title="حسابي">👤</button>
   <button data-page="admin" title="الإدارة">⚙</button>
+  <button id="dockProfileBtn" data-page="profile" title="حسابي"><span class="placeholder">👤</span></button>
 </div>
 
 <button id="supportBtn" title="الدعم">💬</button>
@@ -748,21 +698,7 @@ select option{background:#0e1a2c;color:#f6fbff}
   </div>
 </div>
 
-<div class="story-view" id="storyView">
-  <div class="story-box">
-    <button class="close-story" onclick="closeStoryView()">✕</button>
-    <img id="storyViewImg" src="" alt="">
-    <div class="story-caption" id="storyViewCaption"></div>
-    <div class="story-actions">
-      <button class="like-btn" id="storyLikeBtn" onclick="toggleStoryLike()">❤️ <span id="storyLikeCount">0</span></button>
-      <span class="small" id="storyViewAuthor"></span>
-    </div>
-  </div>
-</div>
 <script>
-// =========================================
-// الإعدادات الأساسية
-// =========================================
 const SUPABASE_URL = "https://hffuizqmgrdzlfnyzcej.supabase.co";
 const SUPABASE_ANON_KEY = "sb_publishable_CIi85a8DH3RDBnDYn_0KIg_QztCm_Ye";
 const PRIMARY_OWNER_DISCORD_ID = "626594050912550912";
@@ -770,7 +706,7 @@ let db = null;
 try { db = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY); } catch (e) { console.error(e); }
 
 const $ = id => document.getElementById(id);
-const state = { user:null, admin:null, notifCount:0, lastNotifId:null, profile:null, currentStory:null };
+const state = { user:null, admin:null, notifCount:0, lastNotifId:null, profile:null };
 
 window.skipSplash = function(){
   const s=$("splash"); if(s){ s.classList.add("hide"); setTimeout(()=>s.remove(),400); }
@@ -786,11 +722,8 @@ function discordAvatarUrl(u){
   return "";
 }
 
-// =========================================
-// القائمة والأقسام
-// =========================================
 let menuLabels = {
-  home:"الرئيسية", stories:"📸 القصص", events:"الفعاليات", links:"الروابط",
+  home:"الرئيسية", events:"الفعاليات", links:"الروابط",
   taqat:"الطاقات", rules:"القوانين", ranks:"الرتب", updates:"التحديثات",
   meetings:"الاجتماعات", admin:"الإدارة"
 };
@@ -823,7 +756,6 @@ function navigate(pageId){
   if(pageId==="taqat") loadTaqat();
   if(pageId==="events") loadEvents();
   if(pageId==="profile") loadProfile();
-  if(pageId==="stories") loadStories();
   $("navMenu").classList.remove("open");
 }
 document.querySelectorAll("#toorDock button[data-page]").forEach(btn=>{
@@ -831,9 +763,6 @@ document.querySelectorAll("#toorDock button[data-page]").forEach(btn=>{
 });
 function showMessage(id,msg,type=""){ const el=$(id); if(!el) return; el.textContent=msg; el.className="status "+type; }
 
-// =========================================
-// الصيانة
-// =========================================
 async function checkMaintenance(){
   const {data} = await db.from("system_settings").select("*");
   if(!data) return;
@@ -849,10 +778,7 @@ async function checkMaintenance(){
   if($("maintMsg")) $("maintMsg").value = m.maintenance_msg || "";
 }
 
-// =========================================
-// الثلج والأنيميشن
-// =========================================
-let snowSettings = { enabled:true, density:90, speed:1, color:"", emoji:"☃️", title:"TOOR", subtitle:"WELCOME TO TOOR SERVER", animations:true };
+let snowSettings = { enabled:true, density:90, speed:1, emoji:"☃️", title:"TOOR", subtitle:"WELCOME TO TOOR SERVER", animations:true };
 
 async function loadAnimationSettings(){
   const {data} = await db.from("site_settings").select("*");
@@ -861,7 +787,6 @@ async function loadAnimationSettings(){
   snowSettings.enabled = (m.snow_enabled||"on") === "on";
   snowSettings.density = parseInt(m.snow_density||"90", 10);
   snowSettings.speed = parseFloat(m.snow_speed||"1");
-  snowSettings.color = m.snow_color || "";
   snowSettings.emoji = m.splash_emoji || "☃️";
   snowSettings.title = m.splash_title || "TOOR";
   snowSettings.subtitle = m.splash_subtitle || "WELCOME TO TOOR SERVER";
@@ -881,7 +806,6 @@ async function loadAnimationSettings(){
   if($("animSnowEnabled")) $("animSnowEnabled").value = snowSettings.enabled ? "on" : "off";
   if($("animSnowDensity")) $("animSnowDensity").value = snowSettings.density;
   if($("animSnowSpeed")) $("animSnowSpeed").value = snowSettings.speed;
-  if($("animSnowColor")) $("animSnowColor").value = snowSettings.color;
   if($("animEnabled")) $("animEnabled").value = snowSettings.animations ? "on" : "off";
 }
 
@@ -894,13 +818,11 @@ $("animationForm").addEventListener("submit", async e=>{
     snow_enabled: $("animSnowEnabled").value,
     snow_density: $("animSnowDensity").value,
     snow_speed: $("animSnowSpeed").value,
-    snow_color: $("animSnowColor").value.trim(),
     animations_enabled: $("animEnabled").value
   };
   for(const k in settings) await db.from("site_settings").upsert({key:k, value:settings[k]});
   showMessage("animationMsg","تم الحفظ ✅","ok");
   await loadAnimationSettings();
-  location.reload();
 });
 
 (function(){
@@ -922,7 +844,7 @@ $("animationForm").addEventListener("submit", async e=>{
     requestAnimationFrame(draw);
     if(!snowSettings.enabled) return;
     ctx.clearRect(0,0,w,h);
-    const snowColor = snowSettings.color || (getComputedStyle(document.documentElement).getPropertyValue("--accent").trim() || "#8bc8e9");
+    const snowColor = getComputedStyle(document.documentElement).getPropertyValue("--accent").trim() || "#8bc8e9";
     ctx.fillStyle = snowColor + "cc";
     flakes.forEach(f=>{
       ctx.beginPath(); ctx.arc(f.x,f.y,f.r,0,Math.PI*2); ctx.fill();
@@ -936,9 +858,6 @@ $("animationForm").addEventListener("submit", async e=>{
 
 setTimeout(()=>{ if(window.skipSplash) skipSplash(); }, 1800);
 
-// =========================================
-// 15 لون فخم + تطبيق على كل العناصر
-// =========================================
 function applyTheme(theme){
   const palettes = {
     "default":  { accent:"#8bc8e9", accent2:"#d9f4ff", supBg:"rgba(8,16,30,.72)",  supBorder:"rgba(190,225,255,.35)", supHead:"rgba(169,234,255,.12)", supIcon:"#061320", text1:"#f6fbff", text2:"#9fb2c8", card:"rgba(255,255,255,.05)", bg:"radial-gradient(1400px 900px at 10% 0%,#1a4a75 0,transparent 45%),radial-gradient(1200px 800px at 95% 100%,#1d3a72 0,transparent 50%),linear-gradient(155deg,#03060e,#07101f 45%,#050912)", glow:"rgba(139,200,233,.45)", glass:"rgba(255,255,255,.05)", glassBorder:"rgba(255,255,255,.18)", fallback:"#03060e" },
@@ -975,18 +894,6 @@ function applyTheme(theme){
   root.setProperty("--bg-fallback", p.fallback);
   document.body.style.color = p.text1;
   document.body.style.backgroundColor = p.fallback;
-
-  const styleId = "dynamic-theme-style";
-  let styleEl = document.getElementById(styleId);
-  if(!styleEl){ styleEl = document.createElement("style"); styleEl.id = styleId; document.head.appendChild(styleEl); }
-  styleEl.textContent = `
-    #skipSplash, #supportBtn, .btn.primary, #sendSupport { box-shadow: 0 10px 36px ${p.glow} !important; }
-    #skipSplash:hover, #supportBtn:hover { box-shadow: 0 14px 48px ${p.glow} !important; }
-    .hero h1 { text-shadow: 0 0 26px ${p.glow}, 0 0 80px ${p.glow} !important; }
-    .card:hover, #toorDock button.active { box-shadow: 0 0 24px ${p.glow} !important; }
-    #navMenu, #toorDock, .user-menu, #supportModal { border-color: ${p.glassBorder} !important; }
-    .card, .hero, #navMenu { background-color: ${p.card} !important; }
-  `;
 }
 
 async function loadSettings(){
@@ -1032,9 +939,6 @@ $("settingsForm").addEventListener("submit", async e=>{
   loadSettings();
 });
 
-// =========================================
-// البروفايل + تسجيل الخروج
-// =========================================
 async function loadProfile(){
   const user = getDiscordUser();
   if(!user){
@@ -1078,9 +982,6 @@ $("profileLogoutBtn").addEventListener("click", ()=>{
   location.reload();
 });
 
-// =========================================
-// الزوار والإحصائيات
-// =========================================
 async function trackVisit(){
   let vid = localStorage.getItem("visitor_id");
   const isNew = !vid;
@@ -1151,9 +1052,6 @@ async function loadStats(){
   $("statEvents").textContent = ev.count ?? 0;
 }
 
-// =========================================
-// الإشعارات
-// =========================================
 function showToast(text){
   const box=$("notifBox");
   const t=document.createElement("div"); t.className="notif-toast"; t.textContent=text;
@@ -1174,9 +1072,6 @@ async function markNotificationsRead(){
   const dot=$("notifDot"); if(dot) dot.hidden=true;
 }
 
-// =========================================
-// الدعم الفني
-// =========================================
 let supportOpen=false;
 $("supportBtn").onclick=async ()=>{
   supportOpen=!supportOpen;
@@ -1249,95 +1144,6 @@ async function loadSupport(){
   });
 }
 
-// =========================================
-// القصص / الستريكس
-// =========================================
-async function loadStories(){
-  const bar = $("storiesBar"); if(!bar) return; bar.replaceChildren();
-  const {data} = await db.from("stories").select("*").order("created_at",{ascending:false});
-
-  const addItem = document.createElement("div");
-  addItem.className = "story-item story-add";
-  addItem.title = "أضف قصتك";
-  addItem.innerHTML = "＋";
-  addItem.onclick = ()=>{
-    const file = document.createElement("input");
-    file.type = "file"; file.accept = "image/*";
-    file.onchange = async ()=>{
-      const f = file.files[0]; if(!f) return;
-      const u = getDiscordUser();
-      if(!u){ alert("سجل دخولك بديسكورد أولاً"); return; }
-      const reader = new FileReader();
-      reader.onload = async ()=>{
-        const cap = prompt("اكتب تعليق (اختياري):") || "";
-        await db.from("stories").insert({
-          discord_id: u.id,
-          author_name: u.global_name || u.username,
-          author_avatar: discordAvatarUrl(u),
-          image_url: reader.result,
-          caption: cap
-        });
-        loadStories();
-      };
-      reader.readAsDataURL(f);
-    };
-    file.click();
-  };
-  bar.appendChild(addItem);
-
-  (data||[]).forEach(s=>{
-    const item = document.createElement("div");
-    item.className = "story-item";
-    item.innerHTML = `<img src="${s.image_url}" alt=""><div class="story-label">${s.author_name||"عضو"}</div>`;
-    item.onclick = ()=> openStoryView(s);
-    bar.appendChild(item);
-  });
-}
-
-function openStoryView(s){
-  state.currentStory = s;
-  $("storyViewImg").src = s.image_url;
-  $("storyViewCaption").textContent = s.caption || "";
-  $("storyViewAuthor").textContent = "بواسطة: " + (s.author_name || "عضو");
-  const u = getDiscordUser();
-  const liked = (s.likes||[]).includes(u?.id);
-  $("storyLikeBtn").classList.toggle("liked", liked);
-  $("storyLikeCount").textContent = (s.likes||[]).length;
-  $("storyView").classList.add("open");
-}
-window.closeStoryView = ()=>{ $("storyView").classList.remove("open"); };
-window.toggleStoryLike = async ()=>{
-  const s = state.currentStory; if(!s) return;
-  const u = getDiscordUser(); if(!u){ alert("سجل دخولك أولاً"); return; }
-  let likes = s.likes || [];
-  if(likes.includes(u.id)) likes = likes.filter(x=>x !== u.id);
-  else likes.push(u.id);
-  await db.from("stories").update({likes}).eq("id", s.id);
-  s.likes = likes;
-  openStoryView(s);
-  loadStories();
-};
-
-$("storyForm").addEventListener("submit", async e=>{
-  e.preventDefault();
-  const u = getDiscordUser();
-  if(!u){ showMessage("storyMsg","سجل دخولك بديسكورد أولاً","error"); return; }
-  const {error} = await db.from("stories").insert({
-    discord_id: u.id,
-    author_name: u.global_name || u.username,
-    author_avatar: discordAvatarUrl(u),
-    image_url: $("storyImage").value.trim(),
-    caption: $("storyCaption").value.trim()
-  });
-  if(error){ showMessage("storyMsg","تعذر النشر","error"); return; }
-  showMessage("storyMsg","تم النشر ✅","ok");
-  $("storyForm").reset();
-  loadStories();
-});
-
-// =========================================
-// لوحة الإدارة (التابات)
-// =========================================
 function buildAdminTabs(){
   const tabsEl = $("adminTabs");
   tabsEl.innerHTML = "";
@@ -1346,7 +1152,7 @@ function buildAdminTabs(){
   tabs.push({ id:"overview", label:"نظرة عامة", roles:["owner","vice","manager"] });
   if(role==="owner" || role==="vice"){
     tabs.push({ id:"hero", label:"الواجهة الرئيسية", roles:["owner","vice"] });
-    tabs.push({ id:"animation", label:"الأنيميشن", roles:["owner","vice"] });
+    tabs.push({ id:"animation", label:"الـ Animation", roles:["owner","vice"] });
     tabs.push({ id:"settings", label:"الإعدادات", roles:["owner","vice"] });
     tabs.push({ id:"sections", label:"الأقسام", roles:["owner","vice"] });
   }
@@ -1400,9 +1206,6 @@ function buildAdminTabs(){
   });
 }
 
-// =========================================
-// قوانين، رتب، روابط، طاقات، فعاليات، تحديثات، اجتماعات، مخالفات، أقسام
-// =========================================
 async function loadRules(){
   const list=$("rulesList"); if(!list) return; list.innerHTML="";
   const {data} = await db.from("site_rules").select("*").order("sort_order",{ascending:true});
@@ -1688,9 +1491,6 @@ async function loadCustomSections(){
   });
 }
 
-// =========================================
-// الواجهة الرئيسية
-// =========================================
 async function loadHeroForm(){
   const {data} = await db.from("site_settings").select("*");
   if(!data) return;
@@ -1704,7 +1504,6 @@ async function loadHeroForm(){
   if($("hBtn2Url")) $("hBtn2Url").value = map.hero_btn2_url||"";
   if($("hLogo")) $("hLogo").value = map.site_logo||"";
   if($("hStyle")) $("hStyle").value = map.hero_style||"glass";
-  if($("hGlass")) $("hGlass").value = map.glass_mode||"on";
   if($("hSkipIcon")) $("hSkipIcon").value = map.skip_icon||"⏭";
   if($("hSkipText")) $("hSkipText").value = map.skip_text||"تخطي";
 }
@@ -1715,7 +1514,7 @@ $("heroForm").addEventListener("submit", async e=>{
     hero_desc: $("hDesc").value.trim(), hero_btn1_text: $("hBtn1Text").value.trim(),
     hero_btn1_url: $("hBtn1Url").value.trim(), hero_btn2_text: $("hBtn2Text").value.trim(),
     hero_btn2_url: $("hBtn2Url").value.trim(), site_logo: $("hLogo").value.trim(),
-    hero_style: $("hStyle").value, glass_mode: $("hGlass").value,
+    hero_style: $("hStyle").value,
     skip_icon: $("hSkipIcon").value.trim()||"⏭", skip_text: $("hSkipText").value.trim()||"تخطي"
   };
   for(const k in settings) await db.from("site_settings").upsert({key:k, value:settings[k]});
@@ -1729,15 +1528,10 @@ async function applyHeroCustom(){
   const b1=$("serverInviteBtn"), b2=$("heroBtn2");
   if(b1){ if(m.hero_btn1_text) b1.textContent=m.hero_btn1_text; if(m.hero_btn1_url) b1.href=m.hero_btn1_url; }
   if(b2){ if(m.hero_btn2_text) b2.textContent=m.hero_btn2_text; if(m.hero_btn2_url) b2.href=m.hero_btn2_url; }
-  const hero=$("heroBox");
-  if(hero){ if(m.hero_style==="glass") hero.classList.remove("solid"); else hero.classList.add("solid"); }
   const sk=$("skipSplash");
   if(sk) sk.innerHTML=`<span class="icon">${m.skip_icon||"⏭"}</span> ${m.skip_text||"تخطي"}`;
 }
 
-// =========================================
-// أقسام محمية
-// =========================================
 async function checkMasterPassword(pw){
   const {data} = await db.from("system_settings").select("*").eq("key","master_password").maybeSingle();
   return data && data.value === pw;
@@ -1814,9 +1608,6 @@ $("maintSave").onclick = async ()=>{
   await checkMaintenance();
 };
 
-// =========================================
-// دخول ديسكورد
-// =========================================
 const DISCORD_CLIENT_ID="1567172148303372408";
 const DISCORD_REDIRECT="https://rex34x.github.io/Toor/";
 const discordLoginURL=`https://discord.com/api/oauth2/authorize?client_id=${DISCORD_CLIENT_ID}&redirect_uri=${encodeURIComponent(DISCORD_REDIRECT)}&response_type=code&scope=identify`;
@@ -1849,6 +1640,12 @@ async function showDiscordUser(user){
 
   area.innerHTML=`<button class="profile-avatar-btn" onclick="toggleUserMenu()">${avatar?`<img src="${avatar}" alt="">`:`<span class="placeholder">👤</span>`}</button><div class="user-menu" id="userMenu"><div class="u-head">${avatar?`<img src="${avatar}" alt="">`:`<div class="avatar-placeholder">👤</div>`}<div><div class="u-name">${displayName}</div><div class="u-role" id="userRoleTxt">عضو</div></div></div><button onclick="navigate('profile'); toggleUserMenu();">👤 ملفي الشخصي</button><button class="logout" onclick="logoutAccount()">🚪 تسجيل الخروج</button></div>`;
 
+  // تحديث زر البروفايل في الدوك بصورته الحقيقية
+  const dockProfile = $("dockProfileBtn");
+  if(dockProfile){
+    dockProfile.innerHTML = avatar ? `<img src="${avatar}" alt="">` : "👤";
+  }
+
   trackVisit();
 
   const ADMIN_ROLE_IDS={"1582762009005522996":"owner","1567712564589367346":"manager","1567714916796862686":"trainee"};
@@ -1872,7 +1669,6 @@ async function showDiscordUser(user){
     buildAdminTabs();
     await loadAll();
     await checkNotifications();
-    navigate("admin");
   }
 }
 
@@ -1884,11 +1680,23 @@ window.logoutAccount = ()=>{
 };
 
 async function loadAll(){
-  await loadStats(); await loadVisitors(); await loadAdmins(); await loadRulesAdmin();
-  await loadRanksAdmin(); await loadLinksAdmin(); await loadTaqatAdmin();
-  await loadViolations(); await loadMeetingsAdmin(); await loadUpdatesAdmin(); await loadSupport();
-  await loadEventsAdmin(); await loadCustomSections(); await loadSettings(); await applyHeroCustom();
-  await loadAnimationSettings();
+  const safe = async (fn) => { try { await fn(); } catch(e){ console.warn("skip:", e); } };
+  await safe(loadStats);
+  await safe(loadVisitors);
+  await safe(loadAdmins);
+  await safe(loadRulesAdmin);
+  await safe(loadRanksAdmin);
+  await safe(loadLinksAdmin);
+  await safe(loadTaqatAdmin);
+  await safe(loadViolations);
+  await safe(loadMeetingsAdmin);
+  await safe(loadUpdatesAdmin);
+  await safe(loadSupport);
+  await safe(loadEventsAdmin);
+  await safe(loadCustomSections);
+  await safe(loadSettings);
+  await safe(applyHeroCustom);
+  await safe(loadAnimationSettings);
 }
 
 $("logoutBtn").addEventListener("click", ()=>logoutAccount());
@@ -1902,7 +1710,6 @@ loadUpdates(); loadMeetings(); loadEvents();
 trackVisit(); loadCustomSections(); applyHeroCustom();
 loadAnimationSettings();
 checkMaintenance();
-loadStories();
 
 setInterval(async ()=>{
   if(state.admin){
