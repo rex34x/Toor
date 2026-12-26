@@ -3,807 +3,702 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Toor Community</title>
+<title>مجتمعنا · Toor</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 :root{
-  /* هوية Toor الجديدة — بنفسجي ملكي + ذهبي */
-  --bg:#080512;
-  --panel:#120a26;
-  --panel-2:#1a1038;
-  --border:rgba(140,90,255,.22);
-  --purple:#8b5cf6;
-  --purple-2:#a78bfa;
-  --purple-deep:#5b21b6;
-  --gold:#ffd700;
-  --text:#f3edff;
-  --sub:#9a8fc4;
-  --green:#22c55e;
-  --orange:#f97316;
-  --red:#ef4444;
+  /* هوية مجتمعنا — بنفسجي فخم */
+  --accent:#7c3aed;
+  --accent-2:#a855f7;
+  --accent-soft:#ede9fe;
+  --text:#1f1235;
+  --sub:#6b6486;
+  --bg:#f7f5ff;
+  --panel:#ffffff;
+  --border:#e5e0f5;
+  --shadow:0 10px 30px rgba(124,58,237,.12);
   --radius:18px;
-  /* لوحة الإدارة (ثيم مستقل) */
-  --adm-bg:#0f0c1d;
-  --adm-panel:#171330;
-  --adm-border:rgba(140,120,255,.25);
-  --adm-text:#eae6ff;
-  --adm-sub:#9a93c7;
+  --btn-radius:14px;
+  --font:Tahoma, Arial, sans-serif;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{
-  margin:0;min-height:100vh;color:var(--text);font-family:Tahoma,Arial,sans-serif;
+  margin:0;min-height:100vh;color:var(--text);font-family:var(--font);
   background:
-    radial-gradient(900px 600px at 10% 0%,#24124d 0,transparent 55%),
-    radial-gradient(800px 600px at 95% 100%,#1c0f42 0,transparent 55%),
-    linear-gradient(155deg,#07040f,#0d0820 50%,#07040f);
+    radial-gradient(700px 400px at 10% 0%,#ede9fe 0,transparent 60%),
+    radial-gradient(600px 400px at 95% 100%,#f5f3ff 0,transparent 60%),
+    var(--bg);
   background-attachment:fixed;overflow-x:hidden;
-  transition:background .5s ease,color .3s ease;
 }
-/* كريسماس — معطل افتراضياً (يُفعّل فقط من لوحة الإدارة) */
-body.christmas-mode{
+body.dark{
+  --text:#f0ebff;--sub:#a9a1c8;--bg:#0b0718;--panel:#15102a;--border:#2a2044;
   background:
-    radial-gradient(900px 600px at 10% 0%,#0c3a2a 0,transparent 55%),
-    radial-gradient(800px 600px at 95% 100%,#4a1515 0,transparent 55%),
-    linear-gradient(155deg,#03120c,#0b1f14 50%,#03120c);
-}
-body.christmas-mode::before{
-  content:"❄️ 🎄 ❄️ 🎅 ❄️ 🎄 ❄️";
-  position:fixed;top:0;left:0;right:0;text-align:center;font-size:14px;padding:4px;
-  color:#ffd700;background:rgba(0,0,0,.35);z-index:999;letter-spacing:8px;
+    radial-gradient(700px 400px at 10% 0%,#1a0f3a 0,transparent 60%),
+    radial-gradient(600px 400px at 95% 100%,#150a30 0,transparent 60%),
+    #0b0718;
 }
 button,input,select,textarea{font:inherit;color:inherit}
 button,a{cursor:pointer}
 a{text-decoration:none;color:inherit}
 img{max-width:100%;height:auto}
-.small{font-size:12.5px;color:var(--sub)}
 .hidden{display:none!important}
+.small{font-size:12.5px;color:var(--sub)}
 
 /* ============================================================
-   1) الواجهة العامة (Homepage) — تظهر لأي زائر
+   أزرار موحدة
    ============================================================ */
-#homepage{display:block;min-height:100vh;position:relative}
-#homepage.hidden{display:none}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  padding:11px 20px;border-radius:var(--btn-radius);border:0;cursor:pointer;
+  font-weight:800;font-size:13.5px;transition:.25s;
+}
+.btn.primary{
+  background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#fff;
+  box-shadow:0 10px 24px rgba(124,58,237,.35);
+}
+.btn.primary:hover{transform:translateY(-2px);box-shadow:0 14px 32px rgba(124,58,237,.5)}
+.btn.ghost{background:rgba(124,58,237,.08);color:var(--accent);border:1px solid var(--border)}
+.btn.ghost:hover{background:rgba(124,58,237,.16)}
+.btn.danger{background:rgba(239,68,68,.1);color:#ef4444;border:1px solid rgba(239,68,68,.3)}
+.btn.small{padding:7px 12px;font-size:12px}
 
-.home-nav{
+/* ============================================================
+   1) الواجهة الرئيسية (Homepage) — مثل الصورة
+   ============================================================ */
+#app{display:block;min-height:100vh}
+
+/* Topbar */
+.top-nav{
   position:sticky;top:0;z-index:60;display:flex;align-items:center;justify-content:space-between;
-  gap:12px;padding:14px 24px;background:rgba(10,6,24,.85);
+  gap:12px;padding:12px 22px;background:rgba(255,255,255,.92);
   border-bottom:1px solid var(--border);backdrop-filter:blur(14px);
 }
-.home-brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:18px}
-.home-brand .b-ico{font-size:26px}
-.home-brand span{background:linear-gradient(90deg,#fff,#c4b5fd,#8b5cf6);-webkit-background-clip:text;background-clip:text;color:transparent}
-.home-links{display:flex;gap:20px;align-items:center}
-.home-links a{color:var(--sub);font-size:14px;transition:.2s}
-.home-links a:hover{color:var(--purple-2)}
-.home-login-btn{
-  padding:10px 18px;border-radius:12px;border:0;font-weight:800;font-size:13.5px;
-  background:linear-gradient(135deg,#8b5cf6,#6d28d9);color:#fff;
-  box-shadow:0 10px 26px rgba(139,92,246,.45);transition:.25s;
+body.dark .top-nav{background:rgba(21,16,42,.95)}
+.top-brand{display:flex;align-items:center;gap:10px}
+.top-brand .b-ico{
+  width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,var(--accent),var(--accent-2));
+  color:#fff;display:grid;place-items:center;font-size:22px;box-shadow:var(--shadow);
 }
-.home-login-btn:hover{transform:translateY(-2px)}
-.home-burger{
-  display:none;width:42px;height:42px;border-radius:12px;border:1px solid var(--border);
-  background:rgba(139,92,246,.14);padding:10px;cursor:pointer;flex-shrink:0;
-}
-.home-burger span{display:block;width:20px;height:2px;background:#fff;border-radius:2px;margin:2px 0}
+.top-brand .b-txt b{display:block;font-size:17px;font-weight:900}
+.top-brand .b-txt span{font-size:11.5px;color:var(--sub)}
 
-.home-hero{
-  position:relative;text-align:center;padding:80px 24px 60px;overflow:hidden;
+.top-links{display:flex;gap:8px;align-items:center}
+.top-links a{
+  padding:10px 14px;border-radius:12px;font-size:13.5px;color:var(--sub);transition:.2s;
+  display:inline-flex;align-items:center;gap:6px;
 }
-.home-hero::before{
-  content:"";position:absolute;inset:0;
-  background:radial-gradient(600px 300px at 50% 30%,rgba(139,92,246,.3),transparent 60%);
-  pointer-events:none;
-}
-.home-hero .h-logo{font-size:90px;line-height:1;filter:drop-shadow(0 0 30px rgba(139,92,246,.9))}
-.home-hero h1{
-  position:relative;font-size:clamp(48px,10vw,110px);font-weight:900;margin:8px 0 0;letter-spacing:6px;
-  background:linear-gradient(90deg,#fff,#c4b5fd,#8b5cf6);
-  -webkit-background-clip:text;background-clip:text;color:transparent;
-}
-.home-hero h2{position:relative;font-size:clamp(18px,2.5vw,26px);color:#e0d5ff;margin:10px 0}
-.home-hero p{position:relative;max-width:620px;margin:12px auto 26px;color:var(--sub);font-size:15px;line-height:1.9}
-.home-hero .h-btns{position:relative;display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
-.home-btn{
-  padding:15px 28px;border-radius:15px;border:0;cursor:pointer;font-weight:800;font-size:14.5px;
-  background:linear-gradient(135deg,#8b5cf6,#6d28d9);color:#fff;
-  box-shadow:0 14px 38px rgba(139,92,246,.5);transition:.25s;
-}
-.home-btn:hover{transform:translateY(-2px)}
-.home-btn.ghost{background:rgba(255,255,255,.06);border:1px solid var(--border);color:#fff;box-shadow:none}
+.top-links a:hover{background:var(--accent-soft);color:var(--accent)}
+.top-links a.active{background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#fff;box-shadow:var(--shadow)}
 
-.home-section{padding:60px 24px;max-width:1200px;margin:0 auto}
-.home-section h3{font-size:clamp(24px,3vw,34px);font-weight:900;color:#fff;text-align:center;margin:0 0 8px}
-.home-section .sec-sub{text-align:center;color:var(--sub);font-size:14px;margin:0 0 34px}
-.home-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
-.home-card{
-  background:rgba(20,10,45,.85);border:1px solid var(--border);border-radius:20px;padding:22px;
-  transition:.3s;text-align:center;
+.top-search{
+  flex:1;max-width:420px;display:flex;align-items:center;gap:8px;
+  background:var(--bg);border:1px solid var(--border);border-radius:14px;padding:8px 14px;
 }
-.home-card:hover{transform:translateY(-4px);border-color:var(--purple);box-shadow:0 14px 40px rgba(139,92,246,.2)}
-.home-card .c-ico{font-size:38px;margin-bottom:10px}
-.home-card b{display:block;font-size:16px;color:#fff;margin-bottom:6px}
-.home-card span{font-size:13px;color:var(--sub);line-height:1.7}
+.top-search input{border:0;background:transparent;padding:4px;font-size:13px;flex:1;outline:none}
 
-.home-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
-.home-stat{
-  background:linear-gradient(135deg,rgba(139,92,246,.18),rgba(20,10,45,.9));
-  border:1px solid var(--border);border-radius:18px;padding:20px;text-align:center;
+.top-actions{display:flex;align-items:center;gap:8px}
+.top-btn{
+  width:40px;height:40px;border-radius:12px;border:1px solid var(--border);
+  background:var(--panel);color:var(--text);display:grid;place-items:center;
+  font-size:17px;cursor:pointer;position:relative;transition:.2s;
 }
-.home-stat .s-val{font-size:32px;font-weight:900;color:#fff}
-.home-stat .s-lbl{font-size:13px;color:var(--sub);margin-top:4px}
-
-.home-footer{
-  margin-top:40px;padding:40px 24px 24px;border-top:1px solid var(--border);
-  background:rgba(10,6,24,.6);
-}
-.home-footer .f-top{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:24px}
-.home-footer .f-col b{display:block;color:#fff;font-size:15px;margin-bottom:10px}
-.home-footer .f-col a{display:block;color:var(--sub);font-size:13px;margin-bottom:6px}
-.home-footer .f-col a:hover{color:var(--purple-2)}
-.home-footer .f-bottom{max-width:1200px;margin:24px auto 0;padding-top:16px;border-top:1px solid var(--border);
-  text-align:center;font-size:12px;color:var(--sub)}
-.home-footer .f-social{display:flex;gap:10px;justify-content:center;margin-top:10px}
-.home-footer .f-social a{width:38px;height:38px;border-radius:10px;background:rgba(255,255,255,.05);border:1px solid var(--border);display:grid;place-items:center;font-size:16px}
-
-/* ============================================================
-   2) واجهة الأعضاء (Members Dashboard)
-   ============================================================ */
-#membersApp{display:none;min-height:100vh;flex-direction:column}
-#membersApp.show{display:flex}
-
-.mem-topbar{
-  position:sticky;top:0;z-index:70;display:flex;align-items:center;justify-content:space-between;
-  gap:12px;padding:12px 16px;background:rgba(10,6,24,.92);
-  border-bottom:1px solid var(--border);backdrop-filter:blur(14px);
-}
-.mem-topbar .mt-right{display:flex;align-items:center;gap:10px;min-width:0}
-.mem-topbar .mt-brand{display:flex;align-items:center;gap:8px;font-weight:900;font-size:15px;white-space:nowrap}
-.mem-topbar .mt-brand .b-ico{font-size:20px}
-.mem-topbar .mt-actions{display:flex;align-items:center;gap:8px}
-.mem-topbar .mt-btn{
-  width:38px;height:38px;border-radius:11px;border:1px solid var(--border);
-  background:rgba(255,255,255,.04);color:var(--text);display:grid;place-items:center;
-  font-size:16px;cursor:pointer;transition:.2s;position:relative;flex-shrink:0;
-}
-.mem-topbar .mt-btn:hover{background:rgba(139,92,246,.2);border-color:var(--purple)}
-.mem-topbar .mt-btn .badge-dot{
-  position:absolute;top:-4px;left:-4px;background:var(--red);color:#fff;font-size:10px;
+.top-btn:hover{border-color:var(--accent);color:var(--accent)}
+.top-btn .badge{
+  position:absolute;top:-4px;left:-4px;background:var(--accent);color:#fff;font-size:10px;
   padding:2px 6px;border-radius:999px;font-weight:800;
 }
-.mem-user{
-  display:flex;align-items:center;gap:8px;padding:5px 12px 5px 6px;border-radius:14px;
-  border:1px solid var(--border);background:rgba(255,255,255,.04);cursor:pointer;
+.top-burger{
+  display:none;width:42px;height:42px;border-radius:12px;border:1px solid var(--border);
+  background:var(--panel);padding:10px;cursor:pointer;
 }
-.mem-user img,.mem-user .u-ph{width:32px;height:32px;border-radius:50%;border:2px solid var(--purple);object-fit:cover;display:grid;place-items:center;background:rgba(255,255,255,.08);font-size:14px}
-.mem-user .u-meta{text-align:right;line-height:1.2}
-.mem-user .u-meta b{font-size:12.5px;display:block;color:#fff}
-.mem-user .u-meta span{font-size:10.5px;color:var(--purple-2)}
+.top-burger span{display:block;width:20px;height:2px;background:var(--text);border-radius:2px;margin:2px 0}
 
-/* زر ☰ — يبقى ظاهر دائماً */
-.burger{
-  width:42px;height:42px;border-radius:12px;border:1px solid var(--border);
-  background:rgba(139,92,246,.14);display:grid;place-items:center;cursor:pointer;
-  flex-shrink:0;padding:10px;transition:.2s;
+/* ============================================================
+   Body Grid (main + sidebar)
+   ============================================================ */
+.page-wrap{display:grid;grid-template-columns:1fr 280px;gap:18px;max-width:1280px;margin:0 auto;padding:18px 22px 40px}
+.page-main{min-width:0}
+.page-side{display:flex;flex-direction:column;gap:14px}
+
+/* Hero Banner */
+.hero-banner{
+  position:relative;border-radius:22px;overflow:hidden;min-height:230px;
+  background:linear-gradient(135deg,#4c1d95,#7c3aed 50%,#a855f7);
+  display:flex;align-items:center;padding:36px;color:#fff;
+  box-shadow:0 20px 50px rgba(124,58,237,.35);margin-bottom:16px;
 }
-.burger:hover{background:rgba(139,92,246,.3);border-color:var(--purple)}
-.burger span{display:block;width:20px;height:2px;background:#fff;border-radius:2px;margin:2px 0;transition:.25s}
-.burger.active span:nth-child(1){transform:translateY(6px) rotate(45deg)}
-.burger.active span:nth-child(2){opacity:0}
-.burger.active span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
-
-.mem-body{display:flex;flex:1;transition:all .28s ease}
-.mem-side{
-  width:240px;flex-shrink:0;background:rgba(12,7,28,.95);border-left:1px solid var(--border);
-  padding:14px 12px;display:flex;flex-direction:column;gap:4px;overflow:hidden;
-  transition:width .28s ease,padding .28s ease,transform .28s ease;
+.hero-banner::before{
+  content:"";position:absolute;inset:0;
+  background:var(--hero-image,url('https://images.unsplash.com/photo-1519681393784-d120267933ba?w=1920')) center/cover no-repeat;
+  opacity:.35;pointer-events:none;
 }
-.mem-side.hidden{width:0;padding:0;border-left:0}
-.mem-side .side-label{font-size:11px;color:var(--sub);padding:8px 12px 4px;letter-spacing:1px}
-.mem-item{
-  display:flex;align-items:center;gap:10px;padding:11px 14px;border-radius:12px;border:0;
-  background:transparent;color:var(--sub);font-size:13.5px;text-align:right;cursor:pointer;
-  transition:.2s;white-space:nowrap;
+.hero-banner .hb-content{position:relative;z-index:2;max-width:520px}
+.hero-banner h1{font-size:clamp(26px,4vw,38px);font-weight:900;margin:0 0 6px}
+.hero-banner p{font-size:14px;margin:0 0 18px;color:#ede9fe;line-height:1.8}
+.hero-banner .hb-btn{
+  display:inline-flex;align-items:center;gap:8px;padding:13px 26px;border-radius:14px;
+  background:#fff;color:var(--accent);font-weight:800;font-size:14px;cursor:pointer;border:0;
+  box-shadow:0 10px 26px rgba(0,0,0,.25);
 }
-.mem-item:hover{background:rgba(139,92,246,.14);color:#fff}
-.mem-item.active{background:linear-gradient(90deg,var(--purple),var(--purple-deep));color:#fff;font-weight:800;box-shadow:0 8px 24px rgba(139,92,246,.45)}
-.mem-item .ico{font-size:16px;width:22px;text-align:center;flex-shrink:0}
+.hero-banner .hb-btn:hover{transform:translateY(-2px)}
 
-.mem-rank-card{
-  margin-top:10px;padding:14px;border-radius:16px;border:1px solid var(--border);
-  background:linear-gradient(135deg,rgba(139,92,246,.18),rgba(12,7,28,.9));
+/* Featured Members Row */
+.panel{
+  background:var(--panel);border:1px solid var(--border);border-radius:var(--radius);
+  padding:18px;box-shadow:var(--shadow);margin-bottom:14px;
 }
-.mem-rank-card .rc-top{display:flex;align-items:center;justify-content:space-between;font-size:12px;color:var(--sub)}
-.mem-rank-card .rc-name{font-size:15px;font-weight:900;color:var(--gold);margin:6px 0}
-.mem-rank-card .rc-bar{height:6px;border-radius:999px;background:rgba(255,255,255,.08);overflow:hidden;margin-top:8px}
-.mem-rank-card .rc-bar i{display:block;height:100%;background:linear-gradient(90deg,#a78bfa,#7c3aed);border-radius:999px;width:75%}
-.mem-rank-card .rc-pct{font-size:11px;color:var(--purple-2);text-align:left;margin-top:4px}
-.mem-discord-card{margin-top:8px;padding:12px 14px;border-radius:14px;border:1px solid var(--border);
-  background:rgba(255,255,255,.03);display:flex;align-items:center;justify-content:space-between;font-size:12.5px}
-.mem-discord-card .dot{width:8px;height:8px;border-radius:50%;background:var(--green);display:inline-block;margin-left:6px}
-.mem-logout{margin-top:8px;padding:11px;border-radius:12px;border:1px solid rgba(255,90,110,.4);
-  background:rgba(180,40,60,.18);color:#ffb3bd;font-weight:700;cursor:pointer;display:flex;
-  align-items:center;justify-content:center;gap:8px;font-size:13px}
+.panel-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.panel-head h3{margin:0;font-size:16px;font-weight:900;display:flex;align-items:center;gap:8px}
+.panel-head a{font-size:12.5px;color:var(--accent);font-weight:700}
 
-.mem-main{flex:1;min-width:0;padding:18px;max-width:1400px;margin:0 auto;width:100%}
-.mem-pane{display:none}
-.mem-pane.active{display:block;animation:fade .25s ease}
-@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
-
-.mem-hero{
-  position:relative;border-radius:24px;overflow:hidden;border:1px solid var(--border);
-  min-height:320px;display:flex;align-items:center;padding:28px;
-  background:linear-gradient(135deg,#1e1147,#3b1d8a 45%,#120a26);
-  box-shadow:0 25px 70px rgba(0,0,0,.6);margin-bottom:16px;
+.featured-row{display:flex;gap:14px;overflow-x:auto;padding-bottom:6px}
+.featured-item{
+  min-width:88px;display:flex;flex-direction:column;align-items:center;gap:6px;
+  cursor:pointer;transition:.2s;
 }
-.mem-hero::before{content:"";position:absolute;inset:0;
-  background:radial-gradient(600px 300px at 80% 30%,rgba(167,139,250,.35),transparent 60%),
-             radial-gradient(500px 300px at 10% 100%,rgba(124,58,237,.4),transparent 60%);pointer-events:none}
-.mem-hero .hero-content{position:relative;z-index:2;max-width:520px}
-.mem-hero h1{font-size:clamp(26px,4vw,42px);font-weight:900;margin:0 0 4px;color:#fff}
-.mem-hero h1 .brand{font-size:clamp(38px,6vw,64px);background:linear-gradient(90deg,#fff,#c4b5fd,#8b5cf6);-webkit-background-clip:text;background-clip:text;color:transparent}
-.mem-hero p{color:#d6ccff;font-size:15px;margin:10px 0 18px;line-height:1.8}
-.mem-hero .hero-btns{display:flex;gap:10px;flex-wrap:wrap}
-.hero-btn{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:14px;font-weight:800;font-size:13.5px;border:0;cursor:pointer;transition:.25s;background:linear-gradient(135deg,#a78bfa,#7c3aed);color:#fff;box-shadow:0 10px 30px rgba(139,92,246,.5)}
-.hero-btn:hover{transform:translateY(-2px)}
-.hero-btn.ghost{background:rgba(255,255,255,.08);border:1px solid var(--border);color:#fff;box-shadow:none}
+.featured-item:hover{transform:translateY(-3px)}
+.featured-item .f-avatar{
+  position:relative;width:72px;height:72px;border-radius:50%;overflow:hidden;
+  border:3px solid var(--accent);background:var(--accent-soft);
+}
+.featured-item .f-avatar img{width:100%;height:100%;object-fit:cover}
+.featured-item .f-crown{position:absolute;top:-10px;left:50%;transform:translateX(-50%);font-size:18px}
+.featured-item .f-name{font-size:12px;font-weight:800;color:var(--text);text-align:center}
 
-.mem-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}
-.mem-stat{background:rgba(20,10,45,.85);border:1px solid var(--border);border-radius:18px;padding:16px;display:flex;flex-direction:column;align-items:flex-start;gap:4px;transition:.3s}
-.mem-stat:hover{transform:translateY(-3px);border-color:var(--purple)}
-.mem-stat .s-ico{font-size:22px;margin-bottom:4px}
-.mem-stat .s-val{font-size:22px;font-weight:900;color:#fff}
-.mem-stat .s-title{font-size:12px;color:var(--sub)}
+/* Stats strip */
+.stats-strip{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:14px;
+  background:linear-gradient(135deg,var(--accent),var(--accent-2));border-radius:var(--radius);
+  padding:22px;color:#fff;box-shadow:var(--shadow);margin-bottom:16px;
+}
+.stats-strip .stat-box{text-align:center;position:relative}
+.stats-strip .stat-box:not(:last-child)::after{
+  content:"";position:absolute;left:0;top:15%;bottom:15%;width:1px;background:rgba(255,255,255,.25);
+}
+.stats-strip .s-ico{font-size:24px;margin-bottom:6px;opacity:.9}
+.stats-strip .s-val{font-size:26px;font-weight:900}
+.stats-strip .s-lbl{font-size:12px;opacity:.9;margin-top:2px}
 
-.mem-features-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:16px}
-.mem-feature{background:rgba(20,10,45,.85);border:1px solid var(--border);border-radius:18px;padding:18px 14px;text-align:center;cursor:pointer;transition:.3s}
-.mem-feature:hover{transform:translateY(-4px);border-color:var(--purple);background:rgba(139,92,246,.12)}
-.mem-feature .f-ico{font-size:28px;margin-bottom:8px}
-.mem-feature b{font-size:13.5px;display:block;color:#fff;margin-bottom:4px}
-.mem-feature span{font-size:11.5px;color:var(--sub);display:block;margin-bottom:10px}
-.mem-feature .f-btn{display:inline-block;padding:6px 14px;border-radius:10px;font-size:11.5px;background:rgba(139,92,246,.2);color:var(--purple-2);font-weight:700}
+/* Sections list */
+.sections-list{display:flex;flex-direction:column;gap:10px}
+.section-row{
+  display:flex;align-items:center;gap:14px;padding:14px;border-radius:16px;
+  background:var(--panel);border:1px solid var(--border);cursor:pointer;transition:.25s;
+}
+.section-row:hover{border-color:var(--accent);transform:translateX(-4px)}
+.section-row .s-ico{
+  width:48px;height:48px;border-radius:14px;background:var(--accent-soft);color:var(--accent);
+  display:grid;place-items:center;font-size:22px;flex-shrink:0;
+}
+.section-row .s-info{flex:1;min-width:0}
+.section-row .s-info b{display:block;font-size:14.5px;font-weight:900}
+.section-row .s-info span{font-size:12px;color:var(--sub)}
+.section-row .s-stats{display:flex;gap:14px;text-align:center}
+.section-row .s-stats .ns b{display:block;font-size:15px;font-weight:900;color:var(--accent)}
+.section-row .s-stats .ns span{font-size:10.5px;color:var(--sub)}
+.section-row .s-arrow{
+  width:34px;height:34px;border-radius:50%;background:var(--accent);color:#fff;
+  display:grid;place-items:center;font-size:16px;flex-shrink:0;
+}
 
-.mem-updates-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;background:rgba(20,10,45,.85);border:1px solid var(--border);border-radius:16px;padding:14px 18px;margin-bottom:16px;flex-wrap:wrap}
-.mem-updates-bar b{color:#fff;font-size:13.5px}
-.mem-updates-bar .btn-more{padding:6px 14px;border-radius:10px;background:rgba(255,255,255,.06);border:1px solid var(--border);color:var(--sub);font-size:12px;cursor:pointer}
+/* Latest posts */
+.post-row{
+  display:flex;align-items:center;gap:12px;padding:12px;border-radius:14px;
+  background:var(--bg);border:1px solid var(--border);margin-bottom:8px;
+}
+.post-row .p-avatar{width:42px;height:42px;border-radius:50%;overflow:hidden;flex-shrink:0}
+.post-row .p-avatar img{width:100%;height:100%;object-fit:cover}
+.post-row .p-info{flex:1;min-width:0}
+.post-row .p-info b{font-size:13.5px;display:block}
+.post-row .p-info span{font-size:11.5px;color:var(--sub)}
+.post-row .p-count{background:var(--accent-soft);color:var(--accent);padding:4px 10px;border-radius:10px;font-size:11.5px;font-weight:800}
 
-.mem-footer{margin-top:18px;padding:18px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--sub)}
-.mem-footer .f-links{display:flex;gap:14px;flex-wrap:wrap}
-.mem-footer .f-links a{color:var(--sub)}
-.mem-footer .f-links a:hover{color:var(--purple-2)}
+/* Side profile card */
+.side-profile{
+  background:linear-gradient(180deg,#ede9fe,var(--panel) 40%);
+  border:1px solid var(--border);border-radius:var(--radius);padding:22px;text-align:center;
+  box-shadow:var(--shadow);
+}
+body.dark .side-profile{background:linear-gradient(180deg,#2a1a52,var(--panel) 40%)}
+.side-profile .sp-avatar{
+  width:88px;height:88px;border-radius:50%;overflow:hidden;margin:0 auto 10px;
+  border:4px solid #fff;box-shadow:0 8px 24px rgba(124,58,237,.35);
+}
+.side-profile .sp-avatar img{width:100%;height:100%;object-fit:cover}
+.side-profile .sp-name{font-size:16px;font-weight:900}
+.side-profile .sp-role{
+  display:inline-block;margin-top:4px;padding:4px 12px;border-radius:999px;
+  background:var(--accent);color:#fff;font-size:11.5px;font-weight:700;
+}
+.side-profile .sp-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:14px 0}
+.side-profile .sp-stats .ss{text-align:center}
+.side-profile .sp-stats .ss b{display:block;font-size:14px;font-weight:900;color:var(--accent)}
+.side-profile .sp-stats .ss span{font-size:10.5px;color:var(--sub)}
+.side-profile .sp-actions{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+.side-profile .sp-actions button{
+  padding:11px;border-radius:12px;border:1px solid var(--border);background:var(--panel);
+  color:var(--text);font-size:13px;font-weight:700;cursor:pointer;display:flex;
+  align-items:center;justify-content:center;gap:8px;transition:.2s;
+}
+.side-profile .sp-actions button:hover{border-color:var(--accent);color:var(--accent)}
+.side-profile .sp-actions button.admin{
+  background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#fff;border:0;
+  box-shadow:var(--shadow);
+}
+.side-profile .sp-actions button.logout{color:#ef4444;border-color:rgba(239,68,68,.3)}
 
-.mem-card{background:rgba(20,10,45,.85);border:1px solid var(--border);border-radius:18px;padding:18px;margin-bottom:14px;transition:.3s}
-.mem-card:hover{border-color:var(--purple)}
-.mem-card h3{color:#fff;font-size:15px;margin:0 0 10px;display:flex;align-items:center;gap:8px}
-.mem-card p{color:var(--sub);font-size:13px;margin:0;line-height:1.8}
+/* Site stats mini card */
+.mini-stats{display:flex;flex-direction:column;gap:8px}
+.mini-stats .ms-row{display:flex;justify-content:space-between;align-items:center;font-size:13px;padding:8px 0;border-bottom:1px dashed var(--border)}
+.mini-stats .ms-row:last-child{border-bottom:0}
+.mini-stats .ms-row b{color:var(--accent);font-weight:900}
 
-.mem-list{display:flex;flex-direction:column;gap:10px}
-.mem-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 14px;border-radius:14px;background:rgba(255,255,255,.03);border:1px solid var(--border);flex-wrap:wrap}
-.mem-row .mr-txt{flex:1;min-width:150px}
-.mem-row .mr-txt b{display:block;font-size:13.5px;color:#fff}
-.mem-row .mr-txt span{font-size:11.5px;color:var(--sub)}
-.mem-row .mr-tag{padding:4px 12px;border-radius:999px;font-size:11px;font-weight:700}
-.mem-row .mr-tag.pending{background:rgba(249,115,22,.2);color:#fb923c;border:1px solid rgba(249,115,22,.4)}
-.mem-row .mr-tag.approved{background:rgba(34,197,94,.2);color:#4ade80;border:1px solid rgba(34,197,94,.4)}
-.mem-row .mr-tag.rejected{background:rgba(239,68,68,.2);color:#f87171;border:1px solid rgba(239,68,68,.4)}
-.mem-row .mr-tag.closed{background:rgba(120,120,120,.2);color:#aaa;border:1px solid rgba(120,120,120,.4)}
-.mem-row .mr-tag.info{background:rgba(139,92,246,.2);color:var(--purple-2);border:1px solid rgba(139,92,246,.4)}
+/* Footer */
+.site-footer{
+  background:linear-gradient(135deg,#4c1d95,#7c3aed);
+  color:#fff;padding:22px;text-align:center;margin-top:30px;
+}
+.site-footer .sf-logo{display:flex;align-items:center;justify-content:center;gap:10px;font-weight:900;font-size:17px;margin-bottom:8px}
+.site-footer .sf-text{font-size:13px;opacity:.9}
+.site-footer .sf-social{display:flex;gap:10px;justify-content:center;margin-top:12px}
+.site-footer .sf-social a{width:36px;height:36px;border-radius:10px;background:rgba(255,255,255,.15);display:grid;place-items:center;font-size:16px;color:#fff}
 
-.mem-form{display:grid;gap:12px;background:rgba(20,10,45,.85);border:1px solid var(--border);border-radius:18px;padding:18px;margin-bottom:14px}
-.mem-form label{font-size:13px;color:var(--sub);font-weight:600}
-.mem-form input,.mem-form select,.mem-form textarea{width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--border);color:#fff;background:rgba(8,4,20,.7);outline:none;transition:.2s;font-size:14px}
-.mem-form input:focus,.mem-form select:focus,.mem-form textarea:focus{border-color:var(--purple);box-shadow:0 0 0 4px rgba(139,92,246,.15)}
-.mem-form textarea{min-height:90px;resize:vertical}
-.mem-form select option{background:#120a26;color:#fff}
-.mem-form .submit-btn{padding:12px;border-radius:12px;border:0;cursor:pointer;font-weight:800;font-size:14px;background:linear-gradient(135deg,#a78bfa,#7c3aed);color:#fff}
-
-.status{padding:12px 14px;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid var(--border);color:var(--sub);font-size:13px;margin-top:6px}
-.status.error{color:var(--red);border-color:rgba(239,68,68,.4)}
-.status.ok{color:var(--green);border-color:rgba(34,197,94,.4)}
-
-.mem-faq-item{background:rgba(20,10,45,.85);border:1px solid var(--border);border-radius:14px;margin-bottom:8px;overflow:hidden}
-.mem-faq-item .q{padding:14px 16px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;font-weight:700;color:#fff;font-size:13.5px}
-.mem-faq-item .q::after{content:"＋";color:var(--purple-2);font-size:18px}
-.mem-faq-item.open .q::after{content:"−"}
-.mem-faq-item .a{padding:0 16px 14px;color:var(--sub);font-size:13px;line-height:1.9;display:none}
-.mem-faq-item.open .a{display:block}
-
-.mem-bottom-nav{
+/* ============================================================
+   Mobile bottom nav (مثل الصورة)
+   ============================================================ */
+.bottom-nav{
   display:none;position:fixed;bottom:0;right:0;left:0;z-index:80;
-  background:rgba(10,6,24,.97);border-top:1px solid var(--border);
-  padding:8px 6px calc(8px + env(safe-area-inset-bottom));justify-content:space-around;
+  background:var(--panel);border-top:1px solid var(--border);
+  padding:8px 6px calc(8px + env(safe-area-inset-bottom));
+  justify-content:space-around;box-shadow:0 -8px 24px rgba(0,0,0,.08);
 }
-.mem-bottom-nav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;border:0;background:transparent;color:var(--sub);font-size:10.5px;cursor:pointer;padding:6px 2px;position:relative}
-.mem-bottom-nav button .ico{font-size:18px}
-.mem-bottom-nav button.active{color:var(--purple-2)}
-.mem-bottom-nav button .badge-dot{position:absolute;top:2px;left:18%;background:var(--red);color:#fff;font-size:9px;padding:1px 5px;border-radius:999px}
-
-@media(max-width:900px){
-  .mem-stats{grid-template-columns:repeat(2,1fr)}
-  .mem-features-row{grid-template-columns:repeat(2,1fr)}
-  .mem-side{position:fixed;top:63px;right:0;bottom:0;width:260px;z-index:75;transform:translateX(100%);transition:transform .28s ease;background:rgba(12,7,28,.98);box-shadow:-10px 0 40px rgba(0,0,0,.7)}
-  .mem-side.open{transform:translateX(0)}
-  .mem-side.hidden{width:260px;padding:14px 12px;transform:translateX(100%)}
-  .mem-backdrop{position:fixed;inset:63px 0 0 0;background:rgba(0,0,0,.55);z-index:72;display:none}
-  .mem-backdrop.show{display:block}
-  .mem-main{padding:12px 12px 80px}
-  .mem-hero{min-height:auto;padding:20px}
-  .mem-bottom-nav{display:flex}
-  .mem-topbar .mt-brand{display:none}
-  .mem-topbar .u-meta{display:none}
-
-  /* الواجهة العامة على الجوال */
-  .home-links{display:none;position:fixed;top:63px;right:0;left:0;bottom:0;flex-direction:column;justify-content:flex-start;align-items:flex-start;background:rgba(10,6,24,.98);padding:24px;gap:14px;z-index:65}
-  .home-links.open{display:flex}
-  .home-links a{font-size:16px;padding:10px 0;width:100%;border-bottom:1px solid var(--border)}
-  .home-burger{display:grid}
-  .home-login-btn{display:none}
-  .home-links .home-login-btn{display:block;margin-top:10px;width:100%}
+.bottom-nav button{
+  flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;border:0;
+  background:transparent;color:var(--sub);font-size:10.5px;cursor:pointer;padding:6px 2px;
+}
+.bottom-nav button .ico{font-size:19px}
+.bottom-nav button.active{color:var(--accent);font-weight:800}
+.bottom-nav button.active::after{
+  content:"";position:absolute;bottom:2px;width:24px;height:3px;border-radius:3px;background:var(--accent);
 }
 
 /* ============================================================
-   3) لوحة الإدارة (Admin Dashboard) — منفصلة تماماً
+   صفحة الدخول الترحيبية (Landing)
    ============================================================ */
-#adminScreen{display:none;min-height:100vh;background:var(--adm-bg);color:var(--adm-text)}
+#landingScreen{
+  position:fixed;inset:0;z-index:200;display:grid;place-items:center;text-align:center;
+  background:
+    radial-gradient(circle at 50% 20%,rgba(124,58,237,.28),transparent 60%),
+    linear-gradient(180deg,#f7f5ff,#ede9fe);
+  padding:24px;overflow-y:auto;
+}
+body.dark #landingScreen{background:radial-gradient(circle at 50% 20%,rgba(124,58,237,.4),transparent 60%),linear-gradient(180deg,#0b0718,#150a30)}
+#landingScreen.hide{display:none}
+.land-inner{max-width:440px;width:100%;padding:22px}
+.land-logo{
+  width:88px;height:88px;border-radius:24px;margin:0 auto 14px;
+  background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#fff;
+  display:grid;place-items:center;font-size:42px;box-shadow:0 14px 40px rgba(124,58,237,.4);
+}
+.land-name{font-size:32px;font-weight:900;margin:0;background:linear-gradient(90deg,var(--accent),var(--accent-2));
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+.land-sub{font-size:12.5px;color:var(--sub);letter-spacing:3px;margin:4px 0 16px}
+.land-title{font-size:20px;font-weight:800;margin:10px 0 6px}
+.land-desc{font-size:13.5px;color:var(--sub);line-height:1.9;margin:0 0 20px}
+.land-btn{
+  display:flex;align-items:center;justify-content:center;gap:10px;width:100%;
+  padding:15px 20px;border-radius:16px;border:0;cursor:pointer;font-weight:800;font-size:15px;
+  background:linear-gradient(135deg,#5865F2,#4752c4);color:#fff;
+  box-shadow:0 14px 40px rgba(88,101,242,.5);transition:.25s;margin-bottom:10px;
+}
+.land-btn:hover{transform:translateY(-2px)}
+.land-foot{margin-top:22px;font-size:11.5px;color:var(--sub);opacity:.8}
+
+/* ============================================================
+   لوحة الإدارة (Admin) — بنفسجي داكن مضغوط (مثل الصورة)
+   ============================================================ */
+#adminScreen{position:fixed;inset:0;z-index:150;background:#0b0718;color:#f0ebff;display:none;overflow-y:auto}
 #adminScreen.show{display:block}
-.adm-topbar{position:sticky;top:0;z-index:70;display:flex;align-items:center;justify-content:space-between;padding:12px 18px;background:rgba(15,12,29,.96);border-bottom:1px solid var(--adm-border)}
-.adm-topbar .tb-title{font-size:17px;font-weight:900;color:#fff}
-.adm-topbar .tb-right{display:flex;align-items:center;gap:10px}
-.adm-body{display:flex;min-height:calc(100vh - 60px);transition:all .28s ease}
-.adm-side{width:260px;flex-shrink:0;background:var(--adm-panel);border-left:1px solid var(--adm-border);padding:14px 12px;display:flex;flex-direction:column;gap:4px;overflow:hidden;transition:width .28s ease,padding .28s ease,transform .28s ease}
-.adm-side.hidden{width:0;padding:0;border-left:0}
-.adm-side .side-item{display:flex;align-items:center;gap:10px;padding:11px 14px;border-radius:12px;border:0;background:transparent;color:var(--adm-sub);font-size:13.5px;text-align:right;cursor:pointer;transition:.2s;white-space:nowrap}
-.adm-side .side-item:hover{background:rgba(124,92,255,.14);color:#fff}
-.adm-side .side-item.active{background:linear-gradient(90deg,#7c5cff,#5b3df0);color:#fff;font-weight:800}
-.adm-side .side-item .ico{font-size:16px;width:22px;text-align:center}
-.adm-side .side-logout{margin-top:auto;padding:11px;border-radius:12px;border:1px solid rgba(255,90,110,.4);background:rgba(180,40,60,.22);color:#ffb3bd;font-weight:700;cursor:pointer}
-.adm-main{flex:1;min-width:0;padding:18px}
+.adm-wrap{padding:16px;max-width:1300px;margin:0 auto}
+.adm-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
+.adm-head .adm-title{display:flex;align-items:center;gap:10px;font-weight:900;font-size:18px}
+.adm-head .adm-title .ico{width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,#7c3aed,#a855f7);display:grid;place-items:center;font-size:20px}
+.adm-head .adm-close{padding:9px 16px;border-radius:12px;background:rgba(239,68,68,.2);color:#ffb3bd;border:1px solid rgba(239,68,68,.4);cursor:pointer;font-weight:700}
+
+.adm-tabs{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap}
+.adm-tab{
+  padding:10px 18px;border-radius:12px;border:1px solid rgba(140,120,255,.25);
+  background:rgba(124,92,255,.10);color:#cfc7ff;font-size:13px;font-weight:700;cursor:pointer;
+  display:flex;align-items:center;gap:8px;transition:.2s;
+}
+.adm-tab:hover{background:rgba(124,92,255,.2)}
+.adm-tab.active{background:linear-gradient(135deg,#7c3aed,#a855f7);color:#fff;border-color:transparent;box-shadow:0 8px 24px rgba(124,58,237,.4)}
+
 .adm-pane{display:none}
 .adm-pane.active{display:block}
-.adm-panel{background:var(--adm-panel);border:1px solid var(--adm-border);border-radius:18px;padding:18px;margin-bottom:14px}
-.adm-panel h3{color:#fff;font-size:15px;margin:0 0 10px}
-.adm-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:14px}
-.adm-stat{background:var(--adm-panel);border:1px solid var(--adm-border);border-radius:18px;padding:16px;text-align:center}
-.adm-stat .s-val{font-size:24px;font-weight:900;color:#fff}
-.adm-stat .s-title{font-size:12px;color:var(--adm-sub)}
-.adm-field{display:grid;gap:6px;margin-bottom:12px}
-.adm-field label{font-size:12.5px;color:var(--adm-sub);font-weight:600}
-.adm-field input,.adm-field select,.adm-field textarea{width:100%;padding:11px 13px;border-radius:11px;border:1px solid var(--adm-border);background:rgba(8,6,20,.7);color:#fff;outline:none;font-size:13.5px}
-.adm-field textarea{min-height:80px;resize:vertical}
-.adm-btn{padding:11px 18px;border-radius:11px;border:0;cursor:pointer;font-weight:800;font-size:13.5px;background:linear-gradient(135deg,#8b6cff,#6a4ae0);color:#fff}
-.adm-btn.danger{background:rgba(180,40,60,.3);color:#ffb3bd;border:1px solid rgba(255,90,110,.4)}
-.adm-btn.small{padding:7px 12px;font-size:12px}
-.adm-list{display:flex;flex-direction:column;gap:10px;margin-top:12px}
-.adm-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 14px;border-radius:12px;background:rgba(255,255,255,.03);border:1px solid var(--adm-border);flex-wrap:wrap}
-.adm-row .mr-txt{flex:1;min-width:150px}
-.adm-row .mr-txt b{display:block;font-size:13.5px;color:#fff}
-.adm-row .mr-txt span{font-size:11.5px;color:var(--adm-sub)}
-@media(max-width:900px){
-  .adm-side{position:fixed;top:60px;right:0;bottom:0;width:260px;z-index:75;transform:translateX(100%);transition:transform .28s ease;background:var(--adm-panel);box-shadow:-10px 0 40px rgba(0,0,0,.7)}
-  .adm-side.open{transform:translateX(0)}
-  .adm-side.hidden{width:260px;padding:14px 12px;transform:translateX(100%)}
-  .adm-backdrop{position:fixed;inset:60px 0 0 0;background:rgba(0,0,0,.55);z-index:72;display:none}
-  .adm-backdrop.show{display:block}
-  .adm-stats{grid-template-columns:repeat(2,1fr)}
+
+.adm-panel{background:#15102a;border:1px solid rgba(140,120,255,.22);border-radius:18px;padding:18px;margin-bottom:14px}
+.adm-panel h3{margin:0 0 12px;font-size:15px;color:#fff;display:flex;align-items:center;gap:8px}
+
+.adm-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:14px}
+.adm-stat{
+  border-radius:18px;padding:18px;color:#fff;text-align:center;box-shadow:0 10px 26px rgba(0,0,0,.35);
+}
+.adm-stat.g1{background:linear-gradient(135deg,#10b981,#059669)}
+.adm-stat.g2{background:linear-gradient(135deg,#3b82f6,#1d4ed8)}
+.adm-stat.g3{background:linear-gradient(135deg,#a855f7,#7c3aed)}
+.adm-stat .s-ico{font-size:22px;margin-bottom:4px;opacity:.9}
+.adm-stat .s-val{font-size:24px;font-weight:900}
+.adm-stat .s-lbl{font-size:12px;opacity:.9;margin-top:2px}
+
+.adm-row{
+  display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:12px;
+  background:rgba(255,255,255,.03);border:1px solid rgba(140,120,255,.18);margin-bottom:8px;
+}
+.adm-row .ar-info{flex:1;min-width:0}
+.adm-row .ar-info b{font-size:13.5px;display:block;color:#fff}
+.adm-row .ar-info span{font-size:11.5px;color:#9a93c7}
+.adm-row img.ar-av{width:40px;height:40px;border-radius:50%;border:2px solid #7c3aed;object-fit:cover}
+
+.adm-input,.adm-select,.adm-textarea{
+  width:100%;padding:10px 13px;border-radius:11px;border:1px solid rgba(140,120,255,.25);
+  background:rgba(8,6,20,.7);color:#fff;outline:none;font-size:13.5px;margin-bottom:10px;
+}
+.adm-textarea{min-height:80px;resize:vertical}
+.adm-label{font-size:12.5px;color:#9a93c7;margin-bottom:4px;display:block;font-weight:600}
+
+/* ============================================================
+   Responsive
+   ============================================================ */
+@media(max-width:960px){
+  .page-wrap{grid-template-columns:1fr;padding:14px 14px 90px}
+  .page-side{order:-1}
+  .top-links{display:none;position:fixed;top:60px;right:0;left:0;bottom:0;background:var(--panel);
+    flex-direction:column;padding:18px;gap:8px;z-index:65;border-top:1px solid var(--border)}
+  .top-links.open{display:flex}
+  .top-links a{width:100%;padding:14px;font-size:15px;border-bottom:1px solid var(--border);border-radius:0}
+  .top-burger{display:grid}
+  .top-search{display:none}
+  .bottom-nav{display:flex}
+  .stats-strip{grid-template-columns:1fr 1fr 1fr;padding:16px}
+  .adm-stats{grid-template-columns:1fr 1fr 1fr}
+  .hero-banner{padding:24px}
+  .hero-banner h1{font-size:26px}
+}
+@media(max-width:520px){
+  .stats-strip{grid-template-columns:1fr}
+  .stats-strip .stat-box:not(:last-child)::after{display:none}
+  .adm-stats{grid-template-columns:1fr}
+  .top-brand .b-txt b{font-size:15px}
+  .top-brand .b-txt span{font-size:10px}
 }
 </style>
 </head>
 <body>
 
 <!-- ============================================================
-     1) الواجهة العامة (Homepage) — أول ما يفتح الزائر
+     1) الواجهة الرئيسية (Community Homepage)
      ============================================================ -->
-<div id="homepage">
-  <nav class="home-nav">
-    <div class="home-brand"><span class="b-ico" id="homeLogo">👑</span><span id="homeBrandName">Toor</span></div>
-    <div class="home-links" id="homeLinks">
-      <a href="#about">تعريف</a>
-      <a href="#features">المميزات</a>
-      <a href="#stats">الإحصائيات</a>
-      <a href="#announcements">الإعلانات</a>
-      <a href="#contact">تواصل</a>
-      <a class="home-login-btn" id="homeLoginBtn" href="#">تسجيل الدخول عبر Discord</a>
-    </div>
-    <div style="display:flex;gap:10px;align-items:center">
-      <a class="home-login-btn" id="homeLoginBtn2" href="#">تسجيل الدخول عبر Discord</a>
-      <button class="home-burger" id="homeBurger"><span></span><span></span><span></span></button>
-    </div>
-  </nav>
+<div id="app">
 
-  <section class="home-hero">
-    <div class="h-logo" id="heroLogo">👑</div>
-    <h1 id="heroBrand">Toor</h1>
-    <h2 id="heroWelcome">مرحباً بك في عالم Toor</h2>
-    <p id="heroDesc">انضم إلى مجتمعنا واستمتع بتجربة فريدة مع أفضل الخدمات والمميزات.</p>
-    <div class="h-btns">
-      <a class="home-btn" id="heroLoginBtn" href="#">💬 تسجيل الدخول عبر Discord</a>
-      <a class="home-btn ghost" href="#features">معرفة المزيد</a>
-    </div>
-  </section>
-
-  <section class="home-section" id="about">
-    <h3>🌟 عن Toor</h3>
-    <p class="sec-sub">مجتمع يجمعنا الاحترام والتعاون والانضباط</p>
-    <div class="home-grid">
-      <div class="home-card"><div class="c-ico">🤝</div><b>مجتمع متفاعل</b><span>أعضاء يساعدون بعضهم ويشاركون الخبرات</span></div>
-      <div class="home-card"><div class="c-ico">🛡️</div><b>إدارة منظمة</b><span>قوانين واضحة وصلاحيات محددة</span></div>
-      <div class="home-card"><div class="c-ico">🚀</div><b>خدمات متطورة</b><span>دعم فني وطلبات وشكاوى بطريقة احترافية</span></div>
-    </div>
-  </section>
-
-  <section class="home-section" id="stats">
-    <h3>📊 إحصائيات السيرفر</h3>
-    <p class="sec-sub">أرقام مباشرة من قاعدة البيانات</p>
-    <div class="home-stats">
-      <div class="home-stat"><div class="s-val" id="hStatMembers">0</div><div class="s-lbl">أعضاء الموقع</div></div>
-      <div class="home-stat"><div class="s-val" id="hStatVisitors">0</div><div class="s-lbl">زوار الموقع</div></div>
-      <div class="home-stat"><div class="s-val" id="hStatSupport">0</div><div class="s-lbl">طلبات الدعم</div></div>
-      <div class="home-stat"><div class="s-val" id="hStatEvents">0</div><div class="s-lbl">الفعاليات</div></div>
-    </div>
-  </section>
-
-  <section class="home-section" id="features">
-    <h3>💎 مميزات المجتمع</h3>
-    <p class="sec-sub">كل ما يجعل تجربتك في Toor استثنائية</p>
-    <div class="home-grid">
-      <div class="home-card"><div class="c-ico">👑</div><b>رتب مميزة</b><span>رتب متعددة بصلاحيات مختلفة</span></div>
-      <div class="home-card"><div class="c-ico">🎧</div><b>دعم فني سريع</b><span>فريق دعم جاهز لمساعدتك</span></div>
-      <div class="home-card"><div class="c-ico">🧾</div><b>نظام طلبات</b><span>اطلب خدماتك وتابع حالتها</span></div>
-      <div class="home-card"><div class="c-ico">💬</div><b>شكاوى ومقترحات</b><span>رأيك يهمنا ويُسمع</span></div>
-      <div class="home-card"><div class="c-ico">📰</div><b>إعلانات وتحديثات</b><span>كن أول من يعرف الجديد</span></div>
-      <div class="home-card"><div class="c-ico">🕒</div><b>سجل نشاط</b><span>تابع كل ما فعلته في الموقع</span></div>
-    </div>
-  </section>
-
-  <section class="home-section" id="announcements">
-    <h3>📰 آخر الإعلانات والتحديثات</h3>
-    <p class="sec-sub">آخر أخبار Toor</p>
-    <div id="homeAnnouncements" class="home-grid"></div>
-  </section>
-
-  <section class="home-section" id="contact">
-    <h3>📞 تواصل معنا</h3>
-    <p class="sec-sub">نحن هنا لمساعدتك</p>
-    <div class="home-grid">
-      <a class="home-card" id="homeDiscordLink" href="#" target="_blank"><div class="c-ico">💬</div><b>Discord</b><span>انضم إلى السيرفر</span></a>
-      <a class="home-card" id="homeTikTokLink" href="https://www.tiktok.com/@toor_b" target="_blank"><div class="c-ico">🎵</div><b>TikTok</b><span>حسابنا الرسمي</span></a>
-      <div class="home-card"><div class="c-ico">✉️</div><b>البريد الرسمي</b><span id="homeEmail">support@toor.com</span></div>
-    </div>
-  </section>
-
-  <footer class="home-footer">
-    <div class="f-top">
-      <div class="f-col">
-        <b>👑 Toor Community</b>
-        <a href="#about">تعريف</a>
-        <a href="#features">المميزات</a>
-        <a href="#stats">الإحصائيات</a>
-        <a href="#announcements">الإعلانات</a>
+  <!-- Top navigation -->
+  <header class="top-nav">
+    <div class="top-brand">
+      <div class="b-ico" id="brandIco">👥</div>
+      <div class="b-txt">
+        <b id="brandName">مجتمعنا</b>
+        <span id="brandTagline">معاً .. نرتقي</span>
       </div>
-      <div class="f-col">
-        <b>روابط سريعة</b>
-        <a href="#" onclick="showLogin();return false;">تسجيل الدخول</a>
-        <a href="#">سياسة الخصوصية</a>
-        <a href="#">شروط الاستخدام</a>
-        <a href="#">اتصل بنا</a>
+    </div>
+
+    <nav class="top-links" id="topLinks">
+      <a class="active" data-top="home">🏠 الرئيسية</a>
+      <a data-top="forum">💬 الأقسام</a>
+      <a data-top="members">👥 الأعضاء</a>
+      <a data-top="gallery">🖼️ الصور</a>
+      <a data-top="admin">🛡️ الإدارة</a>
+    </nav>
+
+    <div class="top-search">
+      <span>🔍</span>
+      <input id="globalSearch" placeholder="ابحث في المجتمع...">
+    </div>
+
+    <div class="top-actions">
+      <button class="top-btn" id="btnNotif" title="الإشعارات">🔔<span class="badge" id="notifCount" hidden>0</span></button>
+      <button class="top-btn" id="btnMsg" title="الرسائل">✉️</button>
+      <button class="top-btn" id="btnTheme" title="الوضع">🌙</button>
+      <div class="top-btn" id="btnUser" title="حسابي" style="overflow:hidden;padding:0;width:40px;height:40px;border-radius:50%">
+        <img id="userAvatar" style="width:100%;height:100%;object-fit:cover" alt="">
       </div>
-      <div class="f-col">
-        <b>تابعنا</b>
-        <div class="f-social">
-          <a href="#" title="Discord">💬</a>
-          <a href="#" title="TikTok">🎵</a>
-          <a href="#" title="YouTube">▶️</a>
-          <a href="#" title="X">𝕏</a>
+      <button class="top-burger" id="topBurger"><span></span><span></span><span></span></button>
+    </div>
+  </header>
+
+  <!-- Main page wrapper -->
+  <div class="page-wrap">
+    <div class="page-main">
+
+      <!-- Hero Banner -->
+      <section class="hero-banner" id="heroBanner">
+        <div class="hb-content">
+          <h1 id="heroWelcome">مرحباً بك في مجتمعنا</h1>
+          <p id="heroSub">مجتمع عظيم .. يجمعنا على الخير والمحبة</p>
+          <button class="hb-btn" id="heroCTA">👤+ انضم إلينا الآن</button>
+        </div>
+      </section>
+
+      <!-- Featured members -->
+      <section class="panel">
+        <div class="panel-head">
+          <h3>⭐ أعضاء مجتمعنا المميزون</h3>
+          <a href="#" onclick="openTab('members');return false;">عرض الكل ›</a>
+        </div>
+        <div class="featured-row" id="featuredRow"></div>
+      </section>
+
+      <!-- Stats strip -->
+      <section class="stats-strip" id="statsStrip">
+        <div class="stat-box">
+          <div class="s-ico">👥</div>
+          <div class="s-val" id="stMembers">0</div>
+          <div class="s-lbl">إجمالي الأعضاء</div>
+        </div>
+        <div class="stat-box">
+          <div class="s-ico">💬</div>
+          <div class="s-val" id="stTopics">0</div>
+          <div class="s-lbl">إجمالي المواضيع</div>
+        </div>
+        <div class="stat-box">
+          <div class="s-ico">📝</div>
+          <div class="s-val" id="stPosts">0</div>
+          <div class="s-lbl">إجمالي المشاركات</div>
+        </div>
+      </section>
+
+      <!-- Forum sections -->
+      <section class="panel">
+        <div class="panel-head">
+          <h3>💬 أقسام المنتدى</h3>
+          <a href="#" onclick="openTab('forum');return false;">عرض الكل ›</a>
+        </div>
+        <div class="sections-list" id="sectionsList"></div>
+      </section>
+
+      <!-- Latest posts -->
+      <section class="panel">
+        <div class="panel-head">
+          <h3>🔥 آخر المشاركات</h3>
+          <a href="#" onclick="openTab('forum');return false;">عرض الكل ›</a>
+        </div>
+        <div id="latestPosts"></div>
+      </section>
+
+    </div>
+
+    <!-- Sidebar -->
+    <aside class="page-side">
+      <div class="side-profile" id="sideProfile">
+        <div class="sp-avatar" id="spAvatarWrap">
+          <img id="spAvatar" alt="">
+        </div>
+        <div class="sp-name" id="spName">زائر</div>
+        <div class="sp-role" id="spRole">عضو</div>
+        <div class="sp-stats">
+          <div class="ss"><b id="spPoints">0</b><span>النقاط</span></div>
+          <div class="ss"><b id="spPosts">0</b><span>المشاركات</span></div>
+          <div class="ss"><b id="spJoined">—</b><span>الانضمام</span></div>
+        </div>
+        <div class="sp-actions" id="spActions">
+          <button class="primary" id="spLoginBtn">💬 تسجيل الدخول عبر Discord</button>
         </div>
       </div>
-    </div>
-    <div class="f-bottom">© Toor 2025 · جميع الحقوق محفوظة · Community · Respect · Unity</div>
-  </footer>
-</div>
 
-<!-- ============================================================
-     2) واجهة الأعضاء (Members Dashboard)
-     ============================================================ -->
-<div id="membersApp">
-  <div class="mem-topbar">
-    <div class="mt-right">
-      <button class="burger" id="memBurger"><span></span><span></span><span></span></button>
-      <div class="mt-brand"><span class="b-ico" id="memBrandLogo">👑</span><span id="memBrandName">Toor</span></div>
-    </div>
-    <div class="mt-actions">
-      <button class="mt-btn" id="memSearchBtn">🔍</button>
-      <button class="mt-btn" id="memThemeBtn">🌙</button>
-      <button class="mt-btn" id="memNotifBtn">🔔<span class="badge-dot" id="memNotifCount" hidden>0</span></button>
-      <div class="mem-user" id="memUserBtn">
-        <div class="u-meta"><b id="memUserName">—</b><span id="memUserRank">—</span></div>
-        <div id="memUserAvatar" class="u-ph">👤</div>
+      <div class="panel">
+        <div class="panel-head"><h3>📊 إحصائيات الموقع</h3></div>
+        <div class="mini-stats">
+          <div class="ms-row"><span>أعضاء المجتمع</span><b id="msMembers">0</b></div>
+          <div class="ms-row"><span>المواضيع</span><b id="msTopics">0</b></div>
+          <div class="ms-row"><span>المشاركات</span><b id="msPosts">0</b></div>
+          <div class="ms-row"><span>أونلاين الآن</span><b id="msOnline" style="color:#10b981">0</b></div>
+        </div>
       </div>
-    </div>
-  </div>
 
-  <div class="mem-body">
-    <aside class="mem-side" id="memSide">
-      <div class="side-label">الأقسام</div>
-      <div id="memSideItems"></div>
-      <div class="mem-rank-card">
-        <div class="rc-top"><span>رتبتك الحالية</span><span>👑</span></div>
-        <div class="rc-name" id="memRankName">عضو عادي</div>
-        <div class="rc-bar"><i id="memRankBar"></i></div>
-        <div class="rc-pct" id="memRankPct">10%</div>
+      <div class="panel">
+        <div class="panel-head"><h3>🏆 آخر الأعضاء انضماماً</h3></div>
+        <div id="latestMembers"></div>
       </div>
-      <div class="mem-discord-card">
-        <span>متصل بـ Discord</span>
-        <span><span class="dot"></span>متصل</span>
-      </div>
-      <button class="mem-logout" id="memLogoutBtn">🚪 تسجيل الخروج</button>
     </aside>
-    <div class="mem-backdrop" id="memBackdrop"></div>
-
-    <div class="mem-main">
-      <!-- HOME -->
-      <div class="mem-pane active" data-mem-pane="home">
-        <div class="mem-hero">
-          <div class="hero-content">
-            <h1>مرحباً بك في سيرفر <span class="brand">Toor 👑</span></h1>
-            <p>مكانك الأفضل بين مجتمعنا المميز ❤️</p>
-            <div class="hero-btns">
-              <button class="hero-btn" onclick="switchMemberTab('services')">استكشاف الأقسام ⬅</button>
-              <button class="hero-btn ghost" onclick="switchMemberTab('faq')">📖 دليل الموقع</button>
-            </div>
-          </div>
-        </div>
-
-        <div class="mem-stats">
-          <div class="mem-stat"><div class="s-ico">👥</div><div class="s-val" id="statMembers">0</div><div class="s-title">أعضاء الموقع</div></div>
-          <div class="mem-stat"><div class="s-ico">👁️</div><div class="s-val" id="statVisitors">0</div><div class="s-title">زوار الموقع</div></div>
-          <div class="mem-stat"><div class="s-ico">🎧</div><div class="s-val" id="statSupport">0</div><div class="s-title">طلب دعم فني</div></div>
-          <div class="mem-stat"><div class="s-ico">⭐</div><div class="s-val" id="statPoints">0</div><div class="s-title">نقاطك</div></div>
-        </div>
-
-        <div class="mem-card" style="text-align:center;margin-bottom:14px">
-          <h3 style="justify-content:center">💎 أقسامنا المميزة</h3>
-        </div>
-
-        <div class="mem-features-row">
-          <div class="mem-feature" onclick="switchMemberTab('requests')"><div class="f-ico">🧾</div><b>الطلبات</b><span>اطلب بكل سهولة</span><span class="f-btn">←</span></div>
-          <div class="mem-feature" onclick="switchMemberTab('services')"><div class="f-ico">🧩</div><b>خدمات الموقع</b><span>كل ما تحتاجه هنا</span><span class="f-btn">←</span></div>
-          <div class="mem-feature" onclick="switchMemberTab('premium')"><div class="f-ico">👑</div><b>خدمات المميزين</b><span>مميزات حصرية</span><span class="f-btn">دخول ←</span></div>
-          <div class="mem-feature" onclick="switchMemberTab('complaints')"><div class="f-ico">💬</div><b>الشكاوى والمقترحات</b><span>رأيك يهمنا</span><span class="f-btn">←</span></div>
-          <div class="mem-feature" onclick="switchMemberTab('support')"><div class="f-ico">🎧</div><b>الدعم الفني</b><span>مساعدتك دائماً</span><span class="f-btn">←</span></div>
-        </div>
-
-        <div class="mem-updates-bar">
-          <b>🔔 آخر التحديثات</b>
-          <span class="small">تم إضافة خدمة جديدة للمميزين — نرجو الاستفادة منها 💜</span>
-          <button class="btn-more" onclick="switchMemberTab('announcements')">عرض الكل</button>
-        </div>
-      </div>
-
-      <div class="mem-pane" data-mem-pane="account">
-        <div class="mem-card"><h3>👤 الملف الشخصي</h3><div id="memAccountInfo" class="mem-list"></div></div>
-        <div class="mem-card"><h3>🏆 رتبك</h3><div id="memAccountRoles" class="mem-list"></div></div>
-      </div>
-
-      <div class="mem-pane" data-mem-pane="services">
-        <div class="mem-card"><h3>🧩 خدمات الموقع</h3><p>اختر الخدمة التي تناسبك</p></div>
-        <div id="memServicesList" class="mem-list"></div>
-      </div>
-
-      <div class="mem-pane" data-mem-pane="requests">
-        <div class="mem-card"><h3>🧾 طلباتي</h3><p>اطلب خدمة جديدة وتابع حالتها</p></div>
-        <div class="mem-form">
-          <label>الخدمة المطلوبة</label>
-          <input id="reqTitle" placeholder="مثال: تفعيل خدمة / طلب رتبة">
-          <label>التفاصيل</label>
-          <textarea id="reqDetails" placeholder="اشرح طلبك..."></textarea>
-          <button class="submit-btn" id="reqSubmit">إرسال الطلب</button>
-          <div id="reqMsg" class="status"></div>
-        </div>
-        <div id="memRequestsList" class="mem-list"></div>
-      </div>
-
-      <div class="mem-pane" data-mem-pane="complaints">
-        <div class="mem-card"><h3>💬 الشكاوى والمقترحات</h3><p>رأيك يهمنا لتحسين الموقع</p></div>
-        <div class="mem-form">
-          <label>النوع</label>
-          <select id="compType"><option value="complaint">شكوى</option><option value="suggestion">اقتراح</option></select>
-          <label>الموضوع</label>
-          <input id="compSubject" placeholder="عنوان الشكوى/الاقتراح">
-          <label>التفاصيل</label>
-          <textarea id="compMsg" placeholder="اكتب التفاصيل..."></textarea>
-          <button class="submit-btn" id="compSubmit">إرسال</button>
-          <div id="compStatus" class="status"></div>
-        </div>
-        <div id="memComplaintsList" class="mem-list"></div>
-      </div>
-
-      <div class="mem-pane" data-mem-pane="support">
-        <div class="mem-card"><h3>🎧 الدعم الفني</h3><p>نحن هنا لمساعدتك دائماً</p></div>
-        <div class="mem-form">
-          <label>رسالتك</label>
-          <textarea id="memSupMsg" placeholder="اكتب رسالتك للدعم..."></textarea>
-          <button class="submit-btn" id="memSupSend">إرسال</button>
-          <div id="memSupStatus" class="status"></div>
-        </div>
-        <div id="memSupportThread" class="mem-list"></div>
-      </div>
-
-      <div class="mem-pane" data-mem-pane="notifications">
-        <div class="mem-card"><h3>🔔 الإشعارات</h3><p>كل ما يخصك من تحديثات وردود</p></div>
-        <div id="memNotificationsList" class="mem-list"></div>
-      </div>
-
-      <div class="mem-pane" data-mem-pane="activity">
-        <div class="mem-card"><h3>🕒 سجل النشاط</h3><p>آخر أنشطتك داخل الموقع</p></div>
-        <div id="memActivityList" class="mem-list"></div>
-      </div>
-
-      <div class="mem-pane" data-mem-pane="announcements">
-        <div class="mem-card"><h3>📰 الإعلانات والتحديثات</h3><p>آخر أخبار الموقع</p></div>
-        <div id="memAnnouncementsList" class="mem-list"></div>
-      </div>
-
-      <div class="mem-pane" data-mem-pane="faq">
-        <div class="mem-card"><h3>❓ المساعدة والأسئلة الشائعة</h3><p>إجابات لأكثر الأسئلة تكراراً</p></div>
-        <div id="memFaqList"></div>
-      </div>
-
-      <div class="mem-pane" data-mem-pane="premium">
-        <div class="mem-card"><h3>👑 خدمات المميزين</h3><p>هذه الخدمات متاحة للأعضاء المميزين فقط</p></div>
-        <div id="memPremiumList" class="mem-list"></div>
-      </div>
-
-      <div class="mem-pane" data-mem-pane="exclusive">
-        <div class="mem-card"><h3>💎 المزايا الحصرية</h3><p>مميزات خاصة لأعلى رتبة</p></div>
-        <div id="memExclusiveList" class="mem-list"></div>
-      </div>
-
-      <div class="mem-footer">
-        <div class="f-links"><a href="#">سياسة الخصوصية</a><a href="#">شروط الاستخدام</a><a href="#">تواصل معنا</a></div>
-        <div>© Toor 2025 · جميع الحقوق محفوظة</div>
-      </div>
-    </div>
   </div>
 
-  <div class="mem-bottom-nav" id="memBottomNav">
-    <button data-mem-tab="home"><span class="ico">🏠</span>الرئيسية</button>
-    <button data-mem-tab="support"><span class="ico">🎧</span>الدعم</button>
-    <button data-mem-tab="notifications"><span class="ico">🔔</span>الإشعارات<span class="badge-dot" id="memBottomNotif" hidden>0</span></button>
-    <button data-mem-tab="account"><span class="ico">👤</span>المزيد</button>
+  <footer class="site-footer">
+    <div class="sf-logo">👥 <span id="footerBrand">مجتمعنا</span></div>
+    <div class="sf-text" id="footerText">شكراً لوجودك معنا .. نقدر تفاعلك ومساهمتك ❤️</div>
+    <div class="sf-social">
+      <a href="#" title="Discord">💬</a>
+      <a href="#" title="X">𝕏</a>
+      <a href="#" title="Instagram">📷</a>
+      <a href="#" title="YouTube">▶️</a>
+    </div>
+  </footer>
+
+  <!-- Mobile bottom nav -->
+  <div class="bottom-nav" id="bottomNav">
+    <button data-bnav="home" class="active"><span class="ico">🏠</span>الرئيسية</button>
+    <button data-bnav="forum"><span class="ico">💬</span>الأقسام</button>
+    <button data-bnav="members"><span class="ico">👥</span>الأعضاء</button>
+    <button data-bnav="gallery"><span class="ico">🖼️</span>الصور</button>
+    <button data-bnav="admin"><span class="ico">🛡️</span>الإدارة</button>
+  </div>
+
+</div>
+
+<!-- ============================================================
+     2) صفحة الدخول الترحيبية (Landing) — تظهر للزائر غير المسجل
+     ============================================================ -->
+<div id="landingScreen">
+  <div class="land-inner">
+    <div class="land-logo" id="landLogo">👥</div>
+    <div class="land-name" id="landName">مجتمعنا</div>
+    <div class="land-sub" id="landSub">معاً .. نرتقي</div>
+    <div class="land-title">أهلاً بك في مجتمعنا</div>
+    <p class="land-desc">مجتمع عظيم يجمعنا على الخير والمحبة. سجّل دخولك عبر Discord للانضمام إلينا والتفاعل مع الأعضاء.</p>
+    <a class="land-btn" id="landLoginBtn" href="#">💬 تسجيل الدخول عبر Discord</a>
+    <div class="land-foot">© Toor · Community · Respect · Unity</div>
   </div>
 </div>
 
 <!-- ============================================================
-     3) لوحة الإدارة (Admin Dashboard)
+     3) لوحة الإدارة (Admin) — 3 أقسام رئيسية فقط (مثل الصورة)
      ============================================================ -->
 <div id="adminScreen">
-  <div class="adm-topbar">
-    <div class="tb-right">
-      <button class="burger" id="admBurger"><span></span><span></span><span></span></button>
-      <div class="tb-title">لوحة التحكم الإدارية</div>
+  <div class="adm-wrap">
+
+    <div class="adm-head">
+      <div class="adm-title"><div class="ico">🛡️</div> لوحة الإدارة</div>
+      <button class="adm-close" id="admClose">✕ إغلاق</button>
     </div>
-    <button class="adm-btn danger small" id="admLogoutBtn">🚪 خروج</button>
-  </div>
 
-  <div class="adm-body">
-    <aside class="adm-side" id="admSide">
-      <button class="side-item active" data-adm-tab="overview"><span class="ico">▦</span>الرئيسية</button>
-      <button class="side-item" data-adm-tab="admins"><span class="ico">🛡️</span>المدراء</button>
-      <button class="side-item" data-adm-tab="roles"><span class="ico">🏆</span>الرتب والعضويات</button>
-      <button class="side-item" data-adm-tab="members"><span class="ico">👥</span>الأعضاء</button>
-      <button class="side-item" data-adm-tab="complaints"><span class="ico">💬</span>الشكاوى</button>
-      <button class="side-item" data-adm-tab="support"><span class="ico">🎧</span>الدعم الفني</button>
-      <button class="side-item" data-adm-tab="requests"><span class="ico">🧾</span>الطلبات</button>
-      <button class="side-item" data-adm-tab="announcements"><span class="ico">📰</span>الإعلانات</button>
-      <button class="side-item" data-adm-tab="faq"><span class="ico">❓</span>الأسئلة الشائعة</button>
-      <button class="side-item" data-adm-tab="members-ui"><span class="ico">🎨</span>تخصيص الواجهات</button>
-      <button class="side-item" data-adm-tab="security"><span class="ico">🔐</span>السجل والأمان</button>
-      <button class="side-logout" id="admSideLogout">🚪 تسجيل الخروج</button>
-    </aside>
-    <div class="adm-backdrop" id="admBackdrop"></div>
-
-    <div class="adm-main">
-      <div class="adm-pane active" data-adm-pane="overview">
-        <div class="adm-stats" id="admStats"></div>
-        <div class="adm-panel"><h3>📊 أحدث العمليات</h3><div id="admRecent" class="adm-list"></div></div>
-      </div>
-
-      <div class="adm-pane" data-adm-pane="admins">
-        <div class="adm-panel">
-          <h3>🛡️ إدارة المدراء</h3>
-          <p class="small" style="color:var(--adm-sub);margin-bottom:10px">إضافة مدير = اختيار Discord ID موجود · إزالة المدير = سحب الصلاحية الإدارية فقط (لا يحذف حساب Discord).</p>
-          <div class="adm-field"><label>Discord ID</label><input id="paDiscordId"></div>
-          <div class="adm-field"><label>الاسم</label><input id="paName"></div>
-          <div class="adm-field"><label>الرتبة الإدارية</label>
-            <select id="paRole"><option value="vice">نائب المالك</option><option value="manager">مدير</option><option value="trainee">تحت التدريب</option></select>
-          </div>
-          <button class="adm-btn" id="paAdd">إضافة مدير</button>
-          <div id="paMsg" class="status"></div>
-          <div id="paList" class="adm-list"></div>
-        </div>
-      </div>
-
-      <div class="adm-pane" data-adm-pane="roles">
-        <div class="adm-panel">
-          <h3>🏆 إدارة الرتب</h3>
-          <div class="adm-field"><label>مفتاح الرتبة (إنجليزي)</label><input id="roleKey" placeholder="vip"></div>
-          <div class="adm-field"><label>اسم الرتبة</label><input id="roleName" placeholder="عضو مميز"></div>
-          <div class="adm-field"><label>الأيقونة</label><input id="roleIcon" placeholder="👑"></div>
-          <div class="adm-field"><label>اللون</label><input id="roleColor" type="color" value="#8b5cf6"></div>
-          <div class="adm-field"><label>الوصف</label><input id="roleDesc"></div>
-          <div class="adm-field"><label>الأولوية</label><input id="rolePriority" type="number" value="50"></div>
-          <div class="adm-field"><label>الأقسام المسموحة (JSON)</label><textarea id="roleSections">["home","account","services","requests","complaints","support","notifications","activity","announcements","faq"]</textarea></div>
-          <div class="adm-field"><label>الصلاحيات (JSON)</label><textarea id="rolePerms">{"can_send_complaints":true,"can_open_support":true}</textarea></div>
-          <button class="adm-btn" id="roleAdd">حفظ الرتبة</button>
-          <div id="roleMsg" class="status"></div>
-          <div id="rolesList" class="adm-list"></div>
-        </div>
-        <div class="adm-panel">
-          <h3>🎁 منح رتبة لعضو</h3>
-          <div class="adm-field"><label>Discord ID العضو</label><input id="grantDiscordId"></div>
-          <div class="adm-field"><label>الرتبة</label><select id="grantRoleKey"></select></div>
-          <button class="adm-btn" id="grantRoleBtn">منح الرتبة</button>
-          <div id="grantMsg" class="status"></div>
-          <div id="grantedList" class="adm-list"></div>
-        </div>
-      </div>
-
-      <div class="adm-pane" data-adm-pane="members">
-        <div class="adm-panel">
-          <h3>👥 الأعضاء</h3>
-          <div class="adm-field"><input id="admMembersSearch" placeholder="🔍 بحث..."></div>
-          <div id="admMembersList" class="adm-list"></div>
-        </div>
-      </div>
-
-      <div class="adm-pane" data-adm-pane="complaints"><div class="adm-panel"><h3>💬 الشكاوى</h3><div id="admComplaintsList" class="adm-list"></div></div></div>
-      <div class="adm-pane" data-adm-pane="support"><div class="adm-panel"><h3>🎧 الدعم الفني</h3><div id="admSupportList" class="adm-list"></div></div></div>
-      <div class="adm-pane" data-adm-pane="requests"><div class="adm-panel"><h3>🧾 الطلبات</h3><div id="admRequestsList" class="adm-list"></div></div></div>
-
-      <div class="adm-pane" data-adm-pane="announcements">
-        <div class="adm-panel">
-          <h3>📰 الإعلانات</h3>
-          <div class="adm-field"><label>العنوان</label><input id="admAnnTitle"></div>
-          <div class="adm-field"><label>المحتوى</label><textarea id="admAnnContent"></textarea></div>
-          <div class="adm-field"><label>رابط صورة</label><input id="admAnnImage"></div>
-          <div class="adm-field"><label>تثبيت</label><select id="admAnnPinned"><option value="false">لا</option><option value="true">نعم</option></select></div>
-          <button class="adm-btn" id="admAnnAdd">نشر</button>
-          <div id="admAnnMsg" class="status"></div>
-          <div id="admAnnList" class="adm-list"></div>
-        </div>
-      </div>
-
-      <div class="adm-pane" data-adm-pane="faq">
-        <div class="adm-panel">
-          <h3>❓ الأسئلة الشائعة</h3>
-          <div class="adm-field"><label>السؤال</label><input id="admFaqQ"></div>
-          <div class="adm-field"><label>الإجابة</label><textarea id="admFaqA"></textarea></div>
-          <button class="adm-btn" id="admFaqAdd">إضافة</button>
-          <div id="admFaqMsg" class="status"></div>
-          <div id="admFaqList" class="adm-list"></div>
-        </div>
-      </div>
-
-      <div class="adm-pane" data-adm-pane="members-ui">
-        <div class="adm-panel">
-          <h3>🎨 تخصيص الواجهات</h3>
-          <div class="adm-field"><label>الشعار (إيموجي)</label><input id="muLogo"></div>
-          <div class="adm-field"><label>اسم الموقع</label><input id="muName"></div>
-          <div class="adm-field"><label>عبارة الترحيب</label><input id="muWelcome"></div>
-          <div class="adm-field"><label>الوصف</label><textarea id="muDesc"></textarea></div>
-          <div class="adm-field"><label>اللون الأساسي</label><input id="muAccent" type="color" value="#8b5cf6"></div>
-          <div class="adm-field"><label>الوضع الافتراضي</label><select id="muMode"><option value="dark">داكن</option><option value="light">فاتح</option></select></div>
-          <div class="adm-field"><label>🎄 وضع الكريسماس (اختياري)</label>
-            <select id="muChristmas"><option value="off">معطل</option><option value="on">مفعل</option></select>
-          </div>
-          <button class="adm-btn" id="muSave">حفظ</button>
-          <div id="muMsg" class="status"></div>
-        </div>
-      </div>
-
-      <div class="adm-pane" data-adm-pane="security"><div class="adm-panel"><h3>🔐 السجل والأمان</h3><div id="admAuditList" class="adm-list"></div></div></div>
+    <!-- 3 Tabs -->
+    <div class="adm-tabs">
+      <button class="adm-tab active" data-atab="main">🏠 الرئيسية</button>
+      <button class="adm-tab" data-atab="members">👥 الأعضاء</button>
+      <button class="adm-tab" data-atab="settings">⚙️ الإدارة والإعدادات</button>
     </div>
+
+    <!-- Tab 1: Main -->
+    <div class="adm-pane active" data-apane="main">
+      <div class="adm-stats">
+        <div class="adm-stat g1">
+          <div class="s-ico">👥</div>
+          <div class="s-val" id="admStMembers">0</div>
+          <div class="s-lbl">إجمالي الأعضاء</div>
+        </div>
+        <div class="adm-stat g2">
+          <div class="s-ico">💬</div>
+          <div class="s-val" id="admStTopics">0</div>
+          <div class="s-lbl">إجمالي المواضيع</div>
+        </div>
+        <div class="adm-stat g3">
+          <div class="s-ico">📝</div>
+          <div class="s-val" id="admStPosts">0</div>
+          <div class="s-lbl">إجمالي المشاركات</div>
+        </div>
+      </div>
+
+      <div class="adm-panel">
+        <h3>📊 أحدث النشاطات</h3>
+        <div id="admActivity"></div>
+      </div>
+
+      <div class="adm-panel">
+        <h3>🔔 التنبيهات</h3>
+        <div id="admAlerts"></div>
+      </div>
+    </div>
+
+    <!-- Tab 2: Members -->
+    <div class="adm-pane" data-apane="members">
+      <div class="adm-panel">
+        <h3>👥 إدارة الأعضاء</h3>
+        <input class="adm-input" id="admMembersSearch" placeholder="🔍 بحث بالاسم أو Discord ID...">
+        <div id="admMembersList"></div>
+      </div>
+    </div>
+
+    <!-- Tab 3: Admin & Settings -->
+    <div class="adm-pane" data-apane="settings">
+      <div class="adm-panel">
+        <h3>🏆 إدارة الرتب والصلاحيات</h3>
+        <label class="adm-label">مفتاح الرتبة (إنجليزي)</label>
+        <input class="adm-input" id="admRoleKey" placeholder="vip">
+        <label class="adm-label">اسم الرتبة</label>
+        <input class="adm-input" id="admRoleName" placeholder="عضو مميز">
+        <label class="adm-label">الأيقونة</label>
+        <input class="adm-input" id="admRoleIcon" placeholder="👑">
+        <label class="adm-label">اللون</label>
+        <input class="adm-input" id="admRoleColor" type="color" value="#6d28d9">
+        <label class="adm-label">الأولوية</label>
+        <input class="adm-input" id="admRolePriority" type="number" value="50">
+        <label class="adm-label">الصلاحيات (JSON)</label>
+        <textarea class="adm-textarea" id="admRolePerms">{"can_post":true,"can_reply":true}</textarea>
+        <button class="btn primary" id="admRoleSave">💾 حفظ الرتبة</button>
+        <div id="admRoleMsg" class="small" style="margin-top:8px"></div>
+        <div id="admRolesList" style="margin-top:12px"></div>
+      </div>
+
+      <div class="adm-panel">
+        <h3>🎁 منح رتبة لعضو</h3>
+        <label class="adm-label">Discord ID العضو</label>
+        <input class="adm-input" id="admGrantDiscordId">
+        <label class="adm-label">الرتبة</label>
+        <select class="adm-select" id="admGrantRole"></select>
+        <button class="btn primary" id="admGrantBtn">إعطاء الرتبة</button>
+        <div id="admGrantedList" style="margin-top:12px"></div>
+      </div>
+
+      <div class="adm-panel">
+        <h3>🎨 التحكم في تصميم الموقع</h3>
+        <label class="adm-label">اللون الأساسي</label>
+        <input class="adm-input" id="admAccent" type="color" value="#7c3aed">
+        <label class="adm-label">اللون الثانوي</label>
+        <input class="adm-input" id="admAccent2" type="color" value="#a855f7">
+        <label class="adm-label">اسم الموقع</label>
+        <input class="adm-input" id="admBrandName">
+        <label class="adm-label">الشعار (إيموجي)</label>
+        <input class="adm-input" id="admBrandIco">
+        <label class="adm-label">عبارة الترحيب</label>
+        <input class="adm-input" id="admHeroWelcome">
+        <label class="adm-label">النص الفرعي</label>
+        <input class="adm-input" id="admHeroSub">
+        <label class="adm-label">رابط خلفية البانر</label>
+        <input class="adm-input" id="admHeroImage">
+        <label class="adm-label">نص التذييل</label>
+        <input class="adm-input" id="admFooterText">
+        <button class="btn primary" id="admDesignSave">💾 حفظ التصميم</button>
+        <div id="admDesignMsg" class="small" style="margin-top:8px"></div>
+      </div>
+
+      <div class="adm-panel">
+        <h3>📑 إدارة الأقسام</h3>
+        <label class="adm-label">اسم القسم</label>
+        <input class="adm-input" id="admSecTitle">
+        <label class="adm-label">الوصف</label>
+        <input class="adm-input" id="admSecDesc">
+        <label class="adm-label">الأيقونة</label>
+        <input class="adm-input" id="admSecIcon" placeholder="💬">
+        <button class="btn primary" id="admSecSave">💾 حفظ القسم</button>
+        <div id="admSecMsg" class="small" style="margin-top:8px"></div>
+        <div id="admSecList" style="margin-top:12px"></div>
+      </div>
+
+      <div class="adm-panel">
+        <h3>📜 سجل العمليات</h3>
+        <div id="admAuditList"></div>
+      </div>
+    </div>
+
   </div>
 </div>
 
@@ -823,7 +718,7 @@ const state = {
   adminRole:null,
   memberRoles:[],
   memberPerms:{},
-  memberSections:new Set()
+  brandSettings:{}
 };
 
 function getDiscordUser(){ const s=localStorage.getItem("discordUser"); return s?JSON.parse(s):null; }
@@ -833,63 +728,183 @@ function discordAvatarUrl(u){
   if(u.avatar && u.id) return `https://cdn.discordapp.com/avatars/${u.id}/${u.avatar}.png?size=256`;
   return "";
 }
-function showMessage(id,msg,type=""){ const el=$(id); if(!el) return; el.textContent=msg; el.className="status "+type; }
+function showMessage(id,msg,type=""){ const el=$(id); if(!el) return; el.textContent=msg; el.style.color = type==="error" ? "#ef4444" : type==="ok" ? "#10b981" : "#9a93c7"; }
 async function logAction(action, details=""){
   try{ await db.from("audit_logs").insert({ actor_discord_id: state.user?.id||null, actor_name: state.user?.username||"نظام", action, details }); }catch(e){}
 }
 
 // ============================================================
-// صفحة الواجهة العامة — تحميل الإعدادات والإحصائيات
+// الثيم + الإعدادات من قاعدة البيانات
 // ============================================================
-async function loadHomepageData(){
+async function loadBrandSettings(){
   try{
-    const {data:ss} = await db.from("members_settings").select("*");
-    const m = {}; (ss||[]).forEach(s=>m[s.key]=s.value);
-    if(m.members_name){ $("homeBrandName").textContent = m.members_name; $("heroBrand").textContent = m.members_name; }
-    if(m.members_welcome) $("heroWelcome").textContent = m.members_welcome;
-    if(m.members_desc) $("heroDesc").textContent = m.members_desc;
-    if(m.members_logo){ $("homeLogo").textContent = m.members_logo; $("heroLogo").textContent = m.members_logo; $("memBrandLogo").textContent = m.members_logo; }
-    if(m.members_accent) document.documentElement.style.setProperty("--purple", m.members_accent);
-    // وضع الكريسماس (اختياري)
-    document.body.classList.toggle("christmas-mode", m.christmas_mode === "on");
-  }catch(e){}
+    const {data} = await db.from("members_settings").select("*");
+    const m = {}; (data||[]).forEach(s=>m[s.key]=s.value);
+    state.brandSettings = m;
+    if(m.brand_name){ $("brandName").textContent = m.brand_name; $("landName").textContent = m.brand_name; $("footerBrand").textContent = m.brand_name; $("admBrandName").value = m.brand_name; }
+    if(m.brand_tagline){ $("brandTagline").textContent = m.brand_tagline; $("landSub").textContent = m.brand_tagline; }
+    if(m.hero_welcome){ $("heroWelcome").textContent = m.hero_welcome; $("admHeroWelcome").value = m.hero_welcome; }
+    if(m.hero_sub){ $("heroSub").textContent = m.hero_sub; $("admHeroSub").value = m.hero_sub; }
+    if(m.hero_image){ document.documentElement.style.setProperty("--hero-image", `url('${m.hero_image}')`); $("admHeroImage").value = m.hero_image; }
+    if(m.accent){ document.documentElement.style.setProperty("--accent", m.accent); $("admAccent").value = m.accent; }
+    if(m.accent_2){ document.documentElement.style.setProperty("--accent-2", m.accent_2); $("admAccent2").value = m.accent_2; }
+    if(m.footer_text){ $("footerText").textContent = m.footer_text; $("admFooterText").value = m.footer_text; }
+    if(m.bg_mode === "dark") document.body.classList.add("dark");
+    if(m.brand_ico){ $("brandIco").textContent = m.brand_ico; $("landLogo").textContent = m.brand_ico; $("admBrandIco").value = m.brand_ico; }
+    else { $("admBrandIco").value = "👥"; }
+  }catch(e){ console.warn(e); }
+}
 
-  // الإحصائيات العامة
+// ============================================================
+// الواجهة الرئيسية: تحميل الأقسام + الإحصائيات + المميزين + آخر المشاركات
+// ============================================================
+async function loadHomepage(){
+  await loadBrandSettings();
+
+  // أقسام المنتدى
   try{
-    const [m,v,s,e] = await Promise.all([
+    const {data:secs} = await db.from("forum_sections").select("*").eq("visible",true).order("sort_order",{ascending:true});
+    const list = $("sectionsList");
+    list.innerHTML = "";
+    for(const s of (secs||[])){
+      const {count:topicsCount} = await db.from("forum_topics").select("*",{count:"exact",head:true}).eq("section_key", s.section_key);
+      const {count:repliesCount} = await db.from("forum_replies").select("*",{count:"exact",head:true});
+      const row = document.createElement("div");
+      row.className = "section-row";
+      row.innerHTML = `
+        <div class="s-ico" style="background:${s.color}22;color:${s.color}">${s.icon||"💬"}</div>
+        <div class="s-info"><b>${s.title}</b><span>${s.description||""}</span></div>
+        <div class="s-stats">
+          <div class="ns"><b>${topicsCount||0}</b><span>المواضيع</span></div>
+          <div class="ns"><b>${repliesCount||0}</b><span>المشاركات</span></div>
+        </div>
+        <div class="s-arrow">‹</div>
+      `;
+      row.onclick = ()=>openForumSection(s.section_key);
+      list.appendChild(row);
+    }
+  }catch(e){ console.warn(e); }
+
+  // إحصائيات
+  try{
+    const [m,t,r] = await Promise.all([
       db.from("member_profiles").select("*",{count:"exact",head:true}),
-      db.from("site_visits").select("*",{count:"exact",head:true}),
-      db.from("support_messages").select("*",{count:"exact",head:true}),
-      db.from("services").select("*",{count:"exact",head:true})
+      db.from("forum_topics").select("*",{count:"exact",head:true}),
+      db.from("forum_replies").select("*",{count:"exact",head:true})
     ]);
-    $("hStatMembers").textContent = (m.count||0).toLocaleString();
-    $("hStatVisitors").textContent = (v.count||0).toLocaleString();
-    $("hStatSupport").textContent = (s.count||0).toLocaleString();
-    $("hStatEvents").textContent = (e.count||0).toLocaleString();
+    const tm = m.count||0, tt = t.count||0, tr = r.count||0;
+    $("stMembers").textContent = tm.toLocaleString();
+    $("stTopics").textContent = tt.toLocaleString();
+    $("stPosts").textContent = tr.toLocaleString();
+    $("msMembers").textContent = tm.toLocaleString();
+    $("msTopics").textContent = tt.toLocaleString();
+    $("msPosts").textContent = tr.toLocaleString();
+    $("msOnline").textContent = Math.max(1, Math.round(tm*0.25));
+    if($("admStMembers")) $("admStMembers").textContent = tm.toLocaleString();
+    if($("admStTopics")) $("admStTopics").textContent = tt.toLocaleString();
+    if($("admStPosts")) $("admStPosts").textContent = tr.toLocaleString();
   }catch(e){}
 
-  // آخر الإعلانات
+  // أعضاء مميزون (أول 8 أعضاء)
   try{
-    const {data:anns} = await db.from("member_announcements").select("*").eq("visible",true).order("is_pinned",{ascending:false}).order("created_at",{ascending:false}).limit(6);
-    const wrap = $("homeAnnouncements");
-    wrap.innerHTML = (anns||[]).map(a=>`
-      <div class="home-card">
-        ${a.image_url?`<img src="${a.image_url}" loading="lazy" style="width:100%;border-radius:12px;margin-bottom:10px">`:""}
-        <b>${a.is_pinned?"📌 ":""}${a.title}</b>
-        <span>${(a.content||"").slice(0,120)}${(a.content||"").length>120?"...":""}</span>
+    const {data:ms} = await db.from("member_profiles").select("*").order("points",{ascending:false}).limit(8);
+    const row = $("featuredRow");
+    row.innerHTML = "";
+    (ms||[]).forEach((m, i)=>{
+      const crowns = ["👑","👑","👑","👑","👑","👑","👑","👑"];
+      const item = document.createElement("div");
+      item.className = "featured-item";
+      item.innerHTML = `
+        <div class="f-avatar">
+          <img src="${m.avatar_url||"https://cdn.discordapp.com/embed/avatars/0.png"}" alt="">
+          <span class="f-crown">${i<3?crowns[i]:"🌟"}</span>
+        </div>
+        <div class="f-name">${m.display_name||"عضو"}</div>
+      `;
+      row.appendChild(item);
+    });
+    if(!(ms||[]).length){
+      row.innerHTML = '<div class="small">لا يوجد أعضاء بعد.</div>';
+    }
+  }catch(e){}
+
+  // آخر المشاركات
+  try{
+    const {data:topics} = await db.from("forum_topics").select("*").order("created_at",{ascending:false}).limit(5);
+    const wrap = $("latestPosts");
+    wrap.innerHTML = (topics||[]).map(t=>`
+      <div class="post-row">
+        <div class="p-avatar"><img src="${t.author_avatar||"https://cdn.discordapp.com/embed/avatars/0.png"}" alt=""></div>
+        <div class="p-info"><b>${t.title}</b><span>بواسطة ${t.author_name||"عضو"} · ${new Date(t.created_at).toLocaleString("ar-SA")}</span></div>
+        <div class="p-count">💬 ${t.replies_count||0}</div>
       </div>
-    `).join("") || `<div class="home-card"><b>لا توجد إعلانات حالياً</b><span>تابعنا للمزيد من التحديثات</span></div>`;
+    `).join("") || '<div class="small">لا توجد مشاركات بعد.</div>';
   }catch(e){}
 
-  // رابط الدعوة
+  // آخر الأعضاء
   try{
-    const {data:inv} = await db.from("site_settings").select("*").eq("key","discord_invite").maybeSingle();
-    if(inv && inv.value){ $("homeDiscordLink").href = inv.value; }
+    const {data:ms} = await db.from("member_profiles").select("*").order("joined_at",{ascending:false}).limit(5);
+    const wrap = $("latestMembers");
+    wrap.innerHTML = (ms||[]).map(m=>`
+      <div class="post-row">
+        <div class="p-avatar"><img src="${m.avatar_url||"https://cdn.discordapp.com/embed/avatars/0.png"}" alt=""></div>
+        <div class="p-info"><b>${m.display_name||"عضو"}</b><span>انضم ${new Date(m.joined_at).toLocaleDateString("ar-SA")}</span></div>
+      </div>
+    `).join("") || '<div class="small">لا يوجد أعضاء.</div>';
   }catch(e){}
 }
 
-// قائمة الجوال للواجهة العامة
-$("homeBurger").onclick = ()=>$("homeLinks").classList.toggle("open");
+// ============================================================
+// التنقل بين الأقسام العامة
+// ============================================================
+function openTab(tab){
+  if(tab === "admin"){ showAdmin(); return; }
+  if(tab === "forum"){ document.querySelector('[data-top="forum"]').click(); return; }
+  if(tab === "members"){ document.querySelector('[data-top="members"]').click(); return; }
+  if(tab === "gallery"){ document.querySelector('[data-top="gallery"]').click(); return; }
+  // home
+  window.scrollTo({top:0, behavior:"smooth"});
+}
+function openForumSection(key){
+  const titles = { news:"📢 أخبار المجتمع", general:"💬 المنتدى العام", media:"🖼️ الصور والفيديو", support:"🎧 الدعم والمساعدة", members:"👥 أعضاء المجتمع", gallery:"📸 معرض الصور" };
+  alert("سيتم فتح قسم: " + (titles[key]||key));
+}
+
+// قائمة الجوال
+$("topBurger").onclick = ()=>$("topLinks").classList.toggle("open");
+
+// قائمة الأزرار السريعة
+document.querySelectorAll(".top-links a[data-top]").forEach(a=>{
+  a.onclick = ()=>{
+    document.querySelectorAll(".top-links a").forEach(x=>x.classList.remove("active"));
+    a.classList.add("active");
+    const tab = a.dataset.top;
+    if(tab === "admin"){ showAdmin(); return; }
+    if(tab === "forum"){ document.getElementById("sectionsList").scrollIntoView({behavior:"smooth"}); }
+    if(tab === "members"){ document.getElementById("featuredRow").scrollIntoView({behavior:"smooth"}); }
+    if(tab === "gallery"){ document.getElementById("latestPosts").scrollIntoView({behavior:"smooth"}); }
+    if(tab === "home"){ window.scrollTo({top:0, behavior:"smooth"}); }
+    $("topLinks").classList.remove("open");
+  };
+});
+document.querySelectorAll(".bottom-nav button").forEach(b=>{
+  b.onclick = ()=>{
+    document.querySelectorAll(".bottom-nav button").forEach(x=>x.classList.remove("active"));
+    b.classList.add("active");
+    const t = b.dataset.bnav;
+    if(t === "admin"){ showAdmin(); return; }
+    if(t === "forum"){ document.getElementById("sectionsList").scrollIntoView({behavior:"smooth"}); }
+    if(t === "members"){ document.getElementById("featuredRow").scrollIntoView({behavior:"smooth"}); }
+    if(t === "gallery"){ document.getElementById("latestPosts").scrollIntoView({behavior:"smooth"}); }
+    if(t === "home"){ window.scrollTo({top:0, behavior:"smooth"}); }
+  };
+});
+
+// الوضع الليلي
+$("btnTheme").onclick = ()=>{
+  document.body.classList.toggle("dark");
+  $("btnTheme").textContent = document.body.classList.contains("dark") ? "☀️" : "🌙";
+};
 
 // ============================================================
 // تسجيل الدخول عبر Discord (نفس النظام — لم يُلمس)
@@ -897,7 +912,9 @@ $("homeBurger").onclick = ()=>$("homeLinks").classList.toggle("open");
 const DISCORD_CLIENT_ID = "1567172148303372408";
 const DISCORD_REDIRECT = "https://rex34x.github.io/Toor/";
 const discordLoginURL = `https://discord.com/api/oauth2/authorize?client_id=${DISCORD_CLIENT_ID}&redirect_uri=${encodeURIComponent(DISCORD_REDIRECT)}&response_type=code&scope=identify`;
-["homeLoginBtn","homeLoginBtn2","heroLoginBtn"].forEach(id=>{ if($(id)) $(id).href = discordLoginURL; });
+$("landLoginBtn").href = discordLoginURL;
+$("spLoginBtn").onclick = ()=> window.location.href = discordLoginURL;
+$("heroCTA").onclick = ()=>{ if(state.user){ openTab("forum"); } else { window.location.href = discordLoginURL; } };
 
 const urlParams = new URLSearchParams(window.location.search);
 const code = urlParams.get("code");
@@ -920,12 +937,13 @@ if(code){
 }
 
 // ============================================================
-// الإقلاع — توجيه المستخدم للواجهة الصحيحة
+// الإقلاع
 // ============================================================
 async function bootUser(user){
   state.user = user;
+  $("landingScreen").classList.add("hide");
 
-  // 1) تحقق من صلاحية الإدارة من قاعدة البيانات
+  // تحقق من صلاحية الإدارة
   let adminRole = null;
   try{
     const {data:adm} = await db.from("admin_users").select("*").eq("discord_id", user.id).eq("active", true).maybeSingle();
@@ -934,11 +952,11 @@ async function bootUser(user){
   if(user.id === PRIMARY_OWNER_DISCORD_ID) adminRole = "owner";
   state.adminRole = adminRole;
 
-  // 2) ضمان وجود سجل عضوية
+  // ضمان وجود سجل عضو
   try{
     const {data:mp} = await db.from("member_profiles").select("*").eq("discord_id", user.id).maybeSingle();
     if(!mp){
-      await db.from("member_profiles").insert({discord_id: user.id, display_name: user.global_name||user.username, avatar_url: discordAvatarUrl(user), points: 10});
+      await db.from("member_profiles").insert({discord_id: user.id, display_name: user.global_name||user.username, avatar_url: discordAvatarUrl(user)});
     } else {
       await db.from("member_profiles").update({last_seen: new Date().toISOString()}).eq("discord_id", user.id);
     }
@@ -948,15 +966,11 @@ async function bootUser(user){
     }
   }catch(e){}
 
-  // 3) جلب الرتب والصلاحيات
+  // تحميل الرتب والصلاحيات
   await loadMemberRolesAndPerms(user.id);
 
-  // 4) توجيه المستخدم
-  if(adminRole){
-    await openAdmin(user, adminRole);
-  } else {
-    await openMembers(user);
-  }
+  // تحديث بطاقة المستخدم الجانبية
+  await updateSideProfile(user);
 }
 
 async function loadMemberRolesAndPerms(discordId){
@@ -967,456 +981,167 @@ async function loadMemberRolesAndPerms(discordId){
     state.memberRoles = roles || [];
     state.memberRoles.sort((a,b)=>(b.priority||0)-(a.priority||0));
     state.memberPerms = {};
-    state.memberSections = new Set();
     state.memberRoles.forEach(r=>{
       try{ Object.assign(state.memberPerms, typeof r.permissions==="string"?JSON.parse(r.permissions):(r.permissions||{})); }catch(e){}
-      try{ (typeof r.allowed_sections==="string"?JSON.parse(r.allowed_sections):(r.allowed_sections||[])).forEach(s=>state.memberSections.add(s)); }catch(e){}
     });
   }catch(e){}
 }
 
-// ============================================================
-// واجهة الأعضاء (Members)
-// ============================================================
-async function openMembers(user){
-  $("homepage").classList.add("hidden");
-  $("adminScreen").classList.remove("show");
-  $("membersApp").classList.add("show");
-
+async function updateSideProfile(user){
   const {data:mp} = await db.from("member_profiles").select("*").eq("discord_id", user.id).maybeSingle();
-  const name = (mp && mp.display_name) || user.global_name || user.username;
   const avatar = (mp && mp.avatar_url) || discordAvatarUrl(user);
+  $("spAvatar").src = avatar || "https://cdn.discordapp.com/embed/avatars/0.png";
+  $("userAvatar").src = avatar || "https://cdn.discordapp.com/embed/avatars/0.png";
+  $("spName").textContent = (mp && mp.display_name) || user.global_name || user.username;
+  const topRole = state.memberRoles[0];
+  $("spRole").textContent = topRole ? topRole.name : "عضو";
+  $("spPoints").textContent = (mp && mp.points) || 0;
+  $("spPosts").textContent = (mp && mp.posts_count) || 0;
+  $("spJoined").textContent = mp ? new Date(mp.joined_at).toLocaleDateString("ar-SA") : "—";
 
-  $("memUserName").textContent = name;
-  $("memUserAvatar").innerHTML = avatar ? `<img src="${avatar}" style="width:100%;height:100%;object-fit:cover;border-radius:50%">` : "👤";
-  const topRank = state.memberRoles[0];
-  $("memUserRank").textContent = topRank ? topRank.name : "عضو";
-  $("memRankName").textContent = topRank ? topRank.name : "عضو";
-  const pct = Math.min(100, ((topRank?.priority||10) / 40) * 100);
-  $("memRankBar").style.width = pct + "%";
-  $("memRankPct").textContent = Math.round(pct) + "%";
-
-  buildMemberSidebar();
-  await loadMemberStats(user);
-  await loadMemberAccount(user);
-  await loadMemberServices();
-  await loadMemberRequests(user);
-  await loadMemberComplaints(user);
-  await loadMemberSupport(user);
-  await loadMemberNotifications(user);
-  await loadMemberActivity(user);
-  await loadMemberAnnouncements();
-  await loadMemberFaq();
-  await loadMemberPremium();
-  await updateNotifBadge(user);
-}
-
-function buildMemberSidebar(){
-  const wrap = $("memSideItems"); wrap.innerHTML = "";
-  const list = [
-    {id:"home", icon:"🏠", title:"الرئيسية"},
-    {id:"account", icon:"👤", title:"حسابي"},
-    {id:"services", icon:"🧩", title:"خدمات الموقع"},
-    {id:"requests", icon:"🧾", title:"طلباتي"},
-    {id:"complaints", icon:"💬", title:"الشكاوى والمقترحات"},
-    {id:"support", icon:"🎧", title:"الدعم الفني"},
-    {id:"notifications", icon:"🔔", title:"الإشعارات"},
-    {id:"activity", icon:"🕒", title:"سجل النشاط"},
-    {id:"announcements", icon:"📰", title:"الإعلانات والتحديثات"},
-    {id:"faq", icon:"❓", title:"المساعدة والأسئلة الشائعة"},
-    {id:"premium", icon:"👑", title:"خدمات المميزين", perm:"can_view_premium"},
-    {id:"exclusive", icon:"💎", title:"المزايا الحصرية", perm:"can_exclusive_services"}
-  ];
-  list.forEach(item=>{
-    if(item.perm && !state.memberPerms[item.perm]) return;
-    if(state.memberSections.size && !state.memberSections.has(item.id)) return;
-    const b = document.createElement("button");
-    b.className = "mem-item" + (item.id==="home"?" active":"");
-    b.dataset.memTab = item.id;
-    b.innerHTML = `<span class="ico">${item.icon}</span><span>${item.title}</span>`;
-    b.onclick = ()=>switchMemberTab(item.id);
-    wrap.appendChild(b);
-  });
-}
-
-function switchMemberTab(tab){
-  document.querySelectorAll(".mem-item").forEach(x=>x.classList.toggle("active", x.dataset.memTab===tab));
-  document.querySelectorAll(".mem-pane").forEach(p=>p.classList.toggle("active", p.dataset.memPane===tab));
-  document.querySelectorAll("#memBottomNav button").forEach(b=>b.classList.toggle("active", b.dataset.memTab===tab));
-  if(window.innerWidth <= 900){
-    $("memSide").classList.remove("open");
-    $("memBackdrop").classList.remove("show");
-    $("memBurger").classList.remove("active");
+  // إظهار زر الإدارة فقط لمالك/مدير
+  const actions = $("spActions");
+  actions.innerHTML = "";
+  if(state.adminRole){
+    const adminBtn = document.createElement("button");
+    adminBtn.className = "admin";
+    adminBtn.innerHTML = "🛡️ لوحة الإدارة";
+    adminBtn.onclick = showAdmin;
+    actions.appendChild(adminBtn);
   }
-}
-document.querySelectorAll("#memBottomNav button").forEach(b=>b.onclick = ()=>switchMemberTab(b.dataset.memTab));
-
-const memSide = $("memSide"), memBurger = $("memBurger"), memBackdrop = $("memBackdrop");
-const isMobile = ()=> window.innerWidth <= 900;
-memBurger.onclick = ()=>{
-  if(isMobile()){
-    const open = memSide.classList.toggle("open");
-    memBackdrop.classList.toggle("show", open);
-    memBurger.classList.toggle("active", open);
-  } else {
-    const hidden = memSide.classList.toggle("hidden");
-    memBurger.classList.toggle("active", hidden);
-    localStorage.setItem("memSideHidden", hidden?"1":"0");
-  }
-};
-memBackdrop.onclick = ()=>{
-  memSide.classList.remove("open");
-  memBackdrop.classList.remove("show");
-  memBurger.classList.remove("active");
-};
-if(localStorage.getItem("memSideHidden")==="1" && !isMobile()) memSide.classList.add("hidden");
-
-$("memLogoutBtn").onclick = ()=>{ if(!confirm("تسجيل الخروج؟")) return; localStorage.removeItem("discordUser"); location.reload(); };
-$("memNotifBtn").onclick = ()=>switchMemberTab("notifications");
-$("memSearchBtn").onclick = ()=>switchMemberTab("services");
-$("memUserBtn").onclick = ()=>switchMemberTab("account");
-$("memThemeBtn").onclick = ()=>{
-  document.body.classList.toggle("light-mode");
-  $("memThemeBtn").textContent = document.body.classList.contains("light-mode") ? "☀️" : "🌙";
-};
-
-// ============================================================
-// بيانات الأعضاء
-// ============================================================
-async function loadMemberStats(user){
-  try{
-    const [m,v,s,mp] = await Promise.all([
-      db.from("member_profiles").select("*",{count:"exact",head:true}),
-      db.from("site_visits").select("*",{count:"exact",head:true}),
-      db.from("support_messages").select("*",{count:"exact",head:true}).eq("discord_id", user.id),
-      db.from("member_profiles").select("points").eq("discord_id", user.id).maybeSingle()
-    ]);
-    $("statMembers").textContent = (m.count||0).toLocaleString();
-    $("statVisitors").textContent = (v.count||0).toLocaleString();
-    $("statSupport").textContent = s.count||0;
-    $("statPoints").textContent = mp.data?.points || 0;
-  }catch(e){}
-}
-
-async function loadMemberAccount(user){
-  const {data:mp} = await db.from("member_profiles").select("*").eq("discord_id", user.id).maybeSingle();
-  const joined = mp?.joined_at ? new Date(mp.joined_at).toLocaleDateString("ar-SA") : "—";
-  $("memAccountInfo").innerHTML = `
-    <div class="mem-row"><div class="mr-txt"><b>الاسم</b><span>${mp?.display_name||user.username}</span></div></div>
-    <div class="mem-row"><div class="mr-txt"><b>Discord ID</b><span>${user.id}</span></div></div>
-    <div class="mem-row"><div class="mr-txt"><b>تاريخ الانضمام</b><span>${joined}</span></div></div>
-    <div class="mem-row"><div class="mr-txt"><b>النقاط</b><span>${mp?.points||0}</span></div></div>
-    <div class="mem-row"><div class="mr-txt"><b>حالة العضوية</b><span style="color:var(--green)">نشط</span></div></div>
-  `;
-  $("memAccountRoles").innerHTML = state.memberRoles.map(r=>`
-    <div class="mem-row">
-      <div class="mr-txt"><b>${r.icon} ${r.name}</b><span>${r.description||""}</span></div>
-      <span class="mr-tag info" style="background:${r.color}22;color:${r.color};border:1px solid ${r.color}55">${r.role_key}</span>
-    </div>
-  `).join("") || "<p class='small'>لا توجد رتب.</p>";
-}
-
-async function loadMemberServices(){
-  const {data} = await db.from("services").select("*").order("created_at",{ascending:false});
-  $("memServicesList").innerHTML = (data||[]).map(s=>`
-    <div class="mem-row">
-      <div class="mr-txt"><b>🧩 ${s.title}</b><span>${s.description||""}</span></div>
-      <button class="hero-btn" style="padding:8px 14px;font-size:12px" onclick="switchMemberTab('requests'); document.getElementById('reqTitle').value='${s.title}'; document.getElementById('reqDetails').focus();">طلب</button>
-    </div>
-  `).join("") || "<p class='small'>لا توجد خدمات متاحة.</p>";
-}
-
-async function loadMemberRequests(user){
-  const {data} = await db.from("member_requests").select("*").eq("discord_id", user.id).order("created_at",{ascending:false});
-  $("memRequestsList").innerHTML = (data||[]).map(r=>`
-    <div class="mem-row">
-      <div class="mr-txt"><b>${r.service_title}</b><span>${r.details||""}</span></div>
-      <span class="mr-tag ${r.status}">${({pending:"قيد المراجعة",approved:"موافق عليه",rejected:"مرفوض",completed:"مكتمل"})[r.status]||r.status}</span>
-    </div>
-  `).join("") || "<p class='small'>لا توجد طلبات.</p>";
-}
-$("reqSubmit").onclick = async ()=>{
-  if(!state.user) return;
-  const title = $("reqTitle").value.trim(), details = $("reqDetails").value.trim();
-  if(!title){ showMessage("reqMsg","اكتب عنوان الطلب","error"); return; }
-  await db.from("member_requests").insert({discord_id: state.user.id, user_name: state.user.global_name||state.user.username, service_title: title, details, status: "pending"});
-  await db.from("member_notifications").insert({discord_id: state.user.id, title: "تم استلام طلبك", message: "طلبك قيد المراجعة", type: "order"});
-  $("reqTitle").value=""; $("reqDetails").value="";
-  showMessage("reqMsg","تم إرسال الطلب ✅","ok");
-  loadMemberRequests(state.user);
-};
-
-async function loadMemberComplaints(user){
-  const {data} = await db.from("complaints").select("*").eq("discord_id", user.id).order("created_at",{ascending:false});
-  $("memComplaintsList").innerHTML = (data||[]).map(c=>`
-    <div class="mem-row">
-      <div class="mr-txt"><b>${c.subject}</b><span>${c.message||""}</span>${c.admin_reply?`<span style="color:var(--green);display:block;margin-top:4px">🛡️ رد الإدارة: ${c.admin_reply}</span>`:""}</div>
-      <span class="mr-tag ${c.status}">${({new:"جديدة",reviewing:"قيد المراجعة",processing:"قيد المعالجة",resolved:"تم الحل",closed:"مغلقة"})[c.status]||c.status}</span>
-    </div>
-  `).join("") || "<p class='small'>لا توجد شكاوى.</p>";
-}
-$("compSubmit").onclick = async ()=>{
-  if(!state.user) return;
-  const subject = $("compSubject").value.trim(), message = $("compMsg").value.trim();
-  if(!subject || !message){ showMessage("compStatus","املأ الحقول","error"); return; }
-  await db.from("complaints").insert({discord_id: state.user.id, user_name: state.user.global_name||state.user.username, category: $("compType").value, subject, message, status: "new"});
-  await db.from("member_notifications").insert({discord_id: state.user.id, title: "تم استلام شكواك", message: "سيتم مراجعتها", type: "info"});
-  $("compSubject").value=""; $("compMsg").value="";
-  showMessage("compStatus","تم الإرسال ✅","ok");
-  loadMemberComplaints(state.user);
-};
-
-async function loadMemberSupport(user){
-  const {data} = await db.from("support_messages").select("*").eq("discord_id", user.id).order("created_at",{ascending:true});
-  $("memSupportThread").innerHTML = (data||[]).map(m=>`
-    <div class="mem-row" style="flex-direction:column;align-items:flex-start">
-      <div class="mr-txt">
-        <b style="color:${m.is_admin_reply?'var(--green)':'var(--purple-2)'}">${m.is_admin_reply?'🛡️ الإدارة':'👤 أنت'}</b>
-        <span>${m.message}</span>
-        <span style="font-size:10.5px;color:var(--sub);display:block;margin-top:3px">${new Date(m.created_at).toLocaleString("ar-SA")}</span>
-      </div>
-    </div>
-  `).join("") || "<p class='small'>لا توجد محادثات.</p>";
-}
-$("memSupSend").onclick = async ()=>{
-  if(!state.user) return;
-  const msg = $("memSupMsg").value.trim(); if(!msg) return;
-  await db.from("support_messages").insert({discord_id: state.user.id, guest_name: state.user.global_name||state.user.username, message: msg, is_admin_reply: false, status: "open"});
-  $("memSupMsg").value="";
-  showMessage("memSupStatus","تم الإرسال ✅","ok");
-  loadMemberSupport(state.user);
-};
-
-async function loadMemberNotifications(user){
-  const {data} = await db.from("member_notifications").select("*").or(`discord_id.eq.${user.id},discord_id.is.null`).order("created_at",{ascending:false});
-  $("memNotificationsList").innerHTML = (data||[]).map(n=>`
-    <div class="mem-row">
-      <div class="mr-txt"><b>${n.title}</b><span>${n.message}</span></div>
-      <span class="mr-tag ${n.is_read?'approved':'pending'}">${n.is_read?'مقروء':'جديد'}</span>
-    </div>
-  `).join("") || "<p class='small'>لا توجد إشعارات.</p>";
-  try{ await db.from("member_notifications").update({is_read:true}).or(`discord_id.eq.${user.id},discord_id.is.null`).eq("is_read",false); }catch(e){}
-}
-async function updateNotifBadge(user){
-  const {data} = await db.from("member_notifications").select("*").or(`discord_id.eq.${user.id},discord_id.is.null`).eq("is_read",false);
-  const count = (data||[]).length;
-  ["memNotifCount","memBottomNotif"].forEach(id=>{
-    const el = $(id); if(!el) return;
-    el.hidden = count===0;
-    el.textContent = count;
-  });
-}
-
-async function loadMemberActivity(user){
-  const {data} = await db.from("member_activity").select("*").eq("discord_id", user.id).order("created_at",{ascending:false}).limit(50);
-  $("memActivityList").innerHTML = (data||[]).map(a=>`
-    <div class="mem-row">
-      <div class="mr-txt"><b>${a.action}</b><span>${a.details||""}</span></div>
-      <span class="mr-tag info">${new Date(a.created_at).toLocaleString("ar-SA")}</span>
-    </div>
-  `).join("") || "<p class='small'>لا يوجد نشاط.</p>";
-}
-
-async function loadMemberAnnouncements(){
-  const {data} = await db.from("member_announcements").select("*").order("is_pinned",{ascending:false}).order("created_at",{ascending:false});
-  $("memAnnouncementsList").innerHTML = (data||[]).map(a=>`
-    <div class="mem-card">
-      ${a.image_url?`<img src="${a.image_url}" loading="lazy" style="width:100%;border-radius:12px;margin-bottom:8px">`:""}
-      <h3>${a.is_pinned?"📌 ":""}${a.title}</h3>
-      <p>${a.content||""}</p>
-    </div>
-  `).join("") || "<p class='small'>لا توجد إعلانات.</p>";
-}
-
-async function loadMemberFaq(){
-  const {data} = await db.from("member_faq").select("*").order("sort_order",{ascending:true});
-  const list = $("memFaqList");
-  list.innerHTML = (data||[]).map(f=>`
-    <div class="mem-faq-item">
-      <div class="q">${f.question}</div>
-      <div class="a">${f.answer}</div>
-    </div>
-  `).join("") || "<p class='small'>لا توجد أسئلة.</p>";
-  list.querySelectorAll(".mem-faq-item .q").forEach(q=>q.onclick=()=>q.parentElement.classList.toggle("open"));
-}
-
-async function loadMemberPremium(){
-  const wrap = $("memPremiumList");
-  if(!state.memberPerms.can_view_premium){
-    wrap.innerHTML = "<div class='mem-card'><h3>🔒 مقفل</h3><p>هذه الخدمة متاحة للرتب المميزة فقط.</p></div>";
-    return;
-  }
-  wrap.innerHTML = `
-    <div class="mem-row"><div class="mr-txt"><b>👑 خدمة مميزة 1</b><span>وصف الخدمة</span></div><span class="mr-tag approved">متاحة</span></div>
-    <div class="mem-row"><div class="mr-txt"><b>⭐ خدمة مميزة 2</b><span>وصف الخدمة</span></div><span class="mr-tag approved">متاحة</span></div>
-  `;
+  const profileBtn = document.createElement("button");
+  profileBtn.innerHTML = "👤 الملف الشخصي";
+  profileBtn.onclick = ()=>openTab("members");
+  actions.appendChild(profileBtn);
+  const settingsBtn = document.createElement("button");
+  settingsBtn.innerHTML = "⚙️ الإعدادات";
+  settingsBtn.onclick = ()=>alert("الإعدادات قريباً");
+  actions.appendChild(settingsBtn);
+  const logoutBtn = document.createElement("button");
+  logoutBtn.className = "logout";
+  logoutBtn.innerHTML = "🚪 تسجيل الخروج";
+  logoutBtn.onclick = ()=>{ if(confirm("تسجيل الخروج؟")){ localStorage.removeItem("discordUser"); location.reload(); } };
+  actions.appendChild(logoutBtn);
 }
 
 // ============================================================
 // لوحة الإدارة (Admin)
 // ============================================================
-const admSide = $("admSide"), admBurger = $("admBurger"), admBackdrop = $("admBackdrop");
-admBurger.onclick = ()=>{
-  if(isMobile()){
-    const open = admSide.classList.toggle("open");
-    admBackdrop.classList.toggle("show", open);
-    admBurger.classList.toggle("active", open);
-  } else {
-    const hidden = admSide.classList.toggle("hidden");
-    admBurger.classList.toggle("active", hidden);
-    localStorage.setItem("admSideHidden", hidden?"1":"0");
-  }
-};
-admBackdrop.onclick = ()=>{
-  admSide.classList.remove("open");
-  admBackdrop.classList.remove("show");
-  admBurger.classList.remove("active");
-};
-if(localStorage.getItem("admSideHidden")==="1" && !isMobile()) admSide.classList.add("hidden");
+function showAdmin(){
+  if(!state.adminRole){ alert("غير مصرح لك بالدخول إلى لوحة الإدارة"); return; }
+  $("adminScreen").classList.add("show");
+  loadAdminData();
+}
+$("admClose").onclick = ()=>$("adminScreen").classList.remove("show");
 
-document.querySelectorAll(".adm-side .side-item").forEach(btn=>{
-  btn.onclick = ()=>{
-    document.querySelectorAll(".adm-side .side-item").forEach(x=>x.classList.remove("active"));
-    btn.classList.add("active");
-    const target = btn.dataset.admTab;
-    document.querySelectorAll(".adm-pane").forEach(p=>p.classList.toggle("active", p.dataset.admPane===target));
-    if(isMobile()){
-      admSide.classList.remove("open");
-      admBackdrop.classList.remove("show");
-      admBurger.classList.remove("active");
-    }
-    if(target==="admins") loadAdminAdmins();
-    if(target==="roles"){ loadRoles(); loadGrantedRoles(); loadAdminRolesIntoSelect(); }
-    if(target==="members") loadAdminMembers();
-    if(target==="complaints") loadAdminComplaints();
-    if(target==="support") loadAdminSupport();
-    if(target==="requests") loadAdminRequests();
-    if(target==="announcements") loadAdminAnnouncements();
-    if(target==="faq") loadAdminFaq();
-    if(target==="members-ui") loadMembersUISettings();
-    if(target==="security") loadAdminAudit();
+document.querySelectorAll(".adm-tab").forEach(b=>{
+  b.onclick = ()=>{
+    document.querySelectorAll(".adm-tab").forEach(x=>x.classList.remove("active"));
+    b.classList.add("active");
+    const t = b.dataset.atab;
+    document.querySelectorAll(".adm-pane").forEach(p=>p.classList.toggle("active", p.dataset.apane===t));
+    if(t === "members") loadAdmMembers();
+    if(t === "settings"){ loadAdmRoles(); loadAdmGrantSelect(); loadAdmSections(); loadAdmAudit(); }
   };
 });
 
-async function openAdmin(user, role){
-  $("homepage").classList.add("hidden");
-  $("membersApp").classList.remove("show");
-  $("adminScreen").classList.add("show");
-
-  if(role !== "owner"){
-    const admTab = document.querySelector('[data-adm-tab="admins"]');
-    if(admTab) admTab.style.display = "none";
-    const secTab = document.querySelector('[data-adm-tab="security"]');
-    if(secTab) secTab.style.display = "none";
-  }
-  await loadAdminStats();
-  await loadAdminRecent();
-  await loadAdminAdmins();
-  await loadRoles();
-  await loadGrantedRoles();
-  await loadAdminRolesIntoSelect();
-  await loadAdminMembers();
-  await loadAdminComplaints();
-  await loadAdminSupport();
-  await loadAdminRequests();
-  await loadAdminAnnouncements();
-  await loadAdminFaq();
-  await loadMembersUISettings();
-  await loadAdminAudit();
-}
-
-async function loadAdminStats(){
-  const [m,v,c,s] = await Promise.all([
+async function loadAdminData(){
+  // إحصائيات
+  const [m,t,r] = await Promise.all([
     db.from("member_profiles").select("*",{count:"exact",head:true}),
-    db.from("site_visits").select("*",{count:"exact",head:true}),
-    db.from("complaints").select("*",{count:"exact",head:true}),
-    db.from("support_messages").select("*",{count:"exact",head:true})
+    db.from("forum_topics").select("*",{count:"exact",head:true}),
+    db.from("forum_replies").select("*",{count:"exact",head:true})
   ]);
-  $("admStats").innerHTML = `
-    <div class="adm-stat"><div class="s-val">${m.count||0}</div><div class="s-title">الأعضاء</div></div>
-    <div class="adm-stat"><div class="s-val">${v.count||0}</div><div class="s-title">الزوار</div></div>
-    <div class="adm-stat"><div class="s-val">${c.count||0}</div><div class="s-title">الشكاوى</div></div>
-    <div class="adm-stat"><div class="s-val">${s.count||0}</div><div class="s-title">الدعم</div></div>
-  `;
-}
-async function loadAdminRecent(){
-  const {data} = await db.from("audit_logs").select("*").order("created_at",{ascending:false}).limit(10);
-  $("admRecent").innerHTML = (data||[]).map(l=>`
-    <div class="adm-row"><div class="mr-txt"><b>${l.action}</b><span>${l.details||""} · ${new Date(l.created_at).toLocaleString("ar-SA")}</span></div></div>
-  `).join("") || "<p class='small'>لا توجد عمليات.</p>";
-}
+  $("admStMembers").textContent = (m.count||0).toLocaleString();
+  $("admStTopics").textContent = (t.count||0).toLocaleString();
+  $("admStPosts").textContent = (r.count||0).toLocaleString();
 
-$("paAdd").onclick = async ()=>{
-  const did = $("paDiscordId").value.trim(), name = $("paName").value.trim(), role = $("paRole").value;
-  if(!did || !name){ showMessage("paMsg","املأ الحقول","error"); return; }
-  await db.from("admin_users").upsert({user_id: did, display_name: name, role, active: true, discord_id: did}, {onConflict: "discord_id"});
-  await logAction("add_admin", `${name} (${role})`);
-  $("paDiscordId").value=""; $("paName").value="";
-  showMessage("paMsg","تمت الإضافة ✅","ok");
-  loadAdminAdmins();
-};
-async function loadAdminAdmins(){
-  const {data} = await db.from("admin_users").select("*").order("created_at",{ascending:false});
-  $("paList").innerHTML = (data||[]).map(a=>{
-    const isPrimary = a.is_primary_owner || a.discord_id === PRIMARY_OWNER_DISCORD_ID;
-    return `<div class="adm-row">
-      <div class="mr-txt"><b>${a.display_name||a.user_id}</b><span>${a.role} · ${a.discord_id||'—'}</span></div>
-      ${isPrimary ? '<span class="mr-tag approved">👑 مالك أساسي</span>' : `<button class="adm-btn danger small" onclick="removeAdmin('${a.user_id}')">🚫 سحب الرتبة</button>`}
-    </div>`;
-  }).join("");
-}
-window.removeAdmin = async (userId)=>{
-  if(!confirm("سحب الصلاحية الإدارية؟")) return;
-  await db.from("admin_users").delete().eq("user_id", userId);
-  await logAction("remove_admin","user_id="+userId);
-  loadAdminAdmins();
-};
-
-async function loadRoles(){
-  const {data} = await db.from("site_roles").select("*").order("priority",{ascending:false});
-  $("rolesList").innerHTML = (data||[]).map(r=>`
+  // أحدث النشاطات
+  const {data:logs} = await db.from("audit_logs").select("*").order("created_at",{ascending:false}).limit(10);
+  $("admActivity").innerHTML = (logs||[]).map(l=>`
     <div class="adm-row">
-      <div class="mr-txt"><b>${r.icon||"⭐"} ${r.name}</b><span>${r.role_key} · أولوية ${r.priority}</span></div>
-      <button class="adm-btn danger small" onclick="delRole(${r.id})">🗑️</button>
+      <div class="ar-info"><b>${l.action}</b><span>${l.details||""} · ${new Date(l.created_at).toLocaleString("ar-SA")}</span></div>
+    </div>
+  `).join("") || '<div class="small">لا توجد نشاطات.</div>';
+
+  // تنبيهات
+  const {data:newC} = await db.from("complaints").select("*").eq("status","new");
+  $("admAlerts").innerHTML = (newC||[]).length ? newC.map(c=>`
+    <div class="adm-row">
+      <div class="ar-info"><b>💬 شكوى جديدة: ${c.subject||"بدون عنوان"}</b><span>${c.user_name||"عضو"} · ${new Date(c.created_at).toLocaleString("ar-SA")}</span></div>
+    </div>
+  `).join("") : '<div class="small">لا توجد تنبيهات جديدة.</div>';
+
+  loadAdmMembers();
+  loadAdmRoles();
+  loadAdmGrantSelect();
+  loadAdmSections();
+  loadAdmAudit();
+}
+
+async function loadAdmMembers(){
+  const q = ($("admMembersSearch")?.value||"").trim().toLowerCase();
+  const {data} = await db.from("member_profiles").select("*").order("last_seen",{ascending:false});
+  const filtered = (data||[]).filter(m=> !q || (m.display_name||"").toLowerCase().includes(q) || (m.discord_id||"").includes(q));
+  $("admMembersList").innerHTML = filtered.map(m=>`
+    <div class="adm-row">
+      <img class="ar-av" src="${m.avatar_url||"https://cdn.discordapp.com/embed/avatars/0.png"}">
+      <div class="ar-info"><b>${m.display_name||"عضو"}</b><span>${m.discord_id} · نقاط: ${m.points||0}</span></div>
+      <button class="btn small primary" onclick="openMemberProfile('${m.discord_id}')">عرض</button>
+    </div>
+  `).join("") || '<div class="small">لا يوجد أعضاء.</div>';
+}
+$("admMembersSearch")?.addEventListener("input", loadAdmMembers);
+window.openMemberProfile = async (did)=>{
+  const {data:mp} = await db.from("member_profiles").select("*").eq("discord_id", did).maybeSingle();
+  const {data:mr} = await db.from("member_roles").select("*").eq("discord_id", did);
+  alert(`العضو: ${mp?.display_name||"—"}\nDiscord: ${did}\nالرتب: ${(mr||[]).map(x=>x.role_key).join(", ")||"—"}\nالنقاط: ${mp?.points||0}`);
+};
+
+// ========== الرتب ==========
+async function loadAdmRoles(){
+  const {data} = await db.from("site_roles").select("*").order("priority",{ascending:false});
+  $("admRolesList").innerHTML = (data||[]).map(r=>`
+    <div class="adm-row">
+      <div class="ar-info"><b>${r.icon||"⭐"} ${r.name}</b><span>${r.role_key} · أولوية ${r.priority}</span></div>
+      <button class="btn small danger" onclick="delRole(${r.id})">🗑️</button>
     </div>
   `).join("");
 }
-window.delRole = async (id)=>{ if(!confirm("حذف الرتبة؟")) return; await db.from("site_roles").delete().eq("id", id); loadRoles(); };
-$("roleAdd").onclick = async ()=>{
-  const key = $("roleKey").value.trim(), name = $("roleName").value.trim();
-  if(!key || !name){ showMessage("roleMsg","املأ الحقول","error"); return; }
-  let sections=[], perms={};
-  try{ sections = JSON.parse($("roleSections").value||"[]"); }catch(e){ showMessage("roleMsg","JSON الأقسام غير صالح","error"); return; }
-  try{ perms = JSON.parse($("rolePerms").value||"{}"); }catch(e){ showMessage("roleMsg","JSON الصلاحيات غير صالح","error"); return; }
+window.delRole = async (id)=>{ if(!confirm("حذف الرتبة؟")) return; await db.from("site_roles").delete().eq("id", id); loadAdmRoles(); loadAdmGrantSelect(); };
+$("admRoleSave").onclick = async ()=>{
+  const key = $("admRoleKey").value.trim(), name = $("admRoleName").value.trim();
+  if(!key || !name){ showMessage("admRoleMsg","املأ الحقول","error"); return; }
+  let perms = {};
+  try{ perms = JSON.parse($("admRolePerms").value||"{}"); }catch(e){ showMessage("admRoleMsg","JSON غير صالح","error"); return; }
   await db.from("site_roles").upsert({
-    role_key: key, name, icon: $("roleIcon").value.trim()||"⭐", color: $("roleColor").value,
-    description: $("roleDesc").value.trim(), priority: parseInt($("rolePriority").value||"0",10),
-    allowed_sections: sections, permissions: perms
+    role_key: key, name, icon: $("admRoleIcon").value.trim()||"⭐", color: $("admRoleColor").value,
+    priority: parseInt($("admRolePriority").value||"0",10), permissions: perms
   }, {onConflict: "role_key"});
   await logAction("save_role", `${name} (${key})`);
-  $("roleKey").value=""; $("roleName").value="";
-  showMessage("roleMsg","تم حفظ الرتبة ✅","ok");
-  loadRoles();
+  $("admRoleKey").value = ""; $("admRoleName").value = "";
+  showMessage("admRoleMsg","تم الحفظ ✅","ok");
+  loadAdmRoles(); loadAdmGrantSelect();
 };
-async function loadAdminRolesIntoSelect(){
+async function loadAdmGrantSelect(){
   const {data} = await db.from("site_roles").select("*").order("priority",{ascending:false});
-  $("grantRoleKey").innerHTML = (data||[]).map(r=>`<option value="${r.role_key}">${r.icon||""} ${r.name} (${r.role_key})</option>`).join("");
+  $("admGrantRole").innerHTML = (data||[]).map(r=>`<option value="${r.role_key}">${r.icon||""} ${r.name} (${r.role_key})</option>`).join("");
 }
-$("grantRoleBtn").onclick = async ()=>{
-  const did = $("grantDiscordId").value.trim(), roleKey = $("grantRoleKey").value;
-  if(!did || !roleKey){ showMessage("grantMsg","املأ الحقول","error"); return; }
+$("admGrantBtn").onclick = async ()=>{
+  const did = $("admGrantDiscordId").value.trim(), roleKey = $("admGrantRole").value;
+  if(!did || !roleKey){ alert("املأ الحقول"); return; }
   await db.from("member_roles").upsert({discord_id: did, role_key: roleKey, assigned_by: state.user?.id||"admin"}, {onConflict: "discord_id,role_key"});
   await db.from("member_notifications").insert({discord_id: did, title: "رتبة جديدة!", message: "تم منحك رتبة: "+roleKey, type: "info"});
   await logAction("grant_role", `${did} → ${roleKey}`);
-  showMessage("grantMsg","تم منح الرتبة ✅","ok");
-  loadGrantedRoles();
+  $("admGrantDiscordId").value = "";
+  loadAdmGranted();
 };
-async function loadGrantedRoles(){
+async function loadAdmGranted(){
   const {data} = await db.from("member_roles").select("*").order("assigned_at",{ascending:false}).limit(30);
-  $("grantedList").innerHTML = (data||[]).map(r=>`
+  $("admGrantedList").innerHTML = (data||[]).map(r=>`
     <div class="adm-row">
-      <div class="mr-txt"><b>${r.discord_id}</b><span>${r.role_key}</span></div>
-      <button class="adm-btn danger small" onclick="revokeRole('${r.discord_id}','${r.role_key}')">🚫 سحب</button>
+      <div class="ar-info"><b>${r.discord_id}</b><span>${r.role_key}</span></div>
+      <button class="btn small danger" onclick="revokeRole('${r.discord_id}','${r.role_key}')">🚫 سحب</button>
     </div>
   `).join("");
 }
@@ -1424,208 +1149,72 @@ window.revokeRole = async (did, key)=>{
   if(!confirm("سحب الرتبة؟")) return;
   await db.from("member_roles").delete().eq("discord_id", did).eq("role_key", key);
   await logAction("revoke_role", `${did} → ${key}`);
-  loadGrantedRoles();
+  loadAdmGranted();
 };
 
-async function loadAdminMembers(){
-  const q = ($("admMembersSearch")?.value||"").trim().toLowerCase();
-  const {data} = await db.from("member_profiles").select("*").order("last_seen",{ascending:false});
-  const filtered = (data||[]).filter(m=> !q || (m.display_name||"").toLowerCase().includes(q) || (m.discord_id||"").includes(q));
-  $("admMembersList").innerHTML = filtered.map(m=>`
-    <div class="adm-row"><div class="mr-txt"><b>${m.display_name||"عضو"}</b><span>${m.discord_id} · نقاط: ${m.points||0}</span></div></div>
-  `).join("") || "<p class='small'>لا يوجد أعضاء.</p>";
-}
-$("admMembersSearch")?.addEventListener("input", loadAdminMembers);
-
-async function loadAdminComplaints(){
-  const {data} = await db.from("complaints").select("*").order("created_at",{ascending:false});
-  $("admComplaintsList").innerHTML = (data||[]).map(c=>`
-    <div class="adm-row" style="flex-direction:column;align-items:stretch">
-      <div class="mr-txt"><b>${c.subject} — ${c.user_name||"عضو"}</b><span>${c.message||""}</span></div>
-      <div style="display:flex;gap:6px;margin-top:8px">
-        <input placeholder="رد الإدارة..." value="${(c.admin_reply||"").replace(/"/g,'&quot;')}" data-reply="${c.id}" style="flex:1;padding:8px 12px;border-radius:10px;border:1px solid var(--adm-border);background:rgba(8,6,20,.7);color:#fff">
-        <select data-status="${c.id}" style="padding:8px;border-radius:10px;border:1px solid var(--adm-border);background:rgba(8,6,20,.7);color:#fff">
-          <option value="new" ${c.status==="new"?"selected":""}>جديدة</option>
-          <option value="reviewing" ${c.status==="reviewing"?"selected":""}>قيد المراجعة</option>
-          <option value="resolved" ${c.status==="resolved"?"selected":""}>تم الحل</option>
-          <option value="closed" ${c.status==="closed"?"selected":""}>مغلقة</option>
-        </select>
-        <button class="adm-btn small" data-save="${c.id}">حفظ</button>
-      </div>
-    </div>
-  `).join("") || "<p class='small'>لا توجد شكاوى.</p>";
-  document.querySelectorAll("#admComplaintsList [data-save]").forEach(b=>{
-    b.onclick = async ()=>{
-      const id = b.dataset.save;
-      const reply = document.querySelector(`#admComplaintsList [data-reply="${id}"]`).value.trim();
-      const status = document.querySelector(`#admComplaintsList [data-status="${id}"]`).value;
-      await db.from("complaints").update({admin_reply: reply, status, updated_at: new Date().toISOString()}).eq("id", id);
-      const {data:c} = await db.from("complaints").select("*").eq("id", id).maybeSingle();
-      if(c && c.discord_id) await db.from("member_notifications").insert({discord_id: c.discord_id, title: "رد على شكواك", message: reply||"تم تحديث الحالة", type: "admin_reply"});
-      await logAction("complaint_update","id="+id);
-      loadAdminComplaints();
-    };
-  });
-}
-
-async function loadAdminSupport(){
-  const {data} = await db.from("support_messages").select("*").order("created_at",{ascending:false}).limit(100);
-  const byUser = {};
-  (data||[]).forEach(m=>{ const k = m.discord_id || m.guest_name || "unknown"; if(!byUser[k]) byUser[k]=[]; byUser[k].push(m); });
-  const list = $("admSupportList"); list.innerHTML = "";
-  Object.keys(byUser).forEach(uid=>{
-    const msgs = byUser[uid], name = msgs[0].guest_name || "عضو";
-    const card = document.createElement("div"); card.className="adm-row"; card.style.flexDirection="column"; card.style.alignItems="stretch";
-    card.innerHTML = `<b>👤 ${name}</b>`;
-    const thread = document.createElement("div"); thread.style.marginTop="8px";
-    msgs.slice().reverse().forEach(m=>{
-      thread.innerHTML += `<div style="padding:8px 12px;border-radius:10px;margin:4px 0;background:${m.is_admin_reply?'rgba(110,224,168,.15)':'rgba(139,92,246,.15)'};font-size:12.5px">${m.message}</div>`;
-    });
-    const inp = document.createElement("input"); inp.placeholder="اكتب الرد..."; inp.style.cssText="padding:8px 12px;border-radius:10px;border:1px solid var(--adm-border);background:rgba(8,6,20,.7);color:#fff;margin-top:8px";
-    const btn = document.createElement("button"); btn.textContent="إرسال"; btn.className="adm-btn small"; btn.style.marginTop="6px";
-    btn.onclick = async ()=>{
-      const r = inp.value.trim(); if(!r) return;
-      await db.from("support_messages").insert({discord_id: uid, guest_name: name, message: r, is_admin_reply: true, status: "answered"});
-      await db.from("member_notifications").insert({discord_id: uid, title: "رد الدعم الفني", message: r, type: "admin_reply"});
-      await logAction("support_reply", name);
-      loadAdminSupport();
-    };
-    card.append(thread, inp, btn);
-    list.appendChild(card);
-  });
-  if(!Object.keys(byUser).length) list.innerHTML = "<p class='small'>لا توجد رسائل.</p>";
-}
-
-async function loadAdminRequests(){
-  const {data} = await db.from("member_requests").select("*").order("created_at",{ascending:false});
-  $("admRequestsList").innerHTML = (data||[]).map(r=>`
-    <div class="adm-row">
-      <div class="mr-txt"><b>${r.service_title} — ${r.user_name||""}</b><span>${r.details||""}</span></div>
-      <div style="display:flex;gap:6px">
-        <select data-req="${r.id}" style="padding:6px;border-radius:8px;border:1px solid var(--adm-border);background:rgba(8,6,20,.7);color:#fff">
-          <option value="pending" ${r.status==="pending"?"selected":""}>قيد المراجعة</option>
-          <option value="approved" ${r.status==="approved"?"selected":""}>موافق</option>
-          <option value="rejected" ${r.status==="rejected"?"selected":""}>مرفوض</option>
-          <option value="completed" ${r.status==="completed"?"selected":""}>مكتمل</option>
-        </select>
-        <button class="adm-btn small" data-save-req="${r.id}">حفظ</button>
-      </div>
-    </div>
-  `).join("") || "<p class='small'>لا توجد طلبات.</p>";
-  document.querySelectorAll("#admRequestsList [data-save-req]").forEach(b=>{
-    b.onclick = async ()=>{
-      const id = b.dataset.saveReq;
-      const status = document.querySelector(`#admRequestsList [data-req="${id}"]`).value;
-      await db.from("member_requests").update({status, updated_at: new Date().toISOString()}).eq("id", id);
-      const {data:r} = await db.from("member_requests").select("*").eq("id", id).maybeSingle();
-      if(r && r.discord_id) await db.from("member_notifications").insert({discord_id: r.discord_id, title: "تحديث حالة طلبك", message: `طلبك "${r.service_title}" أصبح: ${status}`, type: "order"});
-      loadAdminRequests();
-    };
-  });
-}
-
-$("admAnnAdd").onclick = async ()=>{
-  const title = $("admAnnTitle").value.trim(), content = $("admAnnContent").value.trim();
-  if(!title || !content){ showMessage("admAnnMsg","املأ الحقول","error"); return; }
-  await db.from("member_announcements").insert({title, content, image_url: $("admAnnImage").value.trim()||null, is_pinned: $("admAnnPinned").value==="true", visible: true});
-  await db.from("member_notifications").insert({discord_id: null, title: "إعلان جديد: "+title, message: content.slice(0,80), type: "info"});
-  await logAction("add_announcement", title);
-  $("admAnnTitle").value=""; $("admAnnContent").value="";
-  showMessage("admAnnMsg","تم النشر ✅","ok");
-  loadAdminAnnouncements();
-  loadHomepageData();
-};
-async function loadAdminAnnouncements(){
-  const {data} = await db.from("member_announcements").select("*").order("created_at",{ascending:false});
-  $("admAnnList").innerHTML = (data||[]).map(a=>`
-    <div class="adm-row"><div class="mr-txt"><b>${a.is_pinned?"📌 ":""}${a.title}</b><span>${a.content||""}</span></div>
-    <button class="adm-btn danger small" onclick="delAnn(${a.id})">🗑️</button></div>
-  `).join("") || "<p class='small'>لا توجد إعلانات.</p>";
-}
-window.delAnn = async (id)=>{ if(!confirm("حذف؟")) return; await db.from("member_announcements").delete().eq("id", id); loadAdminAnnouncements(); loadHomepageData(); };
-
-$("admFaqAdd").onclick = async ()=>{
-  const q = $("admFaqQ").value.trim(), a = $("admFaqA").value.trim();
-  if(!q || !a){ showMessage("admFaqMsg","املأ الحقول","error"); return; }
-  await db.from("member_faq").insert({question: q, answer: a, sort_order: 999, visible: true});
-  $("admFaqQ").value=""; $("admFaqA").value="";
-  showMessage("admFaqMsg","تمت الإضافة ✅","ok");
-  loadAdminFaq();
-};
-async function loadAdminFaq(){
-  const {data} = await db.from("member_faq").select("*").order("sort_order",{ascending:true});
-  $("admFaqList").innerHTML = (data||[]).map(f=>`
-    <div class="adm-row"><div class="mr-txt"><b>${f.question}</b><span>${f.answer}</span></div>
-    <button class="adm-btn danger small" onclick="delFaq(${f.id})">🗑️</button></div>
-  `).join("") || "<p class='small'>لا توجد أسئلة.</p>";
-}
-window.delFaq = async (id)=>{ await db.from("member_faq").delete().eq("id", id); loadAdminFaq(); };
-
-async function loadMembersUISettings(){
-  const {data} = await db.from("members_settings").select("*");
-  const m = {}; (data||[]).forEach(s=>m[s.key]=s.value);
-  $("muLogo").value = m.members_logo || "👑";
-  $("muName").value = m.members_name || "Toor";
-  $("muWelcome").value = m.members_welcome || "";
-  $("muDesc").value = m.members_desc || "";
-  $("muAccent").value = m.members_accent || "#8b5cf6";
-  $("muMode").value = m.members_mode || "dark";
-  $("muChristmas").value = m.christmas_mode || "off";
-  applyMembersUI(m);
-}
-function applyMembersUI(m){
-  if(m.members_accent) document.documentElement.style.setProperty("--purple", m.members_accent);
-  if(m.members_name){ $("homeBrandName").textContent=m.members_name; $("heroBrand").textContent=m.members_name; $("memBrandName").textContent=m.members_name; }
-  if(m.members_welcome) $("heroWelcome").textContent = m.members_welcome;
-  if(m.members_desc) $("heroDesc").textContent = m.members_desc;
-  if(m.members_logo){ $("homeLogo").textContent=m.members_logo; $("heroLogo").textContent=m.members_logo; $("memBrandLogo").textContent=m.members_logo; }
-  document.body.classList.toggle("christmas-mode", m.christmas_mode === "on");
-}
-$("muSave").onclick = async ()=>{
+// ========== التصميم ==========
+$("admDesignSave").onclick = async ()=>{
   const s = {
-    members_logo: $("muLogo").value.trim()||"👑",
-    members_name: $("muName").value.trim()||"Toor",
-    members_welcome: $("muWelcome").value.trim(),
-    members_desc: $("muDesc").value.trim(),
-    members_accent: $("muAccent").value,
-    members_mode: $("muMode").value,
-    christmas_mode: $("muChristmas").value
+    accent: $("admAccent").value,
+    accent_2: $("admAccent2").value,
+    brand_name: $("admBrandName").value.trim(),
+    brand_ico: $("admBrandIco").value.trim() || "👥",
+    hero_welcome: $("admHeroWelcome").value.trim(),
+    hero_sub: $("admHeroSub").value.trim(),
+    hero_image: $("admHeroImage").value.trim(),
+    footer_text: $("admFooterText").value.trim()
   };
   for(const k in s) await db.from("members_settings").upsert({key:k, value:s[k]});
-  await logAction("update_members_ui","members_settings");
-  showMessage("muMsg","تم الحفظ ✅","ok");
-  applyMembersUI(s);
+  await logAction("update_design", s.brand_name);
+  showMessage("admDesignMsg","تم الحفظ ✅","ok");
+  await loadBrandSettings();
 };
 
-async function loadAdminAudit(){
+// ========== الأقسام ==========
+async function loadAdmSections(){
+  const {data} = await db.from("forum_sections").select("*").order("sort_order",{ascending:true});
+  $("admSecList").innerHTML = (data||[]).map(s=>`
+    <div class="adm-row">
+      <div class="ar-info"><b>${s.icon||""} ${s.title}</b><span>${s.section_key} · ${s.description||""}</span></div>
+      <button class="btn small danger" onclick="delSection(${s.id})">🗑️</button>
+    </div>
+  `).join("");
+}
+window.delSection = async (id)=>{ if(!confirm("حذف القسم؟")) return; await db.from("forum_sections").delete().eq("id", id); loadAdmSections(); loadHomepage(); };
+$("admSecSave").onclick = async ()=>{
+  const title = $("admSecTitle").value.trim(), desc = $("admSecDesc").value.trim(), icon = $("admSecIcon").value.trim()||"💬";
+  if(!title){ showMessage("admSecMsg","اكتب اسم القسم","error"); return; }
+  const key = "sec_" + Date.now();
+  await db.from("forum_sections").insert({section_key: key, title, description: desc, icon, sort_order: 99, visible: true});
+  await logAction("add_section", title);
+  $("admSecTitle").value = ""; $("admSecDesc").value = ""; $("admSecIcon").value = "";
+  showMessage("admSecMsg","تم الإضافة ✅","ok");
+  loadAdmSections(); loadHomepage();
+};
+
+// ========== السجل ==========
+async function loadAdmAudit(){
   const {data} = await db.from("audit_logs").select("*").order("created_at",{ascending:false}).limit(100);
   $("admAuditList").innerHTML = (data||[]).map(l=>`
-    <div class="adm-row"><div class="mr-txt"><b>${l.action}</b><span>${l.details||""} · ${l.actor_name||"نظام"} · ${new Date(l.created_at).toLocaleString("ar-SA")}</span></div></div>
-  `).join("") || "<p class='small'>لا توجد عمليات.</p>";
+    <div class="adm-row">
+      <div class="ar-info"><b>${l.action}</b><span>${l.details||""} · ${l.actor_name||"نظام"} · ${new Date(l.created_at).toLocaleString("ar-SA")}</span></div>
+    </div>
+  `).join("") || '<div class="small">لا توجد عمليات.</div>';
 }
-
-$("admLogoutBtn").onclick = ()=>{ if(!confirm("تسجيل الخروج؟")) return; localStorage.removeItem("discordUser"); location.reload(); };
-$("admSideLogout").onclick = ()=>$("admLogoutBtn").click();
 
 // ============================================================
 // الإقلاع
 // ============================================================
 (async function init(){
-  await loadHomepageData();
+  await loadHomepage();
   const saved = getDiscordUser();
   if(saved){
     await bootUser(saved);
+  } else {
+    // إظهار شاشة الدخول
+    $("landingScreen").classList.remove("hide");
   }
 })();
-
-window.addEventListener("resize", ()=>{
-  if(!isMobile()){
-    memSide.classList.remove("open");
-    admSide.classList.remove("open");
-    memBackdrop.classList.remove("show");
-    admBackdrop.classList.remove("show");
-  }
-});
 </script>
 </body>
 </html>
