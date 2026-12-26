@@ -641,20 +641,24 @@ select option{background:#0e1a2c;color:#f6fbff}
             <div class="field"><label>الترحيب الفرعي</label><input id="settingHeroSubtitle"></div>
             <div class="field"><label>وصف الترحيب</label><textarea id="settingHeroDesc"></textarea></div>
             <div class="field"><label>رابط الشعار</label><input id="settingLogo"></div>
-            <div class="field"><label>🎨 اللون</label>
+            <div class="field"><label>🎨 اللون (15 لون فخم)</label>
               <select id="settingTheme">
-                <option value="default">الأصلي</option>
-                <option value="black">أسود</option>
-                <option value="dark">رمادي</option>
+                <option value="default">الأصلي (أزرق جليدي)</option>
+                <option value="royal">ملكي (أزرق داكن فخم)</option>
+                <option value="black">أسود فخم</option>
+                <option value="dark">رمادي ليلي</option>
                 <option value="snow">ثلجي</option>
-                <option value="purple">بنفسجي</option>
-                <option value="red">أحمر</option>
-                <option value="green">أخضر</option>
-                <option value="gold">ذهبي</option>
-                <option value="blue">أزرق</option>
-                <option value="pink">وردي</option>
-                <option value="orange">برتقالي</option>
-                <option value="cyan">سماوي</option>
+                <option value="purple">بنفسجي ملكي</option>
+                <option value="red">ياقوتي</option>
+                <option value="green">زمردي</option>
+                <option value="gold">ذهبي ملكي</option>
+                <option value="blue">أزرق سماوي</option>
+                <option value="pink">وردي فخم</option>
+                <option value="orange">برتقالي غروب</option>
+                <option value="cyan">سماوي نيون</option>
+                <option value="emerald">زمردي داكن</option>
+                <option value="rose">وردي داكن</option>
+                <option value="midnight">منتصف الليل</option>
               </select>
             </div>
             <div class="field"><label>🖼️ الخلفية</label>
@@ -755,7 +759,6 @@ select option{background:#0e1a2c;color:#f6fbff}
     </div>
   </div>
 </div>
-
 <script>
 // =========================================
 // الإعدادات الأساسية
@@ -784,7 +787,7 @@ function discordAvatarUrl(u){
 }
 
 // =========================================
-// القائمة والقسم
+// القائمة والأقسام
 // =========================================
 let menuLabels = {
   home:"الرئيسية", stories:"📸 القصص", events:"الفعاليات", links:"الروابط",
@@ -934,22 +937,26 @@ $("animationForm").addEventListener("submit", async e=>{
 setTimeout(()=>{ if(window.skipSplash) skipSplash(); }, 1800);
 
 // =========================================
-// الثيم والألوان
+// 15 لون فخم + تطبيق على كل العناصر
 // =========================================
 function applyTheme(theme){
   const palettes = {
-    "default": { accent:"#8bc8e9", accent2:"#d9f4ff", supBg:"rgba(8,16,30,.72)", supBorder:"rgba(190,225,255,.35)", supHead:"rgba(169,234,255,.12)", supIcon:"#061320", text1:"#f6fbff", text2:"#9fb2c8", card:"rgba(255,255,255,.05)", bg:"radial-gradient(1400px 900px at 10% 0%,#1a4a75 0,transparent 45%),radial-gradient(1200px 800px at 95% 100%,#1d3a72 0,transparent 50%),linear-gradient(155deg,#03060e,#07101f 45%,#050912)", glow:"rgba(139,200,233,.45)", glass:"rgba(255,255,255,.05)", glassBorder:"rgba(255,255,255,.18)", fallback:"#03060e" },
-    "black":   { accent:"#a0a0a0", accent2:"#ececec", supBg:"rgba(12,12,12,.78)", supBorder:"rgba(140,140,140,.4)", supHead:"rgba(200,200,200,.12)", supIcon:"#0a0a0a", text1:"#f4f4f4", text2:"#a0a0a0", card:"rgba(255,255,255,.05)", bg:"linear-gradient(155deg,#000,#0b0b0b 50%,#000)", glow:"rgba(160,160,160,.45)", glass:"rgba(255,255,255,.05)", glassBorder:"rgba(140,140,140,.3)", fallback:"#000" },
-    "dark":    { accent:"#6a8a9a", accent2:"#d0e0ea", supBg:"rgba(20,25,30,.78)", supBorder:"rgba(150,170,190,.4)", supHead:"rgba(180,200,220,.12)", supIcon:"#0a0f14", text1:"#e0e8f0", text2:"#8a9aaa", card:"rgba(255,255,255,.05)", bg:"linear-gradient(155deg,#0a0f15,#141c24 50%,#0a0f15)", glow:"rgba(106,138,154,.45)", glass:"rgba(255,255,255,.05)", glassBorder:"rgba(150,170,190,.3)", fallback:"#0a0f15" },
-    "snow":    { accent:"#5a9bc4", accent2:"#eaf5ff", supBg:"rgba(240,248,255,.78)", supBorder:"rgba(90,155,196,.4)", supHead:"rgba(90,155,196,.2)", supIcon:"#061320", text1:"#1a2a3a", text2:"#4a5a6a", card:"rgba(255,255,255,.6)", bg:"linear-gradient(155deg,#dbeaf7,#eef5fc 50%,#cfe3f5)", glow:"rgba(90,155,196,.45)", glass:"rgba(255,255,255,.45)", glassBorder:"rgba(90,155,196,.4)", fallback:"#dbeaf7" },
-    "purple":  { accent:"#a56de8", accent2:"#e6d4ff", supBg:"rgba(30,10,55,.78)", supBorder:"rgba(165,109,232,.4)", supHead:"rgba(165,109,232,.15)", supIcon:"#1a0528", text1:"#f6f0ff", text2:"#b0a0c8", card:"rgba(165,109,232,.08)", bg:"linear-gradient(155deg,#1a0b2e,#2a1452 50%,#1a0b2e)", glow:"rgba(165,109,232,.45)", glass:"rgba(165,109,232,.08)", glassBorder:"rgba(165,109,232,.35)", fallback:"#1a0b2e" },
-    "red":     { accent:"#e84a5a", accent2:"#ffd4d4", supBg:"rgba(45,10,10,.78)", supBorder:"rgba(232,74,90,.4)", supHead:"rgba(232,74,90,.15)", supIcon:"#1e0505", text1:"#fff0f0", text2:"#c8a0a0", card:"rgba(232,74,90,.08)", bg:"linear-gradient(155deg,#2b0a0a,#4a1111 50%,#2b0a0a)", glow:"rgba(232,74,90,.45)", glass:"rgba(232,74,90,.08)", glassBorder:"rgba(232,74,90,.35)", fallback:"#2b0a0a" },
-    "green":   { accent:"#4ae86a", accent2:"#d4ffd9", supBg:"rgba(10,45,20,.78)", supBorder:"rgba(74,232,106,.4)", supHead:"rgba(74,232,106,.15)", supIcon:"#051e0f", text1:"#f0fff4", text2:"#a0c8b0", card:"rgba(74,232,106,.08)", bg:"linear-gradient(155deg,#0a2b15,#11542a 50%,#0a2b15)", glow:"rgba(74,232,106,.45)", glass:"rgba(74,232,106,.08)", glassBorder:"rgba(74,232,106,.35)", fallback:"#0a2b15" },
-    "gold":    { accent:"#e8c24a", accent2:"#fff3c4", supBg:"rgba(45,35,10,.78)", supBorder:"rgba(232,194,74,.4)", supHead:"rgba(232,194,74,.15)", supIcon:"#1e1405", text1:"#fffaf0", text2:"#c8b890", card:"rgba(232,194,74,.08)", bg:"linear-gradient(155deg,#2b200a,#544211 50%,#2b200a)", glow:"rgba(232,194,74,.45)", glass:"rgba(232,194,74,.08)", glassBorder:"rgba(232,194,74,.35)", fallback:"#2b200a" },
-    "blue":    { accent:"#4aa8e8", accent2:"#c4e6ff", supBg:"rgba(10,25,45,.78)", supBorder:"rgba(74,168,232,.4)", supHead:"rgba(74,168,232,.15)", supIcon:"#050f1e", text1:"#f0f8ff", text2:"#a0b8d0", card:"rgba(74,168,232,.08)", bg:"linear-gradient(155deg,#0a1a2b,#113654 50%,#0a1a2b)", glow:"rgba(74,168,232,.45)", glass:"rgba(74,168,232,.08)", glassBorder:"rgba(74,168,232,.35)", fallback:"#0a1a2b" },
-    "pink":    { accent:"#e84aa0", accent2:"#ffd4ec", supBg:"rgba(45,10,30,.78)", supBorder:"rgba(232,74,160,.4)", supHead:"rgba(232,74,160,.15)", supIcon:"#1e0514", text1:"#fff0f8", text2:"#c8a0c0", card:"rgba(232,74,160,.08)", bg:"linear-gradient(155deg,#2b0a1e,#54113a 50%,#2b0a1e)", glow:"rgba(232,74,160,.45)", glass:"rgba(232,74,160,.08)", glassBorder:"rgba(232,74,160,.35)", fallback:"#2b0a1e" },
-    "orange":  { accent:"#e8884a", accent2:"#ffe0c4", supBg:"rgba(45,25,10,.78)", supBorder:"rgba(232,136,74,.4)", supHead:"rgba(232,136,74,.15)", supIcon:"#1e0f05", text1:"#fff6ee", text2:"#c8b098", card:"rgba(232,136,74,.08)", bg:"linear-gradient(155deg,#2b140a,#542811 50%,#2b140a)", glow:"rgba(232,136,74,.45)", glass:"rgba(232,136,74,.08)", glassBorder:"rgba(232,136,74,.35)", fallback:"#2b140a" },
-    "cyan":    { accent:"#4ae8d8", accent2:"#c4fff9", supBg:"rgba(10,45,45,.78)", supBorder:"rgba(74,232,216,.4)", supHead:"rgba(74,232,216,.15)", supIcon:"#051e1e", text1:"#f0fffe", text2:"#a0c8c8", card:"rgba(74,232,216,.08)", bg:"linear-gradient(155deg,#0a2b2b,#115454 50%,#0a2b2b)", glow:"rgba(74,232,216,.45)", glass:"rgba(74,232,216,.08)", glassBorder:"rgba(74,232,216,.35)", fallback:"#0a2b2b" }
+    "default":  { accent:"#8bc8e9", accent2:"#d9f4ff", supBg:"rgba(8,16,30,.72)",  supBorder:"rgba(190,225,255,.35)", supHead:"rgba(169,234,255,.12)", supIcon:"#061320", text1:"#f6fbff", text2:"#9fb2c8", card:"rgba(255,255,255,.05)", bg:"radial-gradient(1400px 900px at 10% 0%,#1a4a75 0,transparent 45%),radial-gradient(1200px 800px at 95% 100%,#1d3a72 0,transparent 50%),linear-gradient(155deg,#03060e,#07101f 45%,#050912)", glow:"rgba(139,200,233,.45)", glass:"rgba(255,255,255,.05)", glassBorder:"rgba(255,255,255,.18)", fallback:"#03060e" },
+    "royal":    { accent:"#6c8cff", accent2:"#c9d6ff", supBg:"rgba(10,16,48,.78)",  supBorder:"rgba(108,140,255,.45)", supHead:"rgba(108,140,255,.15)", supIcon:"#050a1e", text1:"#eef2ff", text2:"#9aa8d0", card:"rgba(108,140,255,.08)", bg:"radial-gradient(1200px 800px at 10% 0%,#1b2a6e 0,transparent 45%),radial-gradient(1000px 700px at 90% 100%,#2a1b6e 0,transparent 50%),linear-gradient(155deg,#05081a,#0b1236 50%,#05081a)", glow:"rgba(108,140,255,.50)", glass:"rgba(108,140,255,.10)", glassBorder:"rgba(108,140,255,.35)", fallback:"#05081a" },
+    "black":    { accent:"#a0a0a0", accent2:"#ececec", supBg:"rgba(12,12,12,.78)",  supBorder:"rgba(140,140,140,.4)",  supHead:"rgba(200,200,200,.12)", supIcon:"#0a0a0a", text1:"#f4f4f4", text2:"#a0a0a0", card:"rgba(255,255,255,.05)", bg:"linear-gradient(155deg,#000,#0b0b0b 50%,#000)", glow:"rgba(160,160,160,.45)", glass:"rgba(255,255,255,.05)", glassBorder:"rgba(140,140,140,.3)", fallback:"#000" },
+    "dark":     { accent:"#6a8a9a", accent2:"#d0e0ea", supBg:"rgba(20,25,30,.78)",  supBorder:"rgba(150,170,190,.4)", supHead:"rgba(180,200,220,.12)", supIcon:"#0a0f14", text1:"#e0e8f0", text2:"#8a9aaa", card:"rgba(255,255,255,.05)", bg:"linear-gradient(155deg,#0a0f15,#141c24 50%,#0a0f15)", glow:"rgba(106,138,154,.45)", glass:"rgba(255,255,255,.05)", glassBorder:"rgba(150,170,190,.3)", fallback:"#0a0f15" },
+    "snow":     { accent:"#5a9bc4", accent2:"#eaf5ff", supBg:"rgba(240,248,255,.78)", supBorder:"rgba(90,155,196,.4)",  supHead:"rgba(90,155,196,.2)",  supIcon:"#061320", text1:"#1a2a3a", text2:"#4a5a6a", card:"rgba(255,255,255,.6)", bg:"linear-gradient(155deg,#dbeaf7,#eef5fc 50%,#cfe3f5)", glow:"rgba(90,155,196,.45)", glass:"rgba(255,255,255,.45)", glassBorder:"rgba(90,155,196,.4)", fallback:"#dbeaf7" },
+    "purple":   { accent:"#a56de8", accent2:"#e6d4ff", supBg:"rgba(30,10,55,.78)",  supBorder:"rgba(165,109,232,.4)", supHead:"rgba(165,109,232,.15)", supIcon:"#1a0528", text1:"#f6f0ff", text2:"#b0a0c8", card:"rgba(165,109,232,.08)", bg:"linear-gradient(155deg,#1a0b2e,#2a1452 50%,#1a0b2e)", glow:"rgba(165,109,232,.45)", glass:"rgba(165,109,232,.08)", glassBorder:"rgba(165,109,232,.35)", fallback:"#1a0b2e" },
+    "red":      { accent:"#e84a5a", accent2:"#ffd4d4", supBg:"rgba(45,10,10,.78)",  supBorder:"rgba(232,74,90,.4)",   supHead:"rgba(232,74,90,.15)",  supIcon:"#1e0505", text1:"#fff0f0", text2:"#c8a0a0", card:"rgba(232,74,90,.08)", bg:"linear-gradient(155deg,#2b0a0a,#4a1111 50%,#2b0a0a)", glow:"rgba(232,74,90,.45)", glass:"rgba(232,74,90,.08)", glassBorder:"rgba(232,74,90,.35)", fallback:"#2b0a0a" },
+    "green":    { accent:"#4ae86a", accent2:"#d4ffd9", supBg:"rgba(10,45,20,.78)",  supBorder:"rgba(74,232,106,.4)",  supHead:"rgba(74,232,106,.15)", supIcon:"#051e0f", text1:"#f0fff4", text2:"#a0c8b0", card:"rgba(74,232,106,.08)", bg:"linear-gradient(155deg,#0a2b15,#11542a 50%,#0a2b15)", glow:"rgba(74,232,106,.45)", glass:"rgba(74,232,106,.08)", glassBorder:"rgba(74,232,106,.35)", fallback:"#0a2b15" },
+    "gold":     { accent:"#e8c24a", accent2:"#fff3c4", supBg:"rgba(45,35,10,.78)",  supBorder:"rgba(232,194,74,.4)",  supHead:"rgba(232,194,74,.15)", supIcon:"#1e1405", text1:"#fffaf0", text2:"#c8b890", card:"rgba(232,194,74,.08)", bg:"linear-gradient(155deg,#2b200a,#544211 50%,#2b200a)", glow:"rgba(232,194,74,.45)", glass:"rgba(232,194,74,.08)", glassBorder:"rgba(232,194,74,.35)", fallback:"#2b200a" },
+    "blue":     { accent:"#4aa8e8", accent2:"#c4e6ff", supBg:"rgba(10,25,45,.78)",  supBorder:"rgba(74,168,232,.4)",  supHead:"rgba(74,168,232,.15)", supIcon:"#050f1e", text1:"#f0f8ff", text2:"#a0b8d0", card:"rgba(74,168,232,.08)", bg:"linear-gradient(155deg,#0a1a2b,#113654 50%,#0a1a2b)", glow:"rgba(74,168,232,.45)", glass:"rgba(74,168,232,.08)", glassBorder:"rgba(74,168,232,.35)", fallback:"#0a1a2b" },
+    "pink":     { accent:"#e84aa0", accent2:"#ffd4ec", supBg:"rgba(45,10,30,.78)",  supBorder:"rgba(232,74,160,.4)",  supHead:"rgba(232,74,160,.15)", supIcon:"#1e0514", text1:"#fff0f8", text2:"#c8a0c0", card:"rgba(232,74,160,.08)", bg:"linear-gradient(155deg,#2b0a1e,#54113a 50%,#2b0a1e)", glow:"rgba(232,74,160,.45)", glass:"rgba(232,74,160,.08)", glassBorder:"rgba(232,74,160,.35)", fallback:"#2b0a1e" },
+    "orange":   { accent:"#e8884a", accent2:"#ffe0c4", supBg:"rgba(45,25,10,.78)",  supBorder:"rgba(232,136,74,.4)",  supHead:"rgba(232,136,74,.15)", supIcon:"#1e0f05", text1:"#fff6ee", text2:"#c8b098", card:"rgba(232,136,74,.08)", bg:"linear-gradient(155deg,#2b140a,#542811 50%,#2b140a)", glow:"rgba(232,136,74,.45)", glass:"rgba(232,136,74,.08)", glassBorder:"rgba(232,136,74,.35)", fallback:"#2b140a" },
+    "cyan":     { accent:"#4ae8d8", accent2:"#c4fff9", supBg:"rgba(10,45,45,.78)",  supBorder:"rgba(74,232,216,.4)",  supHead:"rgba(74,232,216,.15)", supIcon:"#051e1e", text1:"#f0fffe", text2:"#a0c8c8", card:"rgba(74,232,216,.08)", bg:"linear-gradient(155deg,#0a2b2b,#115454 50%,#0a2b2b)", glow:"rgba(74,232,216,.45)", glass:"rgba(74,232,216,.08)", glassBorder:"rgba(74,232,216,.35)", fallback:"#0a2b2b" },
+    "emerald":  { accent:"#2ecc8f", accent2:"#c2ffe6", supBg:"rgba(5,35,25,.78)",   supBorder:"rgba(46,204,143,.45)", supHead:"rgba(46,204,143,.15)", supIcon:"#031a12", text1:"#effff8", text2:"#8cc8b0", card:"rgba(46,204,143,.08)", bg:"linear-gradient(155deg,#03201a,#0a4030 50%,#03201a)", glow:"rgba(46,204,143,.50)", glass:"rgba(46,204,143,.08)", glassBorder:"rgba(46,204,143,.35)", fallback:"#03201a" },
+    "rose":     { accent:"#ff6b8a", accent2:"#ffd0da", supBg:"rgba(40,8,20,.78)",   supBorder:"rgba(255,107,138,.45)",supHead:"rgba(255,107,138,.15)",supIcon:"#1a030a", text1:"#fff0f4", text2:"#c8a0ac", card:"rgba(255,107,138,.08)", bg:"linear-gradient(155deg,#2b0812,#4d0f22 50%,#2b0812)", glow:"rgba(255,107,138,.50)", glass:"rgba(255,107,138,.08)", glassBorder:"rgba(255,107,138,.35)", fallback:"#2b0812" },
+    "midnight": { accent:"#7c7cff", accent2:"#dadaff", supBg:"rgba(5,8,25,.82)",    supBorder:"rgba(124,124,255,.45)",supHead:"rgba(124,124,255,.15)",supIcon:"#03031a", text1:"#f0f0ff", text2:"#9a9ac8", card:"rgba(124,124,255,.08)", bg:"linear-gradient(155deg,#03031a,#0a0a30 50%,#03031a)", glow:"rgba(124,124,255,.50)", glass:"rgba(124,124,255,.08)", glassBorder:"rgba(124,124,255,.35)", fallback:"#03031a" }
   };
   const p = palettes[theme] || palettes["default"];
   const root = document.documentElement.style;
@@ -977,6 +984,8 @@ function applyTheme(theme){
     #skipSplash:hover, #supportBtn:hover { box-shadow: 0 14px 48px ${p.glow} !important; }
     .hero h1 { text-shadow: 0 0 26px ${p.glow}, 0 0 80px ${p.glow} !important; }
     .card:hover, #toorDock button.active { box-shadow: 0 0 24px ${p.glow} !important; }
+    #navMenu, #toorDock, .user-menu, #supportModal { border-color: ${p.glassBorder} !important; }
+    .card, .hero, #navMenu { background-color: ${p.card} !important; }
   `;
 }
 
@@ -1727,7 +1736,7 @@ async function applyHeroCustom(){
 }
 
 // =========================================
-// أقسام محمية (كلمة مرور + حماية المالك)
+// أقسام محمية
 // =========================================
 async function checkMasterPassword(pw){
   const {data} = await db.from("system_settings").select("*").eq("key","master_password").maybeSingle();
